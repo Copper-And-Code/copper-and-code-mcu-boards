@@ -8,6 +8,16 @@
 #endif
 #define MICROPY_HW_MCU_NAME         "STM32H743"
 
+// Diagnostic build (variant V10SAFE): every reset is a safe-mode reset, so boot.py and
+// main.py are never run; the filesystems are still mounted and USB still starts. The V1.0
+// has no user switch to ask for safe mode.
+#if defined(DIAG_SAFE_MODE)
+#define MICROPY_BOARD_TOP_SOFT_RESET_LOOP(state) do { \
+        boardctrl_top_soft_reset_loop(state); \
+        (state)->reset_mode = BOARDCTRL_RESET_MODE_SAFE_MODE; \
+} while (0)
+#endif
+
 #define MICROPY_HW_ENABLE_RTC       (1)
 #define MICROPY_HW_ENABLE_SERVO     (1)
 #define MICROPY_HW_ENABLE_RNG       (1)
@@ -128,6 +138,13 @@ void st_ltdc_board_end_soft_reset(struct _boardctrl_state_t *state);
 #define MICROPY_HW_UART1_TX         (pin_A9)
 #define MICROPY_HW_UART1_RX         (pin_A10)
 
+// USART2 on the headers, for the WiFi/Bluetooth companion (AF7, stm32h743_af.csv).
+// Same pins on the V1.0 and the V1.3; on the V1.3 PD3 is also DCMI_D5 (camera).
+#define MICROPY_HW_UART2_TX         (pin_D5)
+#define MICROPY_HW_UART2_RX         (pin_A3)
+#define MICROPY_HW_UART2_RTS        (pin_D4)
+#define MICROPY_HW_UART2_CTS        (pin_D3)
+
 #define MICROPY_HW_UART_REPL        PYB_UART_1
 #define MICROPY_HW_UART_REPL_BAUD   115200
 
@@ -198,7 +215,13 @@ extern struct _spi_bdev_t spi_bdev;
 // SDRAM
 #define MICROPY_HW_SDRAM_SIZE               (32 * 1024 * 1024)  // 32MB
 #define MICROPY_HW_SDRAM_STARTUP_TEST       (1)
+#if defined(DIAG_SAFE_MODE)
+// Diagnostic build: a failed SDRAM test must not stop the boot (the message would go nowhere,
+// the UART REPL is not up yet); the heap then falls back to the AXI SRAM.
+#define MICROPY_HW_SDRAM_TEST_FAIL_ON_ERROR (0)
+#else
 #define MICROPY_HW_SDRAM_TEST_FAIL_ON_ERROR (1)
+#endif
 #if defined(MICROPY_HW_GC_HEAP_AXI) && MICROPY_HW_GC_HEAP_AXI
 // GC_HEAP=axi (mpconfigboard.mk): the heap in the AXI SRAM, as without SDRAM.
 #define MICROPY_HEAP_START  (&_heap_start)
