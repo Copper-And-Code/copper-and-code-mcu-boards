@@ -111,9 +111,9 @@ def pressed():
 
 def app_started():
     """From now on an app that asks cclink for keys or the gamepad itself has them alone."""
-    if _input is None:
+    enable = getattr(_input, "enable", None)
+    if enable is None:  # no companion's module, or one from before input.enable()
         return
-    enable = _input.enable
 
     def enable_for_the_app(keys=False, pad=False):
         _state["passive"] = True
