@@ -115,10 +115,11 @@ def app_started():
     if enable is None:  # no companion's module, or one from before input.enable()
         return
 
-    def enable_for_the_app(keys=False, pad=False):
-        _state["passive"] = True
-        _drop_focus()
-        return enable(keys=keys, pad=pad)
+    def enable_for_the_app(keys=False, pad=False, **more):
+        if keys or pad:             # the mouse alone (mouse=True) leaves the keys to the home
+            _state["passive"] = True
+            _drop_focus()
+        return enable(keys=keys, pad=pad, **more)
 
     _input.enable = enable_for_the_app
 
