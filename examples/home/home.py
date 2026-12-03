@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
-# The ESP32-4848S040's home, on the SD card: at power-on the shell on the display (keyboard from
-# the serial terminal); a tap on the terminal opens a menu of apps. An app runs alone after a
-# reset of the board, and the home button brings the shell back the same way. The home button is
-# hidden while the app runs, so that it covers nothing: a pull down from the top edge of the screen
-# shows it at the top centre for a few seconds.
+# The home of the ESP32-4848S040 and of the STM32H7_CORE boards, on the SD card: at power-on the
+# shell on the display (keyboard from the serial terminal); a tap on the terminal opens a menu of
+# apps. An app runs alone after a reset of the board, and the home button brings the shell back
+# the same way. The home button is hidden while the app runs, so that it covers nothing: a pull
+# down from the top edge of the screen shows it at the top centre for a few seconds.
 #
 # Ported from mpy_home of lvgl-mpy-linux. The apps of the menu are in /sd/home.json, each a
 # Python file on the board and a name:
@@ -26,13 +26,20 @@
 #
 # The board starts the app with machine.reset(), not machine.soft_reset(): a soft reset works only
 # from the program's top level, and here the tap arrives in an LVGL callback while the shell waits
-# for a key. The app to run is written to /home.next in the internal flash first.
+# for a key. The app to run is written to home.next in the flash first: /home.next on the ESP32,
+# /flash/home.next on an STM32, whose / is not a folder that can be written.
 #
 # The brightness and the Wi-Fi networks are in /cac_settings.json in the flash, written by the
 # Settings app of Copper and Code Studio (its examples/settings) and read through cac_settings.py,
-# which goes in the root of the flash with that example's boot.py. The home sets the brightness at
+# which goes in the root of the flash with that example's boot.py (on an STM32 the flash is /flash,
+# and /cac_settings.json is /flash/cac_settings.json). The home sets the brightness at
 # every start and, before an app, connects to the best saved network in range, when boot.py has
 # not done it already. Without cac_settings.py the home works all the same, with neither.
+#
+# With a Copper and Code Link companion (the STM32H7_CORE V1.3) a Bluetooth keyboard and gamepad
+# work next to the touch screen (keynav.py, in /sd/lib too): the arrows or the D-pad move the
+# focus, Enter or A presses, Esc or B goes back, F12 or the gamepad's Home goes to the menu from
+# an app and opens it over the shell. At power-on a key, as a touch, gives the shell.
 #
 # Thonny, mpremote and Copper and Code Studio take the board as usual: two Ctrl-C on an empty line
 # leave the shell, and after a soft reset from the raw REPL main.py does not run.
@@ -47,12 +54,26 @@ import machine
 
 import display_driver
 
-NEXT = "/home.next"  # in the flash: the SD card is mounted again only by main.py
+try:
+    import keynav
+except ImportError:  # a card from before the keyboard: touch only
+    keynav = None
+
+# In the flash, which a reset leaves as it is: / on the ESP32 and the RP2350, /flash on an STM32.
+NEXT = ("/flash" if "flash" in os.listdir("/") else "") + "/home.next"
 MENU = "menu"  # in NEXT: the home button asked for the menu, and not for the app of power-on
 SHELL = "shell"  # in NEXT: the Shell tile of the menu asked for the shell
 CONFIG = "/sd/home.json"
 START_WAIT_MS = 2000  # the app of power-on is named this long before it starts: a touch gives the shell
 W, H = display_driver.WIDTH, display_driver.HEIGHT
+# The tiles of the menu: 140x72 up to 480 px across (the ESP32-4848S040, three a row); on a wider
+# screen, such as the 1024x600 of the STM32 boards, one about every 200 px, as wide as fills a row.
+if W <= 480:
+    TILE_W, TILE_H, TILE_TEXT = 140, 72, 16
+else:
+    _columns = W // 200
+    TILE_W = (W - 2 * 12 - 2 * 4 - 10 * (_columns - 1)) // _columns
+    TILE_H, TILE_TEXT = TILE_W * 72 // 140, 24  # the boards have Montserrat 14, 16 and 24
 BACK = 0x121820
 TILE = 0x1E2633
 FOLDER = 0x3A3F7A
@@ -77,6 +98,7 @@ IT = {
     "Back": "Indietro",
     "Starting...": "Avvio...",
     "Touch the screen for the shell": "Tocca lo schermo per la shell",
+    "Touch the screen or press a key for the shell": "Tocca lo schermo o premi un tasto per la shell",
     "No apps: add them to /sd/home.json": "Nessuna app: aggiungile in /sd/home.json",
     "Pull down from the top edge for the home button.": "Trascina giu' dal bordo in alto per la casetta.",
 }
@@ -160,7 +182,9 @@ def _shell_asked(path):
     screen.set_style_bg_color(lv.color_hex(BACK), 0)
     title = _label(screen, lv.SYMBOL.PLAY + "  " + _name_of(path), 24, 0xFFFFFF)
     title.align(lv.ALIGN.CENTER, 0, -24)
-    note = _label(screen, _t("Touch the screen for the shell"), 16, 0x9AA6B8)
+    keys = keynav is not None and keynav.available()
+    hint = "Touch the screen or press a key for the shell" if keys else "Touch the screen for the shell"
+    note = _label(screen, _t(hint), 16, 0x9AA6B8)
     note.align(lv.ALIGN.CENTER, 0, 24)
     lv.screen_load(screen)
     lv.refr_now(None)
@@ -172,6 +196,7 @@ def _shell_asked(path):
             asked = touch is not None and touch.read()[0]
         except OSError:
             pass
+        asked = (keys and keynav.pressed()) or asked
         time.sleep_ms(30)
     # Deleted when the app or the shell loads a screen of its own: deleted now, while active, LVGL
     # would still use it at its next refresh.
@@ -215,12 +240,12 @@ def _label(parent, text, size, color):
 
 def _tile(parent, text, color, callback):
     b = lv.button(parent)
-    b.set_size(140, 72)
+    b.set_size(TILE_W, TILE_H)
     b.set_style_bg_color(lv.color_hex(color), 0)
     b.set_style_radius(14, 0)
     b.set_style_shadow_width(0, 0)
-    t = _label(b, text, 16, 0xFFFFFF)
-    t.set_width(124)
+    t = _label(b, text, TILE_TEXT, 0xFFFFFF)
+    t.set_width(TILE_W - 16)
     t.set_long_mode(lv.label.LONG_MODE.WRAP)
     t.set_style_text_align(lv.TEXT_ALIGN.CENTER, 0)
     t.center()
@@ -286,6 +311,36 @@ def _build_menu(folder):
     return screen
 
 
+def _terminal_shown():
+    if "shell" not in sys.modules:
+        return False
+    import ansiterm
+
+    return ansiterm.term is not None and lv.screen_active() == ansiterm.term.screen
+
+
+def _back():
+    # Esc or B: from a folder to the menu, from the menu over the shell to the shell
+    screen = lv.screen_active()
+    if screen == _menus.get(""):
+        if "shell" in sys.modules:
+            _terminal()
+            return True
+        return False
+    for key, menu_screen in _menus.items():
+        if screen == menu_screen:
+            menu()
+            return True
+    return False
+
+
+def _keys(on_home):
+    if keynav is None:
+        return
+    keynav.on_home = on_home
+    keynav.on_back = _back
+
+
 def _on_terminal(screen):
     screen.add_flag(lv.obj.FLAG.CLICKABLE)
     screen.add_event_cb(lambda e: menu(), lv.EVENT.CLICKED, None)
@@ -333,6 +388,8 @@ def _home_button():
     _label(b, lv.SYMBOL.HOME, 24, 0xFFFFFF).center()
     b.add_event_cb(lambda e: go_home(), lv.EVENT.CLICKED, None)
     _home = b
+    if keynav is not None:
+        keynav.skip.append(b)  # never focused: F12 and the gamepad's Home do what it does
     _point = lv.point_t()
     _touch = getattr(display_driver, "indev", None)  # the GT911, None without a touch screen
     _hide_at = time.ticks_add(time.ticks_ms(), HOME_SHOW_MS)
@@ -392,6 +449,9 @@ def run_app(path):
         sys.path.insert(0, folder)
     _wifi()
     _home_button()  # first: some apps never return (their own loop)
+    _keys(go_home)
+    if keynav is not None:
+        keynav.app_started()  # an app that reads the gamepad itself has it alone
     sys.modules.pop("cac_settings", None)  # the app imports its own copy, from its folder, first in sys.path
     try:
         with open(path) as source:
@@ -406,6 +466,8 @@ def run_app(path):
 
 def main():
     _brightness()
+    if keynav is not None:
+        keynav.start()
     try:
         with open(NEXT) as source:
             path = source.read().strip()
@@ -421,10 +483,14 @@ def main():
         run_app(path)
         return
     if path == MENU:  # back from an app: the menu alone, with no shell; its Shell tile starts one
+        _keys(None)
         menu()
         display_driver.start()
         return
     _hook_terminal()
+    _keys(menu)  # over the shell: F12 or Home opens the menu
+    if keynav is not None:
+        keynav.console = _terminal_shown  # the keyboard's text goes to the shell only while it is shown
     import shell
 
     shell.main()

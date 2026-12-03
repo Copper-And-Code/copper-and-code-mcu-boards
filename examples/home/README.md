@@ -1,4 +1,4 @@
-# Home: the shell and a touch menu of apps (ESP32-4848S040)
+# Home: the shell and a touch menu of apps (ESP32-4848S040, STM32H7_CORE)
 
 At power-on the [shell](../shell/) on the display, with the keyboard of the serial terminal. A tap on
 the terminal opens a menu of apps; a tap on an app resets the board and starts that app alone, with
@@ -17,10 +17,18 @@ its Shell tile starts the shell, after a reset as an app.
 Ported from `mpy_home` of [copper-and-code-linux-boards](https://github.com/Copper-And-Code/copper-and-code-linux-boards).
 Tested on the ESP32-4848S040 with firmware v0.1.7.
 
+**On the STM32H7_CORE V1.0 and V1.3** (1024×600), not tried on a board yet: the firmware mounts
+the card at boot and runs `boot.py` and `main.py` from the card when it has one, so `main.py` goes
+on the card too (and in `/flash`, for a board without a card); the app to run across the reset is
+kept in `/flash/home.next`, since `/` of an STM32 cannot be written. The menu's tiles grow with
+the screen: five a row, in Montserrat 24, at 1024 px; at 480 px they are as before. Drawn in the
+simulator of Copper and Code Studio at both sizes.
+
 | File | On the board | |
 |---|---|---|
-| [main.py](main.py) | `/main.py` | mounts the card, starts `/sd/lib/home.py`; without a card, the shell of the flash as before |
+| [main.py](main.py) | `/main.py`; on an STM32 `/sd/main.py` and `/flash/main.py` | mounts the card (the ESP32), starts `/sd/lib/home.py`; without a card, the shell of the flash as before |
 | [home.py](home.py) | `/sd/lib/home.py` | the home: shell, menus, start of the apps, home button |
+| [keynav.py](keynav.py) | `/sd/lib/keynav.py` | a Bluetooth keyboard and gamepad on the screens, through a Copper and Code Link companion (below); does nothing without one |
 | [home.json](home.json) | `/sd/home.json` | the menu: a name and a path for each app, or a name and `apps` for a folder, and a `"name_it"` for Italian; `"start"`, the path of the app of power-on |
 
 Also on the card:
@@ -31,12 +39,34 @@ Also on the card:
   [breakout.py](../breakout.py), [pong.py](../pong.py), [simon.py](../simon.py),
   [tictactoe.py](../tictactoe.py).
 
+## A Bluetooth keyboard and gamepad (STM32H7_CORE V1.3)
+
+With the V13LINK firmware and a Copper and Code Link companion (a Pico W) on its USART2, the V1.3
+has a Bluetooth keyboard and gamepad. The keyboard is the board's console from power-on (the shell
+reads it); `keynav.py` makes both work on the screens too, next to the touch screen, in the home's
+menus and in the apps:
+
+| Keyboard | Gamepad | |
+|---|---|---|
+| arrows | D-pad, left stick | move the focus to the nearest widget that way (an amber outline); a slider, a roller, a text area get the arrows they use |
+| Enter, Space | A, Start | press the focused widget |
+| Esc | B | back: from a folder to the menu, from the menu to the shell behind it |
+| Tab, Shift+Tab | R, L | the next or the previous widget |
+| F12 | Home | from an app, the menu; over the shell, the menu |
+
+At power-on a key, as a touch, gives the shell instead of the app of power-on. In a text area the
+keyboard types, with the US layout. The keyboard's text goes to the shell only while the shell is
+on the screen: what is typed in a menu or an app does not reach it. An app that reads the gamepad
+itself, as with the Gamepad block of Copper and Code Studio, has it alone: only F12 and Home are
+still the home's. Tried in the simulator with a stand-in for the companion; not on the board yet.
+Without the companion's module `cclink` (the ESP32-4848S040, the V1.0) `keynav.py` does nothing.
+
 ## Copper and Code Studio's apps
 
 `home.json` here lists apps made with
 [Copper and Code Studio](https://github.com/Copper-And-Code/copper-and-code-studio), each in a
 folder of `/sd/apps`: Settings, Forecast, EIM-01, FTP Server and Photo Frame, and games in the
-Games folder. The Studio's `tools/esp32_sd.py` fills a card that way, with this home, the shell,
+Games folder. The Studio's `tools/board_sd.py` fills a card that way, with this home, the shell,
 the games of `examples/` and those apps, and writes the menu for them; it brings a card up to date
 too, writing only what changed. An app uploaded from the Studio instead goes to `/lms_apps/` on the
 flash: put its path in `home.json`. A missing app shows its error on the screen; the home button,
