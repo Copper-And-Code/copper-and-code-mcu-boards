@@ -10,3 +10,5 @@ module("socket.py", base_path=_cc + "/host/app")
 module("network.py", base_path=_cc + "/host/app")
 # The Bluetooth keyboard as a console from power-on (mpconfigvariant_V13LINK.mk names it)
 module("cclink_boot.py", base_path=_cc + "/host/boot")
+# The clock from the network (photo frame, HA panel): on other ports it comes with `network`
+require("ntptime")
