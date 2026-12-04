@@ -81,10 +81,11 @@ void mp_lv_deinit_gc(void);
 // Drive strength of the 16 data lines. At the default (2, about 20 mA) the ESP32-4848S040 showed
 // coloured specks where many bits change from one pixel to the next: single-pixel lines at a
 // quarter, half and three quarters of a grey ramp, red and green sparkles along the edges of
-// photos. At 1 (about 10 mA) or 0 the ramp and the photos are clean; 10 MHz instead of 12, or the
-// other clock edge, changed nothing. A board can set its own value in mpconfigboard.h.
+// photos. At 1 (about 10 mA) one board was clean and another still showed red specks on photos;
+// at 0 (about 5 mA) both are clean. 10 MHz instead of 12, or the other clock edge, changed
+// nothing. A board can set its own value in mpconfigboard.h.
 #ifndef MICROPY_HW_RGB_DATA_DRIVE
-#define MICROPY_HW_RGB_DATA_DRIVE (GPIO_DRIVE_CAP_1)
+#define MICROPY_HW_RGB_DATA_DRIVE (GPIO_DRIVE_CAP_0)
 #endif
 
 static struct {
