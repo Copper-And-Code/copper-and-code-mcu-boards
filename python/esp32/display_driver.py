@@ -71,6 +71,21 @@ except OSError as e:
     touch = indev = None
     print("display_driver: no touch:", e)
 
+# A BLE mouse straight on the board (Copper and Code Link, path B: blehid): a second pointer
+# with a cursor, for every application. BLE comes on only if a device is bonded
+# (blehid.input.pair(60) from the REPL bonds one; the cursor shows at its first move). Firmwares
+# without blehid: nothing happens.
+try:
+    from blehid import input as _bt
+    from cclink import pointer as _pointer
+
+    mouse = _pointer.register(WIDTH, HEIGHT, disp, source=_bt)
+except ImportError:
+    mouse = None
+except Exception as e:  # never stops the display
+    mouse = None
+    print("display_driver: no mouse:", repr(e))
+
 _timer = None
 _backlight = PWM(Pin(BACKLIGHT_PIN), freq=BACKLIGHT_HZ, duty_u16=0)
 _percent = 0
