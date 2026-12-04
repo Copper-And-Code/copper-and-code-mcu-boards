@@ -49,7 +49,7 @@ modules/                 user C modules (rgbpanel: RGB panel scan-out with PIO +
 python/                  frozen drivers (display_driver.py, gt911.py, ui.py, buzzer.py)
 examples/                small LVGL examples to run with mpremote
 scripts/                 build scripts; UART flasher and script runner (STM32)
-patches/<project>/       patches to the pinned external sources, applied by scripts/build.sh
+patches/<project>/       patches to the pinned external sources, applied by the build scripts
 tests/hil/               tests run on the board with mpremote; tests/host/ on the unix port
 docs/                    measurements, logs (docs/log/), credits, upstream reports
 hardware/                a printable box for the RP2350-Touch-LCD-4 (CadQuery, untested)

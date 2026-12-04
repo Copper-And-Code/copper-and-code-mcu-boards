@@ -9,7 +9,8 @@
 #
 # Environment:
 #   WORK_DIR   where the sources live (default: .work/esp32 in this repo)
-#   IDF_PATH   an ESP-IDF checkout at the pinned version, with its tools installed
+#   IDF_PATH   an ESP-IDF checkout at the pinned version, with its tools installed; the
+#              patches of patches/esp-nimble/ are applied to it, in place
 #              (default: the one already exported, else /opt/devel/espressif/v$IDF_VER/esp-idf)
 #   IDF_TOOLS_PATH  passed to ESP-IDF if set
 #   JOBS       parallel jobs (default: nproc)
@@ -76,6 +77,10 @@ IDF_PATH=${IDF_PATH:-/opt/devel/espressif/v$IDF_VER/esp-idf}
 . "$IDF_PATH/export.sh" >/dev/null
 [[ $(idf.py --version) == *"v$IDF_VER"* ]] || die "need ESP-IDF v$IDF_VER, found $(idf.py --version)"
 idf.py --version
+# patches/esp-nimble/ on ESP-IDF's NimBLE, a submodule of the ESP-IDF checkout. Applied in
+# place: every ESP32 build that uses this checkout gets them, and ESP-IDF then calls itself
+# "-dirty". To take them out: git -C <that directory> checkout .
+apply_patches "$IDF_PATH/components/bt/host/nimble/nimble" "$REPO/patches/esp-nimble"
 
 MPY=$WORK_DIR/micropython
 export OMNIPYTHON_LVGL_DIR=$WORK_DIR/omnipython-lvgl
