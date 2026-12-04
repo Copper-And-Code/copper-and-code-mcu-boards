@@ -5,8 +5,10 @@ the terminal opens a menu of apps; a tap on an app resets the board and starts t
 all the memory. The home button brings the menu back the same way. It is hidden while the app
 runs, so that it covers nothing and takes none of the app's touches: a pull down from the top edge
 of the screen shows it at the top centre for three seconds (and it shows for the first three
-seconds of every app, as a hint). An entry of the menu can be a folder (such as "Games") with a menu of its own. Everything but `main.py` lives on
-the SD card.
+seconds of every app, as a hint). An entry of the menu can be a folder (such as "Games") with a menu of its own. The home, its menu and the apps
+live in the flash on the ESP32-4848S040, whose 16 MB have room for them, so that it needs no SD card
+(a card, when there is one, is mounted at `/sd` for the photos); on an STM32 board, whose flash is
+small, they live on the SD card. Below, `HOME` is `/` on the ESP32 and `/sd/` on an STM32.
 
 At power-on an app can start instead of the shell: the one chosen on the Start page of the Settings
 app of Copper and Code Studio, or else the one that `home.json` names in `"start"`. For two seconds
@@ -26,16 +28,16 @@ simulator of Copper and Code Studio at both sizes.
 
 | File | On the board | |
 |---|---|---|
-| [main.py](main.py) | `/main.py`; on an STM32 `/sd/main.py` and `/flash/main.py` | mounts the card (the ESP32), starts `/sd/lib/home.py`; without a card, the shell of the flash as before |
-| [home.py](home.py) | `/sd/lib/home.py` | the home: shell, menus, start of the apps, home button |
-| [keynav.py](keynav.py) | `/sd/lib/keynav.py` | a Bluetooth keyboard and gamepad on the screens, through a Copper and Code Link companion (below); does nothing without one |
-| [home.json](home.json) | `/sd/home.json` | the menu: a name and a path for each app, or a name and `apps` for a folder, and a `"name_it"` for Italian; `"start"`, the path of the app of power-on |
+| [main.py](main.py) | `/main.py`; on an STM32 `/sd/main.py` and `/flash/main.py` | mounts the card when there is one (the ESP32), starts `HOME/lib/home.py`; without it, the shell of the flash |
+| [home.py](home.py) | `HOME/lib/home.py` | the home: shell, menus, start of the apps, home button |
+| [keynav.py](keynav.py) | `HOME/lib/keynav.py` | a Bluetooth keyboard and gamepad on the screens, through a Copper and Code Link companion (below); does nothing without one |
+| [home.json](home.json) | `HOME/home.json` | the menu: a name and a path for each app, or a name and `apps` for a folder, and a `"name_it"` for Italian; `"start"`, the path of the app of power-on |
 
-Also on the card:
+Also there:
 
-- `/sd/lib/`: `shell.py`, `ansiterm.py`, `ansifont.py` (and `OFL.txt`) from [examples/shell](../shell/);
-- `/sd/bin/`: `vi.py`, `edit.py`, from the same folder;
-- `/sd/apps/`: the games [snake.py](../snake.py),
+- `HOME/lib/`: `shell.py`, `ansiterm.py`, `ansifont.py` (and `OFL.txt`) from [examples/shell](../shell/);
+- `HOME/bin/`: `vi.py`, `edit.py`, from the same folder;
+- `HOME/apps/`: the games [snake.py](../snake.py),
   [breakout.py](../breakout.py), [pong.py](../pong.py), [simon.py](../simon.py),
   [tictactoe.py](../tictactoe.py).
 
@@ -65,9 +67,10 @@ Without the companion's module `cclink` (the ESP32-4848S040, the V1.0) `keynav.p
 
 `home.json` here lists apps made with
 [Copper and Code Studio](https://github.com/Copper-And-Code/copper-and-code-studio), each in a
-folder of `/sd/apps`: Settings, Forecast, EIM-01, FTP Server and Photo Frame, and games in the
-Games folder. The Studio's `tools/board_sd.py` fills a card that way, with this home, the shell,
-the games of `examples/` and those apps, and writes the menu for them; it brings a card up to date
+folder of `HOME/apps` (this `home.json` is the one of the ESP32, in its flash): Settings, Forecast,
+EIM-01, FTP Server and Photo Frame, and games in the Games folder. The Studio's
+`tools/board_sd.py` fills the flash of an ESP32, or the card of an STM32, that way, with this home, the shell,
+the games of `examples/` and those apps, and writes the menu for them; it brings them up to date
 too, writing only what changed. An app uploaded from the Studio instead goes to `/lms_apps/` on the
 flash: put its path in `home.json`. A missing app shows its error on the screen; the home button,
 pulled down from the top edge, goes back.

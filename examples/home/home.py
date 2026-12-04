@@ -1,15 +1,17 @@
 # SPDX-License-Identifier: MIT
-# The home of the ESP32-4848S040 and of the STM32H7_CORE boards, on the SD card: at power-on the
+# The home of the ESP32-4848S040 and of the STM32H7_CORE boards: at power-on the
 # shell on the display (keyboard from the serial terminal); a tap on the terminal opens a menu of
 # apps. An app runs alone after a reset of the board, and the home button brings the shell back
 # the same way. The home button is hidden while the app runs, so that it covers nothing: a pull
 # down from the top edge of the screen shows it at the top centre for a few seconds.
 #
-# Ported from mpy_home of lvgl-mpy-linux. The apps of the menu are in /sd/home.json, each a
-# Python file on the board and a name:
+# Ported from mpy_home of lvgl-mpy-linux. The home, its menu and the apps are in the flash on the
+# ESP32-4848S040, whose flash has room for them, and on the SD card on an STM32 board, whose flash
+# is small: HOME, "" or "/sd". The apps of the menu are in HOME/home.json, each a Python file on
+# the board and a name:
 #
-#   {"apps": [{"name": "Weather", "path": "/sd/apps/weather.py"},
-#             {"name": "Games", "apps": [{"name": "Snake", "path": "/sd/apps/snake.py"}]}]}
+#   {"apps": [{"name": "Weather", "path": "/apps/weather.py"},
+#             {"name": "Games", "apps": [{"name": "Snake", "path": "/apps/snake.py"}]}]}
 #
 # An entry with "apps" instead of "path" is a folder: its tile opens a menu of its own apps, with
 # a tile to go back. An entry can have a "name_it" too, its name when the board speaks Italian:
@@ -37,7 +39,7 @@
 # not done it already. Without cac_settings.py the home works all the same, with neither.
 #
 # With a Copper and Code Link companion (the STM32H7_CORE V1.3) a Bluetooth keyboard and gamepad
-# work next to the touch screen (keynav.py, in /sd/lib too): the arrows or the D-pad move the
+# work next to the touch screen (keynav.py, in HOME/lib too): the arrows or the D-pad move the
 # focus, Enter or A presses, Esc or B goes back, F12 or the gamepad's Home goes to the menu from
 # an app and opens it over the shell. At power-on a key, as a touch, gives the shell.
 #
@@ -61,9 +63,11 @@ except ImportError:  # a card from before the keyboard: touch only
 
 # In the flash, which a reset leaves as it is: / on the ESP32 and the RP2350, /flash on an STM32.
 NEXT = ("/flash" if "flash" in os.listdir("/") else "") + "/home.next"
+# The home, its menu and the apps: the flash on the ESP32, the card on an STM32, whose flash is small.
+HOME = "/sd" if "flash" in os.listdir("/") else ""
 MENU = "menu"  # in NEXT: the home button asked for the menu, and not for the app of power-on
 SHELL = "shell"  # in NEXT: the Shell tile of the menu asked for the shell
-CONFIG = "/sd/home.json"
+CONFIG = HOME + "/home.json"
 START_WAIT_MS = 2000  # the app of power-on is named this long before it starts: a touch gives the shell
 W, H = display_driver.WIDTH, display_driver.HEIGHT
 # The tiles of the menu: 140x72 up to 480 px across (the ESP32-4848S040, three a row); on a wider
@@ -99,7 +103,7 @@ IT = {
     "Starting...": "Avvio...",
     "Touch the screen for the shell": "Tocca lo schermo per la shell",
     "Touch the screen or press a key for the shell": "Tocca lo schermo o premi un tasto per la shell",
-    "No apps: add them to /sd/home.json": "Nessuna app: aggiungile in /sd/home.json",
+    "No apps: add them to home.json": "Nessuna app: aggiungile in home.json",
     "Pull down from the top edge for the home button.": "Trascina giu' dal bordo in alto per la casetta.",
 }
 _italian = None
@@ -306,7 +310,7 @@ def _build_menu(folder):
     else:
         _tile(grid, lv.SYMBOL.KEYBOARD + "  Shell", ACCENT, _terminal)
     if not listed:
-        note = _label(screen, _t("No apps: add them to /sd/home.json"), 14, 0x9AA6B8)
+        note = _label(screen, _t("No apps: add them to home.json"), 14, 0x9AA6B8)
         note.align(lv.ALIGN.BOTTOM_LEFT, 4, 0)
     return screen
 
