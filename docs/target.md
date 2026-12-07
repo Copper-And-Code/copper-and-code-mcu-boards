@@ -2,8 +2,9 @@
 
 Recorded 2026-10-29 (Phase 0), for the RP2350 board. Since 2026-12-07 (v0.1.11) every board uses
 omnipython-lvgl from Copper-And-Code/omnipython-lvgl, our fork of PyDevices/omnipython-lvgl, at `OPL_SHA`
-in `scripts/build_esp32.sh` and `scripts/build.sh` (`a3565a4cc5fd74dbf4e1adac2ea0b67c5848ca94`, release 9.6.3,
-the same commit as upstream), with its `lvgl` submodule (LVGL 9.6.0, `d8a4e1d`), and the patch in
+in `scripts/build_esp32.sh` and `scripts/build.sh` (`2e14f26b860c3f8660f2924a470fd683816837a5`, tag v9.6.3-cac.1
+on the fork's branch `cac/9.6.3`: release 9.6.3 with one fix, a constructor that gets NULL from LVGL
+raises `RuntimeError` instead of crashing; v0.1.11 had 9.6.3 itself, `a3565a4`), with its `lvgl` submodule (LVGL 9.6.0, `d8a4e1d`), and the patch in
 `patches/omnipython-lvgl/` for the boards with LVGL's TLSF pools (stm32, rp2). From 2026-11-10 to v0.1.10 it was
 PyDevices/omnipython-lvgl `a13f5c7` (tag v9.5.54, LVGL 9.5, `85aa60d`; `665dec5` from 2026-11-11, `c34fbee` before);
 the lvgl-micropython and lvgl-bindings rows below are the RP2350 inputs up to v0.1.5.
