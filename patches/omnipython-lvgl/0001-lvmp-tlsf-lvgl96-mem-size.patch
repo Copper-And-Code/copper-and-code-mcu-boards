@@ -1,0 +1,12 @@
+diff --git a/ports/micropython/src/lvmp_tlsf.c b/ports/micropython/src/lvmp_tlsf.c
+index 35846ca..e087cd6 100644
+--- a/ports/micropython/src/lvmp_tlsf.c
++++ b/ports/micropython/src/lvmp_tlsf.c
+@@ -29,6 +29,7 @@
+ // lv_tlsf.c sizes its tables for LV_MEM_SIZE (and, before LVGL 9.6,
+ // LV_MEM_POOL_EXPAND_SIZE), which lv_conf_internal.h defines only with
+ // LV_STDLIB_BUILTIN: one TLSF per pool.
++#undef LV_MEM_SIZE  // LVGL 9.6 gives it a default with every allocator
+ #define LV_MEM_SIZE LVMP_POOL_BYTES
+ #if LVMP_TLSF_HAS_POOL_EXPAND
+ #define LV_MEM_POOL_EXPAND_SIZE 0
