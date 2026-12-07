@@ -57,5 +57,27 @@ hardware/                a printable box for the RP2350-Touch-LCD-4 (CadQuery, u
 
 ## License
 
-MIT, see [LICENSE](LICENSE), except the font in `examples/shell/ansifont.py`: SIL OFL 1.1, see [OFL.txt](examples/shell/OFL.txt). Third-party data and provenance (e.g. the ST7701S init
+The code of this repository is MIT, see [LICENSE](LICENSE), except the font in `examples/shell/ansifont.py`: SIL OFL 1.1, see [OFL.txt](examples/shell/OFL.txt). Third-party data and provenance (e.g. the ST7701S init
 sequence from Waveshare's demo) are listed in [docs/CREDITS.md](docs/CREDITS.md).
+
+The firmware images of the releases are built from this repository together with code of
+others, which keeps its own license; the MIT license of this repository does not apply to it:
+
+- in every image: MicroPython (MIT, with the third-party parts its `LICENSE` lists, such as
+  littlefs, FatFs and uzlib), LVGL (MIT, with the libraries and fonts it bundles) and
+  omnipython-lvgl (MIT);
+- in the ESP32 image: ESP-IDF (Apache-2.0) and the third-party code it links (FreeRTOS, lwIP,
+  Mbed TLS, wpa_supplicant, newlib, NimBLE and others, see ESP-IDF's `COPYRIGHT.rst`), and
+  Espressif's Wi-Fi, PHY and Bluetooth libraries (Apache-2.0); HomeDing's ST7701 init sequence
+  (BSD-3-Clause, [LICENSE-HomeDing.txt](modules/esp_rgb/LICENSE-HomeDing.txt));
+- in the STM32 images: STMicroelectronics' HAL and CMSIS (BSD-3-Clause), Arm's CMSIS-Core
+  (Apache-2.0), and STMicroelectronics' USB device library in MicroPython's `ports/stm32/usbdev`,
+  under the MCD-ST Liberty SW License Agreement V2 (SLA0044), which lets it run only on
+  STMicroelectronics devices and keeps it out of any open-source license;
+- in the RP2350 image: the Raspberry Pi Pico SDK (BSD-3-Clause), TinyUSB (MIT) and Mbed TLS
+  (Apache-2.0).
+
+The kits of the ESP32-4848S040 and of the STM32H7_CORE made by
+[Copper and Code Studio](https://github.com/Copper-And-Code/copper-and-code-studio) carry the
+texts of these licenses, in their `licenses` folder, next to the firmware. The releases of this
+repository do not carry them yet.
