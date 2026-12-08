@@ -4,7 +4,8 @@ MicroPython v1.29 with LVGL 9.6 (`import lvgl as lv`, PyDevices' omnipython-lvgl
 [Waveshare RP2350-Touch-LCD-4](https://www.waveshare.com/wiki/RP2350-Touch-LCD-4):
 RP2350B, 16 MB flash, 4" 480x480 ST7701S RGB panel, GT911 capacitive touch.
 
-This is an out-of-tree board. MicroPython is built with two patches of this repository, the
+This is an out-of-tree board. MicroPython is built with the patches of `patches/micropython/` (two of them for the
+RP2350), the
 binding from the Copper-And-Code fork with one fix, and one patch of the binding for LVGL's
 TLSF pools, which this board uses (see the
 [repository's README](../../../README.md)). The RGB panel is driven by `rgbpanel`, a user C module in this repo (PIO + DMA, no CPU and no

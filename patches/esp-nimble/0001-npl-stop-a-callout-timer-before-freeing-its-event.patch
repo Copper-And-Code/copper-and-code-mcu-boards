@@ -1,0 +1,54 @@
+npl (FreeRTOS): stop a callout's timer before freeing its event
+
+npl_freertos_callout_deinit() freed the callout's event (ble_npl_event_deinit sets
+ev.event to NULL) and only then stopped and deleted its esp_timer. A timer that fired in
+between ran ble_npl_event_fn_wrapper -> npl_freertos_eventq_put with a NULL event:
+"Guru Meditation Error: Core 0 panic'ed (LoadProhibited)" in the esp_timer task. It happens
+when BLE is turned off (MicroPython: bluetooth.BLE().active(False)), the teardown being in
+MicroPython's task on one core and the esp_timer task on the other. Seen on an
+ESP32-4848S040, 2026-12-04, after a scan had been stopped and BLE turned off at once.
+
+The timer is now stopped and deleted first, and the timer's callback leaves a callout
+whose event is gone alone. This narrows the window, it does not close it: a callback that has
+already passed that check when the timer is stopped can still run after the event is freed,
+or after the callout itself is freed. Closing it needs the teardown to wait for a running
+callback, which neither esp_timer_stop() nor this patch does.
+
+For ESP-IDF v5.5.2: components/bt/host/nimble/nimble (esp-nimble 9551ac3). Checked on 2026-12-08: Espressif has not changed this order in any later version: the same
+code on the esp-nimble commits that ESP-IDF v5.5.6 (`71a1fd7`), `release/v5.5` (`41057af`),
+`release/v6.0` (`93818ba`) and `master` (`a717f96`) point to; `master` adds a note in the
+function that the races of the callout's lifecycle remain.
+
+Copper and Code (mcu-boards), local patch, not sent upstream.
+
+--- a/porting/npl/freertos/src/npl_os_freertos.c
++++ b/porting/npl/freertos/src/npl_os_freertos.c
+@@ -661,6 +661,11 @@
+     struct ble_npl_callout_freertos *callout = (struct ble_npl_callout_freertos *)arg;
+     BLE_LL_ASSERT(callout);
+ 
++    /* A timer that fires while its callout is being taken down: nothing to do. */
++    if (!callout->ev.event) {
++        return;
++    }
++
+     if (callout->evq) {
+         ble_npl_eventq_put(callout->evq, &callout->ev);
+     } else {
+@@ -813,7 +818,6 @@
+     }
+ 
+     BLE_LL_ASSERT(callout->handle);
+-    ble_npl_event_deinit(&callout->ev);
+ #if CONFIG_BT_NIMBLE_USE_ESP_TIMER
+     if(esp_timer_stop(callout->handle))
+         ESP_LOGD(TAG, "Timer not stopped");
+@@ -823,6 +827,8 @@
+ #else
+     xTimerDelete(callout->handle, portMAX_DELAY);
+ #endif
++    /* The event goes after its timer: the timer's callback uses it. */
++    ble_npl_event_deinit(&callout->ev);
+ 
+ #if OS_MEM_ALLOC
+     os_memblock_put(&ble_freertos_co_pool,callout);

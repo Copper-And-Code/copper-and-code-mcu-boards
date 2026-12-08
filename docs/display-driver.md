@@ -22,6 +22,7 @@ older, there is no `CONTRACT`.
 | `BUFFERS` | How many framebuffers the driver uses: 2, or 1 when there was no room for two. |
 | `PERIOD_MS` | The period of the background service. |
 | `indev` | The touch input device, or `None` if no touch controller answered. |
+| `mouse` | The Bluetooth mouse's input device, a second pointer with a cursor (`cclink.pointer`): through a Copper and Code Link companion (V13LINK), or the board's own BLE on the ESP32-4848S040 (`blehid`, BLE on only once a device is bonded); both come from the copper-and-code-link repository, not published yet; `None` elsewhere, the RP2350 included. Not part of contract 1's promises yet. |
 | `start()` | Resumes the background service. Calling it while LVGL is being served does nothing. |
 | `stop()` | Suspends the background service, and the screen keeps the last image. Calling it twice does nothing. For programs that want their own loop. |
 | `running()` | `True` while LVGL is served in the background, including the short pause after a Ctrl-C (see below). |

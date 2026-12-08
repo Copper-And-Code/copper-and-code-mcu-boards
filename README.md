@@ -20,14 +20,21 @@ of lvgl-micropython, now archived), with LVGL 9.6. The binding is built from
 [our fork](https://github.com/Copper-And-Code/omnipython-lvgl), at tag `v9.6.3-cac.1`: PyDevices'
 release 9.6.3 with one fix of ours on top (a constructor that gets NULL from LVGL raises
 `RuntimeError` instead of crashing), not yet in PyDevices' repository. The build scripts apply
-three more patches from `patches/`:
+more patches from `patches/`:
 
 - `omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch`: LVGL's TLSF pools with LVGL 9.6
   (the STM32 and RP2350 boards);
 - `micropython/0001-rp2-board-sram-heap-hook.patch`: a board keeps part of the SRAM heap,
   for the RP2350's framebuffer when the PSRAM holds the heap;
 - `micropython/0002-rp2-rp2350-no-dcp-option.patch`: a float build without the RP2350's
-  double coprocessor, for the emulator variants.
+  double coprocessor, for the emulator variants;
+- `micropython/0003-readline-drop-unknown-csi-sequences.patch`: the REPL drops the escape
+  sequences it does not know (F5, Ctrl+arrows) instead of typing their last bytes;
+- `micropython/0004-nimble-gattc-read-long.patch`: `bluetooth.BLE.gattc_read` reads values
+  longer than one ATT packet (a BLE HID report map), for the ESP32;
+- `esp-nimble/0001-npl-stop-a-callout-timer-before-freeing-its-event.patch`: ESP-IDF 5.5.2's
+  NimBLE stops a timer before freeing its event (`scripts/build_esp32.sh` applies it to the
+  ESP-IDF tree in place).
 
 The pinned commits are in [docs/target.md](docs/target.md).
 
@@ -62,6 +69,22 @@ scripts/build.sh esp32 ESP32_4848S040               # needs ESP-IDF v5.5.2, see 
 scripts/build.sh stm32 STM32F769_DISCO              # flash with st-flash (ST-LINK on the board)
 ```
 
+The Copper and Code Link, a companion board, lives in the copper-and-code-link repository,
+**not published yet**. Two builds take files from it, from the directory `copper-and-code-link`
+next to this repository, or from `CCLINK_DIR`:
+
+- `scripts/build.sh stm32 STM32H7_CORE V13LINK`, the V1.3 with the Link: without that
+  repository the build stops;
+- the BLE input of the ESP32-4848S040 (`blehid`, a Bluetooth mouse, keyboard or gamepad on the
+  board): without it the image is built with no BLE input, and the build says so.
+
+While that repository is not public, no image of a release holds code of the Link: the
+ESP32-4848S040 images of the releases are built with `CCLINK_DIR=none`, and V13LINK is in no
+release ([docs/decisions.md](docs/decisions.md)).
+
+The ESP32 build also patches ESP-IDF's NimBLE in the ESP-IDF checkout, only with
+`PATCH_ESP_IDF=1` ([docs/esp32-4848s040.md](docs/esp32-4848s040.md)).
+
 Flashing an STM32 board over USB: [docs/flash-dfu.md](docs/flash-dfu.md). Over the UART
 (ST bootloader): `scripts/stm32_uart_flash.py flash <file>.hex --verify`; use the script
 of a commit after v0.1.5, the older one fails on images over 1 MB, which every STM32 image
@@ -77,7 +100,7 @@ modules/                 user C modules (rgbpanel: RGB panel scan-out with PIO +
 python/                  frozen drivers (display_driver.py, gt911.py, ui.py, buzzer.py)
 examples/                small LVGL examples to run with mpremote
 scripts/                 build scripts; UART flasher and script runner (STM32)
-patches/<project>/       patches to the pinned external sources, applied by scripts/build.sh
+patches/<project>/       patches to the pinned external sources, applied by the build scripts
 licenses/                the license texts of the code of others in the images (scripts/licenses.py)
 tests/hil/               tests run on the board with mpremote; tests/host/ on the unix port
 docs/                    measurements, logs (docs/log/), credits, upstream reports
@@ -88,6 +111,10 @@ hardware/                a printable box for the RP2350-Touch-LCD-4 (CadQuery, u
 
 The code of this repository is MIT, see [LICENSE](LICENSE), except the font in `examples/shell/ansifont.py`: SIL OFL 1.1, see [OFL.txt](examples/shell/OFL.txt). Third-party data and provenance (e.g. the ST7701S init
 sequence from Waveshare's demo) are listed in [docs/CREDITS.md](docs/CREDITS.md).
+
+Each patch of `patches/` is under the license of the files it changes: MIT for
+`patches/micropython/` (MicroPython) and `patches/omnipython-lvgl/` (omnipython-lvgl),
+Apache-2.0 for `patches/esp-nimble/` (NimBLE, in Espressif's esp-nimble).
 
 The firmware images of the releases are built from this repository together with code of
 others, which keeps its own license; the MIT license of this repository does not apply to it:

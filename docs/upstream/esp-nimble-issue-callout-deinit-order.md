@@ -42,17 +42,19 @@ filing, and say how the two differ.
 
 `patches/esp-nimble/0001-npl-stop-a-callout-timer-before-freeing-its-event.patch`
 (branch `companion`): the timer is stopped and deleted first, then the event is freed; the
-timer's callback returns at once when `ev.event` is NULL (a callback already running when the
-timer is stopped).
+timer's callback returns at once when `ev.event` is NULL. It narrows the window and does not
+close it: a callback that has passed that check when the timer is stopped can still use the
+event, or the callout, after they are freed. Closing it needs the teardown to wait for a
+callback that is running; the report should say so and leave the design to Espressif.
 
 ## Versions
 
 ESP-IDF v5.5.2 (esp-nimble `9551ac3`). Checked on 2026-12-08: the same order in
-`npl_freertos_callout_deinit()` on esp-nimble `nimble-1.10.0-idf` (`a717f96b5b`, the commit
-ESP-IDF `master` points to) and on the commit ESP-IDF `release/v5.5` points to (`41057af`);
-`master` has a note in that function that race conditions remain in the callout's lifecycle.
-Not tried on ESP-IDF v5.5.6, the latest v5.5 release: try it first, and file only if it still
-crashes.
+`npl_freertos_callout_deinit()` on the esp-nimble commits that ESP-IDF v5.5.6 (`71a1fd7`, the
+latest v5.5 release), `release/v5.5` (`41057af`), `release/v6.0` (`93818ba`) and `master`
+(`a717f96b5b`, branch `nimble-1.10.0-idf`) point to; `master` has a note in that function that
+race conditions remain in the callout's lifecycle. Not run on ESP-IDF v5.5.6: its code has the
+same order, but the crash was not tried there.
 
 ## The upstream's rules (read on 2026-12-08)
 

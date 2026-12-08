@@ -1,0 +1,24 @@
+readline: drop CSI sequences it does not know, whole.
+The state machine kept one parameter digit: ESC [ 15 ~ (F5) left a "~" in the line, and
+ESC [ 1 ; 5 D (Ctrl+Left without the emacs word moves, as on stm32) typed "5D". Parameter
+bytes 0x30-0x3F are now read up to the final byte and the sequence is dropped. For keyboards
+that send the full xterm keys (Copper and Code Link's Bluetooth keyboard, a PC terminal).
+Test: copper-and-code-link tests/test_readline_xterm.py on unix builds.
+
+diff --git a/shared/readline/readline.c b/shared/readline/readline.c
+index f44f6cc..6a099d6 100644
+--- a/shared/readline/readline.c
++++ b/shared/readline/readline.c
+@@ -442,6 +442,12 @@ delete_key:
+             // ctrl+left
+             goto backward_word;
+         #endif
++        } else if (c >= '0' && c <= '?') {
++            // More parameter bytes (ECMA-48 0x30-0x3F): ESC [ 15 ~ (F5), ESC [ 1 ; 5 D
++            // (Ctrl+Left without the word moves), ESC [ 3 ; 5 ~ ... Read them up to the final
++            // byte and drop the sequence, so that none of it is typed into the line.
++            rl.escape_seq_buf[0] = 0;
++            return -1;
+         } else {
+             DEBUG_printf("(ESC [ %c %d)", rl.escape_seq_buf[0], c);
+         }
