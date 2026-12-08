@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Host test of apply_patches() in scripts/build.sh, on a throwaway git repo.
+# Host test of apply_patches() in scripts/patches.sh, on a throwaway git repo.
 #
 #   tests/host/test_build_patches.sh
 #
@@ -10,7 +10,7 @@ T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
 {
     echo 'set -euo pipefail; REPO=/x; die() { printf "error: %s\n" "$*" >&2; exit 1; }'
-    sed -n '/^apply_patches() {/,/^}/p' "$HERE/../../scripts/build.sh"
+    sed -n '/^apply_patches() {/,/^}/p' "$HERE/../../scripts/patches.sh"
     echo 'apply_patches "$1" "$2"'
 } > "$T/harness.sh"
 

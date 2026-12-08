@@ -1,0 +1,47 @@
+nimble: read long values in gattc_read
+
+gattc_read did one ATT Read, so a value longer than the MTU allows came cut: the HID report
+map of a BLE mouse with MTU 23 came as its first 22 bytes. ble_gattc_read_long reads the rest
+with Read Blob: one _IRQ_GATTC_READ_RESULT per piece, then one _IRQ_GATTC_READ_DONE. A short
+value still comes as one result.
+
+Copper and Code (mcu-boards), local patch, not sent upstream.
+
+--- a/extmod/nimble/modbluetooth_nimble.c
++++ b/extmod/nimble/modbluetooth_nimble.c
+@@ -1445,24 +1445,31 @@
+ }
+ 
+ static int ble_gattc_attr_read_cb(uint16_t conn_handle, const struct ble_gatt_error *error, struct ble_gatt_attr *attr, void *arg) {
+-    uint16_t handle = attr ? attr->handle : (error ? error->att_handle : 0xffff);
++    // The value handle comes through arg: NimBLE gives none at the end of a long read (nor
++    // with most errors).
++    uint16_t handle = (uint16_t)(uintptr_t)arg;
+     DEBUG_printf("ble_gattc_attr_read_cb: conn_handle=%d status=%d handle=%d\n", conn_handle, error->status, handle);
+     if (!mp_bluetooth_is_active()) {
+         return 0;
+     }
+     if (error->status == 0) {
++        // A long read: one result per piece (ATT Read, then Read Blob while pieces are full).
+         gattc_on_data_available(MP_BLUETOOTH_IRQ_GATTC_READ_RESULT, conn_handle, attr->handle, attr->om);
++        return 0;
+     }
+-    mp_bluetooth_gattc_on_read_write_status(MP_BLUETOOTH_IRQ_GATTC_READ_DONE, conn_handle, handle, error->status);
++    // BLE_HS_EDONE: the whole value has been read.
++    mp_bluetooth_gattc_on_read_write_status(MP_BLUETOOTH_IRQ_GATTC_READ_DONE, conn_handle, handle,
++        error->status == BLE_HS_EDONE ? 0 : error->status);
+     return 0;
+ }
+ 
+-// Initiate read of a value from the remote peripheral.
++// Initiate read of a value from the remote peripheral. Values longer than the MTU allows
++// (an HID report map) come as several _IRQ_GATTC_READ_RESULT, then one _IRQ_GATTC_READ_DONE.
+ int mp_bluetooth_gattc_read(uint16_t conn_handle, uint16_t value_handle) {
+     if (!mp_bluetooth_is_active()) {
+         return ERRNO_BLUETOOTH_NOT_ACTIVE;
+     }
+-    int err = ble_gattc_read(conn_handle, value_handle, &ble_gattc_attr_read_cb, NULL);
++    int err = ble_gattc_read_long(conn_handle, value_handle, 0, &ble_gattc_attr_read_cb, (void *)(uintptr_t)value_handle);
+     return ble_hs_err_to_errno(err);
+ }
+ 

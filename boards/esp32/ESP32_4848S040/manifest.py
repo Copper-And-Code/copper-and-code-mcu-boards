@@ -23,3 +23,13 @@ module("display_driver.py", base_path="$(BOARD_DIR)/../../../python/esp32")
 module("audio.py", base_path="$(BOARD_DIR)/../../../python/esp32")
 module("ui.py", base_path="$(BOARD_DIR)/../../../python")
 module("buzzer.py", base_path="$(BOARD_DIR)/../../../python")
+
+# A BLE mouse, keyboard or gamepad straight on the board (Copper and Code Link, path B): blehid
+# and the LVGL pointer, frozen from that repo (CCLINK_DIR, by default next to this one); a build
+# without it has no BLE input and display_driver goes on without.
+import os
+
+_cc = os.environ.get("CCLINK_DIR", "/opt/devel/lvgl/copper-and-code-link")
+if os.path.isdir(_cc + "/host/blehid"):
+    package("blehid", base_path=_cc + "/host")
+    package("cclink", files=("__init__.py", "pointer.py"), base_path=_cc + "/host")

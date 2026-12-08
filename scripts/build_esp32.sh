@@ -9,7 +9,8 @@
 #
 # Environment:
 #   WORK_DIR   where the sources live (default: .work/esp32 in this repo)
-#   IDF_PATH   an ESP-IDF checkout at the pinned version, with its tools installed
+#   IDF_PATH   an ESP-IDF checkout at the pinned version, with its tools installed; the
+#              patches of patches/esp-nimble/ are applied to it, in place
 #              (default: the one already exported, else /opt/devel/espressif/v$IDF_VER/esp-idf)
 #   IDF_TOOLS_PATH  passed to ESP-IDF if set
 #   JOBS       parallel jobs (default: nproc)
@@ -53,13 +54,21 @@ checkout() {
     fi
     head=$(git -C "$dir" rev-parse HEAD)
     [[ $head == "$sha" ]] || die "$dir is at ${head:0:12}, expected ${sha:0:12}"
-    [[ -z $(git -C "$dir" status --porcelain --untracked-files=no) ]] || die "$dir has local changes"
 }
+
+# apply_patches: scripts/patches.sh (MicroPython is pinned to the same commit as scripts/build.sh,
+# so the same patches/micropython/ applies; the rp2 ones touch only ports/rp2)
+# shellcheck source=scripts/patches.sh
+. "$REPO/scripts/patches.sh"
 
 log "sources in $WORK_DIR"
 checkout "$MPY_URL" "refs/tags/$MPY_REF" "$MPY_SHA" "$WORK_DIR/micropython"
 checkout "$OPL_URL" "$OPL_SHA" "$OPL_SHA" "$WORK_DIR/omnipython-lvgl"
 git -C "$WORK_DIR/omnipython-lvgl" submodule update -q --init --depth 1 lvgl
+[[ -z $(git -C "$WORK_DIR/omnipython-lvgl" status --porcelain --untracked-files=no) ]] ||
+    die "$WORK_DIR/omnipython-lvgl has local changes"
+log "patches"
+apply_patches "$WORK_DIR/micropython" "$REPO/patches/micropython"
 
 log "ESP-IDF"
 IDF_PATH=${IDF_PATH:-/opt/devel/espressif/v$IDF_VER/esp-idf}
@@ -68,6 +77,10 @@ IDF_PATH=${IDF_PATH:-/opt/devel/espressif/v$IDF_VER/esp-idf}
 . "$IDF_PATH/export.sh" >/dev/null
 [[ $(idf.py --version) == *"v$IDF_VER"* ]] || die "need ESP-IDF v$IDF_VER, found $(idf.py --version)"
 idf.py --version
+# patches/esp-nimble/ on ESP-IDF's NimBLE, a submodule of the ESP-IDF checkout. Applied in
+# place: every ESP32 build that uses this checkout gets them, and ESP-IDF then calls itself
+# "-dirty". To take them out: git -C <that directory> checkout .
+apply_patches "$IDF_PATH/components/bt/host/nimble/nimble" "$REPO/patches/esp-nimble"
 
 MPY=$WORK_DIR/micropython
 export OMNIPYTHON_LVGL_DIR=$WORK_DIR/omnipython-lvgl

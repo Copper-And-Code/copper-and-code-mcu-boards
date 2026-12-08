@@ -20,14 +20,21 @@ of lvgl-micropython, now archived), with LVGL 9.6. The binding is built from
 [our fork](https://github.com/Copper-And-Code/omnipython-lvgl), at tag `v9.6.3-cac.1`: PyDevices'
 release 9.6.3 with one fix of ours on top (a constructor that gets NULL from LVGL raises
 `RuntimeError` instead of crashing), not yet in PyDevices' repository. The build scripts apply
-three more patches from `patches/`:
+more patches from `patches/`:
 
 - `omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch`: LVGL's TLSF pools with LVGL 9.6
   (the STM32 and RP2350 boards);
 - `micropython/0001-rp2-board-sram-heap-hook.patch`: a board keeps part of the SRAM heap,
   for the RP2350's framebuffer when the PSRAM holds the heap;
 - `micropython/0002-rp2-rp2350-no-dcp-option.patch`: a float build without the RP2350's
-  double coprocessor, for the emulator variants.
+  double coprocessor, for the emulator variants;
+- `micropython/0003-readline-drop-unknown-csi-sequences.patch`: the REPL drops the escape
+  sequences it does not know (F5, Ctrl+arrows) instead of typing their last bytes;
+- `micropython/0004-nimble-gattc-read-long.patch`: `bluetooth.BLE.gattc_read` reads values
+  longer than one ATT packet (a BLE HID report map), for the ESP32;
+- `esp-nimble/0001-npl-stop-a-callout-timer-before-freeing-its-event.patch`: ESP-IDF 5.5.2's
+  NimBLE stops a timer before freeing its event (`scripts/build_esp32.sh` applies it to the
+  ESP-IDF tree in place).
 
 The pinned commits are in [docs/target.md](docs/target.md).
 
@@ -77,7 +84,7 @@ modules/                 user C modules (rgbpanel: RGB panel scan-out with PIO +
 python/                  frozen drivers (display_driver.py, gt911.py, ui.py, buzzer.py)
 examples/                small LVGL examples to run with mpremote
 scripts/                 build scripts; UART flasher and script runner (STM32)
-patches/<project>/       patches to the pinned external sources, applied by scripts/build.sh
+patches/<project>/       patches to the pinned external sources, applied by the build scripts
 licenses/                the license texts of the code of others in the images (scripts/licenses.py)
 tests/hil/               tests run on the board with mpremote; tests/host/ on the unix port
 docs/                    measurements, logs (docs/log/), credits, upstream reports
