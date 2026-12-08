@@ -11,9 +11,9 @@ file of each text) and the texts:
 
 - licenses/common/ and licenses/<port>/ of this repository, unchanged: the source of these
   texts, also for the kits of Copper and Code Studio (docs/decisions.md, 2026-12-08). The first
-  line of each says where it comes from; a text that names a version of MicroPython, LVGL,
-  ESP-IDF or omnipython-lvgl other than the pinned one stops the script, so that a bump of the
-  pins makes someone read the texts again;
+  line of each says where it comes from; a first line that names a version of MicroPython, LVGL,
+  ESP-IDF, omnipython-lvgl or the mdns component other than the one of the build stops the
+  script, so that a bump of the pins makes someone read the texts again;
 - read from the pinned sources of this build: MicroPython's LICENSE, LVGL's LICENCE.txt, this
   repository's LICENSE; on the rp2 port the Pico SDK's, TinyUSB's and Mbed TLS's; on the esp32
   port HomeDing's (modules/esp_rgb);
@@ -103,9 +103,11 @@ def libm_text(map_text, mpy, mpy_ref):
 
 def check_versions(name, first_line, pins):
     for label, pattern, want in (
-        ("MicroPython", r"MicroPython (v[\d.]+)", pins["mpy_ref"]),
-        ("LVGL", r"LVGL (v[\d.]+)", pins["lvgl"]),
-        ("ESP-IDF", r"ESP-IDF (v[\d.]+)", pins["idf"]),
+        ("MicroPython", r"MicroPython (v\d+(?:\.\d+)*)", pins["mpy_ref"]),
+        ("LVGL", r"LVGL (v\d+(?:\.\d+)*)", pins["lvgl"]),
+        ("ESP-IDF", r"ESP-IDF (v\d+(?:\.\d+)*)", pins["idf"]),
+        # MicroPython asks for "~1.3.0": the component manager takes the newest 1.3.x.
+        ("espressif/mdns", r"espressif/mdns (v\d+(?:\.\d+)*)", pins["mdns"]),
         ("omnipython-lvgl", r"omnipython-lvgl at ([0-9a-f]{7})", pins["opl"]),
     ):
         m = re.search(pattern, first_line)
@@ -135,7 +137,13 @@ def main():
                   (a.opl / "lvgl" / "include" / "lvgl" / "lv_version.h").read_text(), re.S)
     lvgl = "v%s.%s.%s" % m.groups()
     pins = {"mpy_ref": a.mpy_ref, "lvgl": lvgl, "opl": a.opl_sha[:7],
-            "idf": f"v{a.idf_ver}" if a.idf_ver else ""}
+            "idf": f"v{a.idf_ver}" if a.idf_ver else "", "mdns": ""}
+    if a.port == "esp32":
+        comp = a.mpy / "ports" / "esp32" / "managed_components" / "espressif__mdns" / "idf_component.yml"
+        v = re.search(r"^version: *\"?([\d.]+)", comp.read_text(), re.M) if comp.exists() else None
+        if not v:
+            die(f"no version of espressif/mdns in {comp}")
+        pins["mdns"] = "v" + v.group(1)
     map_text = Path(a.map).read_text(errors="replace")
 
     texts = {}  # name in the zip: content

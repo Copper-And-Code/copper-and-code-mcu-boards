@@ -23,13 +23,15 @@ A security problem is not reported in an issue: see [SECURITY.md](SECURITY.md).
 
 ## Building and testing
 
-`scripts/build.sh <port> <BOARD> [VARIANT]` fetches the pinned sources and toolchain and builds
+`scripts/build.sh <port> <BOARD> [VARIANT]` fetches the pinned sources and, for the rp2 and stm32
+ports, the toolchain, and builds; the esp32 port needs ESP-IDF v5.5.2 installed (`IDF_PATH`, see
+`scripts/build_esp32.sh`)
 ([README](README.md#build), [Building](docs/target.md)). The CI builds the boards of the
 releases when a push or a pull request changes their files. Before a pull request:
 
 - build every board your change touches;
-- run the host tests that concern it, on MicroPython's unix port (`tests/host/`: each file says
-  how), and `tests/host/test_build_patches.sh` after a change to `scripts/` or `patches/`;
+- run the host tests that concern it (`tests/host/`: each file says how, on CPython or on
+  MicroPython's unix port), and `tests/host/test_build_patches.sh` after a change to `scripts/` or `patches/`;
 - on hardware, run the tests of `tests/hil/` for the boards you have, and keep their output in
   `docs/log/`. Say which boards you could not try.
 
@@ -42,7 +44,9 @@ releases when a push or a pull request changes their files. Before a pull reques
   says that it was not verified. A measurement says on which board and which commit.
 - A change to the sources of others (MicroPython, omnipython-lvgl, ESP-IDF) goes in `patches/`
   with a draft for its upstream in `docs/upstream/`.
-- The code of this repository is MIT ([LICENSE](LICENSE)): a contribution is accepted under it.
+- The code of this repository is MIT ([LICENSE](LICENSE)), but for the files that say otherwise
+  (`examples/shell/ansifont.py`, SIL OFL 1.1): a contribution is accepted under the license of
+  the file it changes, MIT for a new file.
   Code of others keeps its license; its text goes in `licenses/` (`scripts/licenses.py`).
 
 ## Contributions written with an AI assistant

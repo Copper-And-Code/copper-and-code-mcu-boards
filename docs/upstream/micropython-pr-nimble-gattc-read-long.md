@@ -1,6 +1,8 @@
 <!--
 Draft pull request for micropython/micropython. Written on 2026-12-08 in the audit of the public repositories. Not filed.
 Review, then file it yourself: no agent opens issues or pull requests upstream.
+The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
+out of what is filed.
 -->
 
 # extmod/nimble: `gattc_read` reads values longer than the MTU
@@ -11,7 +13,8 @@ The patch is on the branch `companion` of copper-and-code-mcu-boards, not on `ma
 
 On an ESP32 (NimBLE), connect as a central to a peripheral with a characteristic longer than
 the ATT MTU allows (MTU 23: more than 22 bytes), for example the HID report map of a BLE mouse,
-and call `ble.gattc_read(conn, value_handle)`. One `_IRQ_GATTC_READ_RESULT` arrives with the
+and call `ble.gattc_read(conn, value_handle)`. From reading the code (not run again in this
+audit, see "Before sending"): one `_IRQ_GATTC_READ_RESULT` arrives with the
 first 22 bytes, then `_IRQ_GATTC_READ_DONE` with status 0: the value is cut and nothing says
 so. `mp_bluetooth_gattc_read()` calls `ble_gattc_read()`, one ATT Read.
 

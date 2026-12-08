@@ -14,8 +14,9 @@ the releases did not carry the texts. Copper and Code Studio's kits did, from it
   the pinned one;
 - `scripts/build.sh` and `scripts/build_esp32.sh` leave `<image>-licenses.zip` next to each image,
   and a release carries it and lists it in `SHA256SUMS` (`docs/programming.md`);
-- Studio's kits can take the texts from here, as they already take files of this repository
-  (`boardFiles` of `tools/board_kit.py`). Until Studio does, its `tools/kits/licenses/` is a copy:
-  the texts here were taken from Studio's `213118a` unchanged, but for `stm32/libm.txt`, which the
-  script makes from the linker's map of each build. The change in Studio is for its own agent
-  or the owner, not made here.
+- Studio's kits are meant to take the texts from here, as they already take files of this
+  repository (`boardFiles` of `tools/board_kit.py`), but they do not yet: Studio still keeps its
+  own copy in `tools/kits/licenses/`. The texts here were taken from Studio's `213118a`, but for
+  `stm32/libm.txt`, which the script makes from the linker's map of each build; they were
+  corrected since (code128 is BSD-2-Clause, LVGL's TLSF added). Pointing Studio's kits at this
+  folder is a change for Studio's maintainers, not made here.

@@ -2,7 +2,7 @@
 
 **Status:** the latest release is
 [v0.1.12](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.12)
-(2026-12-07): built for every board, not yet tried on a board. v0.1.11, which differs from it
+(2026-12-07): built for every board of the releases, not yet tried on a board. v0.1.11, which differs from it
 by one fix of the binding, was tried on an ESP32-4848S040 and an STM32H7_CORE V1.3; the other
 boards were last tried with older firmware (the figures in the table below).
 
@@ -106,8 +106,10 @@ others, which keeps its own license; the MIT license of this repository does not
 - in the RP2350 image: the Raspberry Pi Pico SDK (BSD-3-Clause), TinyUSB (MIT) and Mbed TLS
   (Apache-2.0).
 
-The texts of these licenses are in `licenses/`. `scripts/build.sh` puts those of what an image
-links in `<image>-licenses.zip`, next to the image in `dist/`, and a release carries that zip
+The texts of these licenses are in `licenses/`, but for MicroPython's, LVGL's and, in the RP2350
+image, the Pico SDK's, TinyUSB's and Mbed TLS's, which are read from the pinned sources at build
+time (`licenses/README.md`). `scripts/build.sh` puts those of what an image links in
+`<image>-licenses.zip`, next to the image in `dist/`, and a release carries that zip
 with each image (from the release after v0.1.12; the earlier releases do not have it). The kits
 of the ESP32-4848S040 and of the STM32H7_CORE made by
 [Copper and Code Studio](https://github.com/Copper-And-Code/copper-and-code-studio) carry the

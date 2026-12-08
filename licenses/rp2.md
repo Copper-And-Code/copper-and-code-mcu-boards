@@ -21,7 +21,7 @@ links, read from the linker's map of a build of the same sources:
 | re1.5, for `re` | BSD-3-Clause | `re1.5.txt` |
 | omnipython-lvgl, the binding of LVGL | MIT | `omnipython-lvgl.txt` |
 | LVGL | MIT | `LVGL.txt` |
-| In LVGL: LodePNG, QR Code generator, AnimatedGIF, code128, printf | Zlib, MIT, Apache-2.0, BSD-3-Clause, MIT | `lodepng.txt`, `qrcodegen.txt`, `AnimatedGIF.txt`, `code128.txt`, `printf.txt` |
+| In LVGL: LodePNG, QR Code generator, AnimatedGIF, code128, printf, TLSF (the allocator of the pools) | Zlib, MIT, Apache-2.0, BSD-2-Clause, MIT, BSD-3-Clause | `lodepng.txt`, `qrcodegen.txt`, `AnimatedGIF.txt`, `code128.txt`, `printf.txt`, `lv_tlsf.txt` |
 | In LVGL's built-in fonts: Montserrat and the symbols of Font Awesome 5 | SIL OFL 1.1 | `Montserrat-OFL.txt`, `FontAwesome5.txt` |
 
 The GCC runtime library (libgcc) is under the GCC Runtime Library Exception, which asks for no

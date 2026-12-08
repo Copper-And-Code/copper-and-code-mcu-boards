@@ -4,9 +4,9 @@ name: build stm32
 
 on:
   push:
-    paths: [boards/stm32/**, modules/**, python/**, patches/**, licenses/**, scripts/licenses.py, scripts/build.sh, .github/workflows/build-stm32.yml]
+    paths: [boards/stm32/**, modules/**, python/**, patches/**, licenses/**, LICENSE, scripts/licenses.py, scripts/build.sh, .github/workflows/build-stm32.yml]
   pull_request:
-    paths: [boards/stm32/**, modules/**, python/**, patches/**, licenses/**, scripts/licenses.py, scripts/build.sh, .github/workflows/build-stm32.yml]
+    paths: [boards/stm32/**, modules/**, python/**, patches/**, licenses/**, LICENSE, scripts/licenses.py, scripts/build.sh, .github/workflows/build-stm32.yml]
   workflow_dispatch:
 
 permissions:

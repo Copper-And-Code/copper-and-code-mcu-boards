@@ -1,6 +1,8 @@
 <!--
 Draft pull request for micropython/micropython. Written on 2026-12-08 in the audit of the public repositories. Not filed.
 Review, then file it yourself: no agent opens issues or pull requests upstream.
+The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
+out of what is filed.
 -->
 
 # shared/readline: drop CSI sequences it does not know, whole
@@ -9,13 +11,15 @@ The patch is on the branch `companion` of copper-and-code-mcu-boards, not on `ma
 
 ## Smallest case
 
-At the REPL of any port, from a terminal that sends xterm function keys, press F5
-(`ESC [ 1 5 ~`): a `~` is typed into the line. On a port without the emacs word moves (stm32),
-Ctrl+Left (`ESC [ 1 ; 5 D`) types `5D`. With the unix port, from a shell:
+Read from the code, not run again in this audit: at the REPL of any port, from a terminal that
+sends xterm function keys, press F5 (`ESC [ 1 5 ~`): a `~` is typed into the line. On a port
+without the emacs word moves (stm32), Ctrl+Left (`ESC [ 1 ; 5 D`) types `5D`. With the unix port, from a shell:
 `printf 'x\033[15~\r' | micropython -i` (not run in this audit; check the REPL echoes `x~`).
 
-The state machine of `readline_process_char()` keeps one parameter digit after `ESC [`; the
-bytes that follow it are taken as text.
+The state machine of `readline_process_char()` keeps one parameter digit after `ESC [` and
+reads one more byte: if that byte is not one it knows (`~`, or `;` and the word moves), it is
+dropped and the sequence ends there, so every byte after it is taken as text. For F5 the `5`
+is dropped and the `~` typed; for Ctrl+Left the `;` is dropped and `5D` typed.
 
 ## The change
 

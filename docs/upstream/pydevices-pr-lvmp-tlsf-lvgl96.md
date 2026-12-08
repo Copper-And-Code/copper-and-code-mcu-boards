@@ -1,6 +1,8 @@
 <!--
 Draft pull request for PyDevices/omnipython-lvgl. Written on 2026-12-08 in the audit of the public repositories. Not filed.
 Review, then file it yourself: no agent opens issues or pull requests upstream.
+The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
+out of what is filed.
 -->
 
 # `lvmp_tlsf.c`: LVGL 9.6 defines `LV_MEM_SIZE` with every allocator

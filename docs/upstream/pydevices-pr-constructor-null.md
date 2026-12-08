@@ -1,6 +1,8 @@
 <!--
 Draft pull request for PyDevices/omnipython-lvgl. Written on 2026-12-08 in the audit of the public repositories. Not filed.
 Review, then file it yourself: no agent opens issues or pull requests upstream.
+The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
+out of what is filed.
 -->
 
 # A constructor that gets NULL from LVGL raises `RuntimeError` instead of crashing
@@ -53,6 +55,6 @@ Release 9.6.3 (`a3565a4`). Still the same on `main` at `eb813289d2` (2026-12-07)
   asks, in plain prose, what changes for a user, why, how it was checked (what was run and what was
   seen) and what was not verified.
 - Neither file says anything about contributions written with an AI assistant. Say it in the pull
-  request anyway, as this repository's own commits do (`Co-Authored-By`).
+  request anyway, as the commits of copper-and-code-mcu-boards do (`Co-Authored-By`).
 - [Code of conduct](https://github.com/PyDevices/.github/blob/main/CODE_OF_CONDUCT.md) of the
   organisation.

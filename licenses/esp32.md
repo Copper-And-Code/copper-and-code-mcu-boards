@@ -19,7 +19,7 @@ links, read from the linker's map of a build of the same sources:
 | Berkeley DB 1.x, for `btree` | BSD | `berkeley-db.txt` |
 | omnipython-lvgl, the binding of LVGL | MIT | `omnipython-lvgl.txt` |
 | LVGL | MIT | `LVGL.txt` |
-| In LVGL: LodePNG, QR Code generator, AnimatedGIF, code128, printf | Zlib, MIT, Apache-2.0, BSD-3-Clause, MIT | `lodepng.txt`, `qrcodegen.txt`, `AnimatedGIF.txt`, `code128.txt`, `printf.txt` |
+| In LVGL: LodePNG, QR Code generator, AnimatedGIF, code128, printf, TLSF (the allocator of the pools) | Zlib, MIT, Apache-2.0, BSD-2-Clause, MIT, BSD-3-Clause | `lodepng.txt`, `qrcodegen.txt`, `AnimatedGIF.txt`, `code128.txt`, `printf.txt`, `lv_tlsf.txt` |
 | In LVGL's built-in fonts: Montserrat and the symbols of Font Awesome 5 | SIL OFL 1.1 | `Montserrat-OFL.txt`, `FontAwesome5.txt` |
 | ESP-IDF, and Espressif's Wi-Fi, PHY and Bluetooth controller libraries | Apache-2.0 | `ESP-IDF.txt` |
 | The third-party code of ESP-IDF and of the chip's ROM, summarised by Espressif | various | `ESP-IDF-COPYRIGHT.txt` |

@@ -1,6 +1,8 @@
 <!--
 Draft pull request for micropython/micropython. Written on 2026-12-08 in the audit of the public repositories. Not filed.
 Review, then file it yourself: no agent opens issues or pull requests upstream.
+The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
+out of what is filed.
 -->
 
 # rp2: `MICROPY_RP2350_NO_DCP`, a float build without the RP2350's double coprocessor

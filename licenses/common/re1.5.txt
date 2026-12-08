@@ -5,8 +5,9 @@ Source: MicroPython v1.29.0, lib/re1.5 (BSD-3-Clause), used by the re module
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-The text of the BSD-3-Clause license that MicroPython's LICENSE names for lib/re15, the file's LICENSE not being in MicroPython
-(https://spdx.org/licenses/BSD-3-Clause.html), with the copyright holders of the file:
+The LICENSE file named above is not in MicroPython. MicroPython's LICENSE lists lib/re1.5 (as
+"re15") under BSD-3-Clause; here is that license's text (https://spdx.org/licenses/BSD-3-Clause.html),
+with the copyright holders of the file:
 
 Copyright (c) 2007-2009 Russ Cox; 2014 Paul Sokolovsky.
 

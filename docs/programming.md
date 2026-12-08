@@ -182,14 +182,19 @@ weather and the games, all on the SD card.
 
 ## For the maintainer: what a release carries
 
-`scripts/build.sh` leaves in `dist/`, for each board, the image and `<image>-licenses.zip`,
-each with its `.sha256`. Built from the tag (`git describe` gives `v0.1.12`), the names are
-those of the release. A release carries both files of every board, and one `SHA256SUMS` over
-all of them:
+`scripts/build.sh` leaves in `dist/`, for each board of the releases, the image and
+`<image>-licenses.zip`, each with its `.sha256`. Built from a tag (`git describe` gives the tag
+alone), the names are those of the release. The zip comes with the releases after v0.1.12; the
+earlier ones do not have it. A release carries both files of every board, and one `SHA256SUMS`
+over all of them. `dist/` keeps the files of earlier builds too, so name the release's own,
+and check that every image has its zip:
 
 ```bash
 cd dist
-sha256sum *.uf2 *.dfu *.hex *.bin *-licenses.zip > SHA256SUMS
+REV=v0.1.13                     # the tag of the release
+files=$(ls *-"$REV".uf2 *-"$REV".dfu *-"$REV".hex *-"$REV".bin 2>/dev/null)
+for f in $files; do [ -f "${f%.*}-licenses.zip" ] || echo "no zip for $f"; done
+sha256sum $files $(for f in $files; do echo "${f%.*}-licenses.zip"; done) > SHA256SUMS
 ```
 
 The zip is made by `scripts/licenses.py` from `licenses/` and the pinned sources: see the

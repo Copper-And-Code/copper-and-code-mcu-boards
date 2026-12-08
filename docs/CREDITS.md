@@ -18,7 +18,7 @@
   can be read in pull requests that were closed without being merged:
   `boards/stm32/STM32H7_CORE/` from commit `7d0f87a84`, the head of
   [micropython/micropython#19262](https://github.com/micropython/micropython/pull/19262);
-  `boards/stm32/{DEV190806042,FK743M5-XIH6}/` `mpconfigboard.h` from commits `c3545d440`,
+  `boards/stm32/{DEV190806042,FK743M5-XIH6}/` (`mpconfigboard.h` and `mpconfigboard.mk`) from commits `c3545d440`,
   `a763dc856` and `d84e00f8e`, in
   [lvgl/lv_micropython#104](https://github.com/lvgl/lv_micropython/pull/104) (head
   `a763dc856`) and [#105](https://github.com/lvgl/lv_micropython/pull/105) (head

@@ -1,6 +1,8 @@
 <!--
 Draft issue for espressif/esp-nimble (or espressif/esp-idf, which takes NimBLE reports with an IDFGH number). Written on 2026-12-08 in the audit of the public repositories. Not filed.
 Review, then file it yourself: no agent opens issues or pull requests upstream.
+The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
+out of what is filed.
 -->
 
 # NimBLE (FreeRTOS NPL): `npl_freertos_callout_deinit()` frees the event before it stops the timer
@@ -61,8 +63,9 @@ crashes.
   a pull request is accepted only if the contribution is "entirely your own work, or already
   licensed under an Apache License 2.0 compatible Open Source License", it follows the style
   guide and the pre-commit hook, and the contributor signs Espressif's Contributor Agreement.
-  The guide says nothing about AI assistants; the first question matters for a change written
-  with one: an issue with the analysis, and the patch offered as a suggestion, avoids it.
+  The guide says nothing about AI assistants. A change written with one must still meet those
+  terms: file the analysis as an issue, and offer the patch in a pull request only if you can
+  state that it meets them and sign the agreement.
 - apache/mynewt-nimble has an
   [AGENTS.md](https://github.com/apache/mynewt-nimble/blob/master/AGENTS.md) for automated agents
   and AI assistants: before calling something a security issue, read its `THREAT_MODEL.md`; issues
