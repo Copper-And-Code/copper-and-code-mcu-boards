@@ -1,0 +1,47 @@
+<!--
+Draft pull request for PyDevices/omnipython-lvgl. Written on 2026-12-08 in the audit of the public repositories. Not filed.
+Review, then file it yourself: no agent opens issues or pull requests upstream.
+The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
+out of what is filed.
+-->
+
+# `lvmp_tlsf.c`: LVGL 9.6 defines `LV_MEM_SIZE` with every allocator
+
+## Smallest case
+
+Build the MicroPython port with LVGL's TLSF pools (`LVMP_POOL_TLSF`, as the STM32 and RP2350
+boards of copper-and-code-mcu-boards do) against release 9.6.3, with `-Werror`:
+`ports/micropython/src/lvmp_tlsf.c` defines `LV_MEM_SIZE` after `lv_conf_internal.h` of LVGL
+9.6 has defined it already, and the build stops on the redefinition. Before 9.6,
+`lv_conf_internal.h` defined it only with `LV_STDLIB_BUILTIN`.
+
+## The change
+
+`patches/omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch` of copper-and-code-mcu-boards:
+`#undef LV_MEM_SIZE` before the `#define`. One line.
+
+## Versions
+
+Release 9.6.3 (`a3565a4`). Still the same on `main` at `eb813289d2` (2026-12-07): line 32 of
+`ports/micropython/src/lvmp_tlsf.c` defines it with no `#undef`.
+
+## Before sending
+
+- Check that upstream's CI builds a port with `LVMP_POOL_TLSF`; if none does, say which build
+  shows it and offer one.
+- The pull request of the pools (#6) came from the same author: link it.
+
+## The upstream's rules (read on 2026-12-08)
+
+- [CONTRIBUTING.md](https://github.com/PyDevices/omnipython-lvgl/blob/main/CONTRIBUTING.md): a
+  change to the generator, `lv_conf.h` or the LVGL submodule is regenerated with
+  `./regenerate_all.sh` and the files under `generated/` are committed with it; the tests are
+  `pytest -q tests ports/micropython/tests ports/circuitpython/tests` and the CPython ones; "don't
+  commit changes inside an interpreter checkout".
+- The [pull request template](https://github.com/PyDevices/.github/blob/main/PULL_REQUEST_TEMPLATE.md)
+  asks, in plain prose, what changes for a user, why, how it was checked (what was run and what was
+  seen) and what was not verified.
+- Neither file says anything about contributions written with an AI assistant. Say it in the pull
+  request anyway, as this repository's own commits do (`Co-Authored-By`).
+- [Code of conduct](https://github.com/PyDevices/.github/blob/main/CODE_OF_CONDUCT.md) of the
+  organisation.

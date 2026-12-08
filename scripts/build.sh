@@ -33,7 +33,8 @@
 #                     the SDRAM, for small-heap measurements; adds -axi.
 #
 # Output: dist/<BOARD>[-<VARIANT>]-<this repo commit>.<ext> and .sha256 files
-# (rp2: .uf2; stm32: .dfu and .hex).
+# (rp2: .uf2; stm32: .dfu and .hex), and <same name>-licenses.zip with the license
+# texts of what the image links (scripts/licenses.py).
 set -euo pipefail
 
 # --- pins (bump together, then re-run the hardware tests: docs/) ---
@@ -246,5 +247,14 @@ for ext in "${EXTS[@]}"; do
     (cd "$REPO/dist" && sha256sum "$out" > "$out.sha256")
     echo "$REPO/dist/$out"
 done
+# The license texts of what the image links, next to it (scripts/licenses.py).
+case $PORT in
+    rp2) MAP=$MPY/ports/$PORT/$BUILD/firmware.elf.map ;;
+    stm32) MAP=$MPY/ports/$PORT/$BUILD/firmware.map ;;
+esac
+lic=$NAME-$REV-licenses.zip
+python3 "$REPO/scripts/licenses.py" "$PORT" "$BOARD" "$MAP" "$REPO/dist/$lic" \
+    --mpy "$MPY" --opl "$OPL_DIR" --mpy-ref "$MPY_REF" --opl-sha "$OPL_SHA"
+[[ ! -f $REPO/dist/$lic ]] || (cd "$REPO/dist" && sha256sum "$lic" > "$lic.sha256")
 echo "  micropython $MPY_REF, omnipython-lvgl ${OPL_SHA:0:7}"
 arm-none-eabi-size "$MPY/ports/$PORT/$BUILD/firmware.elf"

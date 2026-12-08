@@ -1,11 +1,13 @@
 # Waveshare RP2350-Touch-LCD-4
 
-Upstream MicroPython v1.29 with LVGL 9.5 (`import lvgl as lv`, PyDevices binding) for the
+MicroPython v1.29 with LVGL 9.6 (`import lvgl as lv`, PyDevices' omnipython-lvgl binding) for the
 [Waveshare RP2350-Touch-LCD-4](https://www.waveshare.com/wiki/RP2350-Touch-LCD-4):
 RP2350B, 16 MB flash, 4" 480x480 ST7701S RGB panel, GT911 capacitive touch.
 
-This is an out-of-tree board: no fork of MicroPython or of the LVGL binding. The RGB
-panel is driven by `rgbpanel`, a user C module in this repo (PIO + DMA, no CPU and no
+This is an out-of-tree board. MicroPython is built with two patches of this repository, the
+binding from the Copper-And-Code fork with one fix, and one patch of the binding for LVGL's
+TLSF pools, which this board uses (see the
+[repository's README](../../../README.md)). The RGB panel is driven by `rgbpanel`, a user C module in this repo (PIO + DMA, no CPU and no
 interrupts during scan-out).
 
 ## Status
@@ -60,8 +62,9 @@ Linux x86-64, with git, make, cmake, Python 3 and a host C compiler:
 scripts/build_rp2.sh            # → dist/WAVESHARE_RP2350_TOUCH_LCD_4-<commit>.uf2
 ```
 
-The script clones MicroPython `v1.29.0` and PyDevices `omnipython-lvgl` (the binding, with
-LVGL 9.5 as its submodule) at pinned commits into `.work/`, downloads the
+The script clones MicroPython `v1.29.0` and `omnipython-lvgl` (the binding of PyDevices, from
+the Copper-And-Code fork, with LVGL 9.6 as its submodule) at pinned commits into `.work/`,
+applies the patches of `patches/`, downloads the
 xPack arm-none-eabi-gcc 15.2.1-1.1 toolchain (checksum verified) and builds. Running it
 again reuses everything. `WORK_DIR` and `TOOLCHAIN_DIR` override the locations.
 

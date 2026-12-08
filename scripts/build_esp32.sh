@@ -92,6 +92,12 @@ out=$NAME-$REV.bin
 mkdir -p "$REPO/dist"
 cp "$MPY/ports/esp32/build-$NAME/firmware.bin" "$REPO/dist/$out"
 (cd "$REPO/dist" && sha256sum "$out" > "$out.sha256")
+# The license texts of what the image links, next to it (scripts/licenses.py).
+lic=$NAME-$REV-licenses.zip
+python3 "$REPO/scripts/licenses.py" esp32 "$BOARD" "$MPY/ports/esp32/build-$NAME/micropython.map" \
+    "$REPO/dist/$lic" --mpy "$MPY" --opl "$OMNIPYTHON_LVGL_DIR" \
+    --mpy-ref "$MPY_REF" --opl-sha "$OPL_SHA" --idf-ver "$IDF_VER"
+[[ ! -f $REPO/dist/$lic ]] || (cd "$REPO/dist" && sha256sum "$lic" > "$lic.sha256")
 log "done"
 echo "$REPO/dist/$out"
 echo "  micropython $MPY_REF, omnipython-lvgl ${OPL_SHA:0:7}, ESP-IDF v$IDF_VER"

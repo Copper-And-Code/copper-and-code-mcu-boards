@@ -21,10 +21,13 @@ SHA-256 sums.
 everywhere: [the display_driver contract](display-driver.md).
 </div>
 <div class="home-card" markdown>
-**Upstream, unchanged**
+**On MicroPython and omnipython-lvgl**
 
-MicroPython 1.29 and [omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) as they are:
-out-of-tree boards and C modules, no fork.
+Out-of-tree boards and C modules on MicroPython 1.29 and
+[omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) with LVGL 9.6, built from
+[our fork](https://github.com/Copper-And-Code/omnipython-lvgl) with one fix ([Building](target.md)), and
+the three patches of `patches/` listed in the
+[README](https://github.com/Copper-And-Code/copper-and-code-mcu-boards#readme).
 </div>
 </div>
 

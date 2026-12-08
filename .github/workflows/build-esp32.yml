@@ -5,9 +5,9 @@ name: build esp32
 
 on:
   push:
-    paths: [boards/esp32/**, modules/**, python/**, patches/**, scripts/build_esp32.sh, .github/workflows/build-esp32.yml]
+    paths: [boards/esp32/**, modules/**, python/**, patches/**, licenses/**, LICENSE, scripts/licenses.py, scripts/build_esp32.sh, .github/workflows/build-esp32.yml]
   pull_request:
-    paths: [boards/esp32/**, modules/**, python/**, patches/**, scripts/build_esp32.sh, .github/workflows/build-esp32.yml]
+    paths: [boards/esp32/**, modules/**, python/**, patches/**, licenses/**, LICENSE, scripts/licenses.py, scripts/build_esp32.sh, .github/workflows/build-esp32.yml]
   workflow_dispatch:
 
 permissions:
