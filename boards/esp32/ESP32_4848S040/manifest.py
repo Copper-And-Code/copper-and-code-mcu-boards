@@ -29,6 +29,7 @@ module("buzzer.py", base_path="$(BOARD_DIR)/../../../python")
 # to this repository; CCLINK_DIR=none builds without it, as the releases are built,
 # docs/decisions.md). A build without it has no BLE input and display_driver goes on without.
 import os
+import sys
 
 # A manifest runs in its own directory, boards/esp32/ESP32_4848S040: four levels up is the
 # directory that holds this repository.
@@ -38,5 +39,6 @@ if _cc != "none" and os.path.isdir(_cc + "/host/blehid") and os.path.isfile(_cc 
     package("blehid", base_path=_cc + "/host")
     package("cclink", files=("__init__.py", "pointer.py"), base_path=_cc + "/host")
 else:
+    # On stderr: the build reads the manifest's stdout for c_module() lines (py/manifest.cmake).
     print("built without Copper and Code Link: no BLE input ("
-          + ("CCLINK_DIR=none" if _cc == "none" else _cc + " not found") + ")")
+          + ("CCLINK_DIR=none" if _cc == "none" else _cc + " not found") + ")", file=sys.stderr)

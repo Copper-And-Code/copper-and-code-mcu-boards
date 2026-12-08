@@ -37,8 +37,8 @@ check "V13LINK, FROZEN_MANIFEST on the command line wins" "/x/m.py" \
 
 # The manifests run as MicroPython's tools/manifestfile.py runs them: in their own directory,
 # with include(), package(), module() and require() given.
-run_manifest() {  # manifest file, CCLINK_DIR; prints what it would freeze, or its message
-    (cd "$(dirname "$1")" && CCLINK_DIR=$2 python3 -I - "$1" 2>&1 <<'EOF'
+run_manifest() {  # manifest file, CCLINK_DIR[, where stderr goes]; prints what it would freeze, or its message
+    (cd "$(dirname "$1")" && CCLINK_DIR=$2 python3 -I - "$1" 2>"${3:-/dev/stdout}" <<'EOF'
 import sys
 def note(kind):
     return lambda *a, **k: print(kind, a[0] if a else "", k.get("base_path", ""))
@@ -77,6 +77,8 @@ out=$(run_manifest "$E" none)
 check "ESP32 with CCLINK_DIR=none says so" \
     "built without Copper and Code Link: no BLE input (CCLINK_DIR=none)" "$(grep '^built without' <<<"$out")"
 check "ESP32 with CCLINK_DIR=none freezes no blehid" "" "$(grep '^package blehid' <<<"$out")"
+# The message goes to stderr: MicroPython's cmake reads the manifest's stdout for c_module() lines.
+check "ESP32 without the Link keeps stdout clean" "" "$(run_manifest "$E" none /dev/null | grep '^built without')"
 
 # The default, with no CCLINK_DIR: the directory next to this repository.
 out=$(run_manifest "$E" "")
