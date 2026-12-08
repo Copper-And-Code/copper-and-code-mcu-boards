@@ -69,6 +69,18 @@ scripts/build.sh esp32 ESP32_4848S040               # needs ESP-IDF v5.5.2, see 
 scripts/build.sh stm32 STM32F769_DISCO              # flash with st-flash (ST-LINK on the board)
 ```
 
+The Copper and Code Link, a companion board, lives in the copper-and-code-link repository,
+**not published yet**. Two builds take files from it, from the directory `copper-and-code-link`
+next to this repository, or from `CCLINK_DIR`:
+
+- `scripts/build.sh stm32 STM32H7_CORE V13LINK`, the V1.3 with the Link: without that
+  repository the build stops;
+- the BLE input of the ESP32-4848S040 (`blehid`, a Bluetooth mouse, keyboard or gamepad on the
+  board): without it the image is built with no BLE input, and the build says so.
+
+The ESP32 build also patches ESP-IDF's NimBLE in the ESP-IDF checkout, only with
+`PATCH_ESP_IDF=1` ([docs/esp32-4848s040.md](docs/esp32-4848s040.md)).
+
 Flashing an STM32 board over USB: [docs/flash-dfu.md](docs/flash-dfu.md). Over the UART
 (ST bootloader): `scripts/stm32_uart_flash.py flash <file>.hex --verify`; use the script
 of a commit after v0.1.5, the older one fails on images over 1 MB, which every STM32 image
@@ -95,6 +107,10 @@ hardware/                a printable box for the RP2350-Touch-LCD-4 (CadQuery, u
 
 The code of this repository is MIT, see [LICENSE](LICENSE), except the font in `examples/shell/ansifont.py`: SIL OFL 1.1, see [OFL.txt](examples/shell/OFL.txt). Third-party data and provenance (e.g. the ST7701S init
 sequence from Waveshare's demo) are listed in [docs/CREDITS.md](docs/CREDITS.md).
+
+Each patch of `patches/` is under the license of the files it changes: MIT for
+`patches/micropython/` (MicroPython) and `patches/omnipython-lvgl/` (omnipython-lvgl),
+Apache-2.0 for `patches/esp-nimble/` (NimBLE, in Espressif's esp-nimble).
 
 The firmware images of the releases are built from this repository together with code of
 others, which keeps its own license; the MIT license of this repository does not apply to it:

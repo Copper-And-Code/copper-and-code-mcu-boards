@@ -9,9 +9,11 @@
 #
 # Environment:
 #   WORK_DIR   where the sources live (default: .work/esp32 in this repo)
-#   IDF_PATH   an ESP-IDF checkout at the pinned version, with its tools installed; the
-#              patches of patches/esp-nimble/ are applied to it, in place
-#              (default: the one already exported, else /opt/devel/espressif/v$IDF_VER/esp-idf)
+#   IDF_PATH   an ESP-IDF checkout at the pinned version, with its tools installed (required)
+#   PATCH_ESP_IDF  1 lets the build apply the patches of patches/esp-nimble/ to that checkout,
+#              in place; without it the build stops if they are not there yet, and says which
+#   CCLINK_DIR the copper-and-code-link repository, for blehid and the BLE pointer (default:
+#              copper-and-code-link next to this repository); without it the image has no BLE input
 #   IDF_TOOLS_PATH  passed to ESP-IDF if set
 #   JOBS       parallel jobs (default: nproc)
 #   LVMP_POOLS "none" builds without LVGL's memory pools (modules/esp32_usermods.cmake),
@@ -71,16 +73,25 @@ log "patches"
 apply_patches "$WORK_DIR/micropython" "$REPO/patches/micropython"
 
 log "ESP-IDF"
-IDF_PATH=${IDF_PATH:-/opt/devel/espressif/v$IDF_VER/esp-idf}
+[[ -n ${IDF_PATH:-} ]] || die "IDF_PATH is not set: install ESP-IDF v$IDF_VER and set IDF_PATH to it"
 [[ -f $IDF_PATH/export.sh ]] || die "no ESP-IDF in $IDF_PATH: install v$IDF_VER, set IDF_PATH"
 # shellcheck disable=SC1091
 . "$IDF_PATH/export.sh" >/dev/null
 [[ $(idf.py --version) == *"v$IDF_VER"* ]] || die "need ESP-IDF v$IDF_VER, found $(idf.py --version)"
 idf.py --version
 # patches/esp-nimble/ on ESP-IDF's NimBLE, a submodule of the ESP-IDF checkout. Applied in
-# place: every ESP32 build that uses this checkout gets them, and ESP-IDF then calls itself
-# "-dirty". To take them out: git -C <that directory> checkout .
-apply_patches "$IDF_PATH/components/bt/host/nimble/nimble" "$REPO/patches/esp-nimble"
+# place, only with PATCH_ESP_IDF=1: every ESP32 build that uses this checkout gets them, and
+# ESP-IDF then calls itself "-dirty". To take them out: git -C <that directory> checkout .
+apply_patches "$IDF_PATH/components/bt/host/nimble/nimble" "$REPO/patches/esp-nimble" PATCH_ESP_IDF
+
+# blehid and the BLE pointer come from the copper-and-code-link repository (manifest.py).
+CCLINK_DIR=$(realpath -m "${CCLINK_DIR:-$REPO/../copper-and-code-link}")
+export CCLINK_DIR
+if [[ -d $CCLINK_DIR/host/blehid && -f $CCLINK_DIR/host/cclink/pointer.py ]]; then
+    echo "Copper and Code Link: $CCLINK_DIR"
+else
+    echo "built without Copper and Code Link: no BLE input ($CCLINK_DIR not found)"
+fi
 
 MPY=$WORK_DIR/micropython
 export OMNIPYTHON_LVGL_DIR=$WORK_DIR/omnipython-lvgl
@@ -90,6 +101,13 @@ case ${LVMP_POOLS:-} in
     *) die "LVMP_POOLS: empty or none, not $LVMP_POOLS" ;;
 esac
 export LVMP_POOLS=${LVMP_POOLS:-}
+# With the patches of patches/micropython in place the tree is not the release: name it, as
+# scripts/build.sh does, instead of MicroPython's automatic "<hash>-dirty".
+if compgen -G "$REPO/patches/micropython/*.patch" >/dev/null; then
+    export MICROPY_GIT_TAG="$MPY_REF-patched"
+    MICROPY_GIT_HASH=$(git -C "$MPY" rev-parse --short=10 HEAD)
+    export MICROPY_GIT_HASH
+fi
 MAKE_ARGS=(BOARD_DIR="$BOARD_DIR" BUILD="build-$NAME"
     USER_C_MODULES="$REPO/modules/esp32_usermods.cmake")
 [[ -z $VARIANT ]] || MAKE_ARGS+=(BOARD_VARIANT="$VARIANT")
@@ -98,6 +116,9 @@ make -C "$MPY/ports/esp32" "${MAKE_ARGS[@]}" submodules >/dev/null
 log "mpy-cross"
 make -C "$MPY/mpy-cross" -j"$JOBS" >/dev/null
 log "firmware $NAME"
+# MicroPython's makemanifest.py writes frozen_content.c again only when a frozen file is newer
+# than it: a build with the Link after one without it would keep the old list. Made anew each time.
+rm -f "$MPY/ports/esp32/build-$NAME/frozen_content.c"
 make -C "$MPY/ports/esp32" "${MAKE_ARGS[@]}" -j"$JOBS"
 
 REV=$(git -C "$REPO" describe --always --dirty 2>/dev/null || echo unknown)

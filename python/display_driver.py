@@ -60,6 +60,9 @@ except OSError as e:
     touch = indev = None
     print("display_driver: no touch:", e)
 
+# No Bluetooth mouse on this board (docs/display-driver.md): the name exists, as on the others.
+mouse = None
+
 # _timer and _task are deprecated as public names (examples/shell/ansiterm.py before
 # CONTRACT 1 used them): they go away with the next contract version.
 _timer = None

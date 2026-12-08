@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          IDF_PATH=/opt/esp/idf scripts/build_esp32.sh ${{ matrix.board }}
+          IDF_PATH=/opt/esp/idf PATCH_ESP_IDF=1 scripts/build_esp32.sh ${{ matrix.board }}
 
       - uses: actions/upload-artifact@v4
         with:

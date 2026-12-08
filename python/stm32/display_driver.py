@@ -70,8 +70,11 @@ try:
     from cclink import pointer as _pointer
 
     mouse = _pointer.register(WIDTH, HEIGHT, disp)
-except ImportError:
+except ImportError as e:
     mouse = None
+    # A firmware without cclink says nothing; a cclink that is there but broken says why.
+    if str(e) != "no module named 'cclink'":
+        print("display_driver: no mouse:", repr(e))
 except Exception as e:  # never stops the display
     mouse = None
     print("display_driver: no mouse:", repr(e))

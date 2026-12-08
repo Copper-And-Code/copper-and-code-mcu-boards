@@ -9,10 +9,15 @@ MicroPython's task on one core and the esp_timer task on the other. Seen on an
 ESP32-4848S040, 2026-12-04, after a scan had been stopped and BLE turned off at once.
 
 The timer is now stopped and deleted first, and the timer's callback leaves a callout
-whose event is gone alone (a callback already started when the timer is stopped).
+whose event is gone alone. This narrows the window, it does not close it: a callback that has
+already passed that check when the timer is stopped can still run after the event is freed,
+or after the callout itself is freed. Closing it needs the teardown to wait for a running
+callback, which neither esp_timer_stop() nor this patch does.
 
-For ESP-IDF v5.5.2: components/bt/host/nimble/nimble (esp-nimble 9551ac3). Espressif's
-nimble-1.6.0-idf branch had the same order on 2026-12-04.
+For ESP-IDF v5.5.2: components/bt/host/nimble/nimble (esp-nimble 9551ac3). Checked on 2026-12-08: Espressif has not changed this order in any later version: the same
+code on the esp-nimble commits that ESP-IDF v5.5.6 (`71a1fd7`), `release/v5.5` (`41057af`),
+`release/v6.0` (`93818ba`) and `master` (`a717f96`) point to; `master` adds a note in the
+function that the races of the callout's lifecycle remain.
 
 Copper and Code (mcu-boards), local patch, not sent upstream.
 
