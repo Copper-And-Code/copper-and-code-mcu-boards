@@ -13,12 +13,16 @@
   (LVGL binding).
 - **MicroPython** — `ports/rp2/boards/WAVESHARE_RP2350B_CORE` as starting point of the
   board definition (MIT).
-- **Nunzio Raciti (Copper-And-Code)** — the STM32H743 boards come from his earlier
-  work, reused and adapted to MicroPython 1.29 out-of-tree boards:
-  `boards/stm32/STM32H7_CORE/` from `Copper-And-Code/micropython` commit `7d0f87a84`
-  (branch `add-STM32H7_CORE-board`); `boards/stm32/{DEV190806042,FK743M5-XIH6}/`
-  `mpconfigboard.h` from `Copper-And-Code/lv_micropython` commits `c3545d440`,
-  `a763dc856`, `d84e00f8e`. Schematics and photos: `Copper-And-Code/stm32h7-boards-docs`
+- **Nunzio Raciti (Copper-And-Code)** — the STM32H743 boards come from earlier work of
+  the same author, reused and adapted to MicroPython 1.29 out-of-tree boards. The sources
+  can be read in pull requests that were closed without being merged:
+  `boards/stm32/STM32H7_CORE/` from commit `7d0f87a84`, the head of
+  [micropython/micropython#19262](https://github.com/micropython/micropython/pull/19262);
+  `boards/stm32/{DEV190806042,FK743M5-XIH6}/` `mpconfigboard.h` from commits `c3545d440`,
+  `a763dc856` and `d84e00f8e`, in
+  [lvgl/lv_micropython#104](https://github.com/lvgl/lv_micropython/pull/104) (head
+  `a763dc856`) and [#105](https://github.com/lvgl/lv_micropython/pull/105) (head
+  `d84e00f8e`, all three). Schematics and photos: `Copper-And-Code/stm32h7-boards-docs`
   (schematic owners listed there). See `docs/stm32-inventory.md`.
 - **HomeDing, Matthias Hertel** (BSD 3-Clause) — the ST7701 init sequence of the
   ESP32-4848S040 panel (`modules/esp_rgb/st7701_init.h`, re-encoded as data, with a

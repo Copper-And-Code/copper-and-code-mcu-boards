@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # What this board has, from its description: the connector, the names of its pins, which bus,
 # timer or ADC channel each one is, the LEDs. The same module and the same description format as
-# on the Linux boards of lvgl-mpy-linux (python/linux/mpy_board.py there), so that an app written
+# on the Linux boards of copper-and-code-linux-boards (python/linux/mpy_board.py there), so that an app written
 # against it runs on both. Here machine is MicroPython's own and needs no description: apps take
 # from it the connector and what each pin is for.
 #

@@ -5,7 +5,7 @@
 # the same way. The home button is hidden while the app runs, so that it covers nothing: a pull
 # down from the top edge of the screen shows it at the top centre for a few seconds.
 #
-# Ported from mpy_home of lvgl-mpy-linux. The home, its menu and the apps are in the flash on the
+# Ported from mpy_home of copper-and-code-linux-boards. The home, its menu and the apps are in the flash on the
 # ESP32-4848S040, whose flash has room for them, and on the SD card on an STM32 board, whose flash
 # is small: HOME, "" or "/sd". The apps of the menu are in HOME/home.json, each a Python file on
 # the board and a name:

@@ -29,7 +29,9 @@ program written for one runs on the other.
 
 Take the image for your board from the
 [latest release](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/latest)
-and check it against `SHA256SUMS`.
+and check it against `SHA256SUMS`. Next to each image the release has
+`<image>-licenses.zip`: the texts of the licenses of the code of others that the image holds.
+Keep it with the image when you pass it on.
 
 **RP2350:** hold BOOT and plug the USB cable (or press RESET with BOOT held). The board
 appears as a drive called `RP2350`: copy the `.uf2` onto it. It restarts by itself with the
@@ -177,3 +179,20 @@ weather and the games, all on the SD card.
   board the port's DTR line drives the boot pin. The scripts of this repository open the
   port with DTR low (`scripts/uart_run.py --dtr 0`). With `mpremote` and Thonny this board
   has not been tried yet.
+
+## For the maintainer: what a release carries
+
+`scripts/build.sh` leaves in `dist/`, for each board, the image and `<image>-licenses.zip`,
+each with its `.sha256`. Built from the tag (`git describe` gives `v0.1.12`), the names are
+those of the release. A release carries both files of every board, and one `SHA256SUMS` over
+all of them:
+
+```bash
+cd dist
+sha256sum *.uf2 *.dfu *.hex *.bin *-licenses.zip > SHA256SUMS
+```
+
+The zip is made by `scripts/licenses.py` from `licenses/` and the pinned sources: see the
+comment at its top. A board it has no list for (the STM32F769I-DISCO, for now) gets no zip,
+and must not go in a release without one.
+

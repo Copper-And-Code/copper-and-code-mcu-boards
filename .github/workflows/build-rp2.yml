@@ -4,9 +4,9 @@ name: build rp2
 
 on:
   push:
-    paths: [boards/rp2/**, modules/**, python/**, patches/**, scripts/build.sh, scripts/build_rp2.sh, .github/workflows/build-rp2.yml]
+    paths: [boards/rp2/**, modules/**, python/**, patches/**, licenses/**, scripts/licenses.py, scripts/build.sh, scripts/build_rp2.sh, .github/workflows/build-rp2.yml]
   pull_request:
-    paths: [boards/rp2/**, modules/**, python/**, patches/**, scripts/build.sh, scripts/build_rp2.sh, .github/workflows/build-rp2.yml]
+    paths: [boards/rp2/**, modules/**, python/**, patches/**, licenses/**, scripts/licenses.py, scripts/build.sh, scripts/build_rp2.sh, .github/workflows/build-rp2.yml]
   workflow_dispatch:
 
 permissions:
