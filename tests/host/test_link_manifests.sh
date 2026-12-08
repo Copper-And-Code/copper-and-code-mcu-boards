@@ -4,7 +4,7 @@
 #   variants keep manifest.py, and a FROZEN_MANIFEST on make's command line still wins
 #   (the files are included in the order of MicroPython's ports/stm32/Makefile);
 # - manifest_link.py stops with a clear message without the copper-and-code-link repository;
-# - the ESP32-4848S040's manifest goes on without it, and says so.
+# - the ESP32-4848S040's manifest goes on without it, and says so; CCLINK_DIR=none leaves it out.
 #
 #   tests/host/test_link_manifests.sh
 set -uo pipefail
@@ -71,6 +71,12 @@ check "ESP32 without the Link goes on and says so" \
 check "ESP32 without the Link freezes no blehid" "" "$(grep '^package blehid' <<<"$out")"
 out=$(run_manifest "$E" "$L")
 check "ESP32 with the Link freezes blehid" "package blehid $L/host" "$(grep '^package blehid' <<<"$out")"
+
+# CCLINK_DIR=none: without the Link even where it is (the releases, docs/decisions.md).
+out=$(run_manifest "$E" none)
+check "ESP32 with CCLINK_DIR=none says so" \
+    "built without Copper and Code Link: no BLE input (CCLINK_DIR=none)" "$(grep '^built without' <<<"$out")"
+check "ESP32 with CCLINK_DIR=none freezes no blehid" "" "$(grep '^package blehid' <<<"$out")"
 
 # The default, with no CCLINK_DIR: the directory next to this repository.
 out=$(run_manifest "$E" "")

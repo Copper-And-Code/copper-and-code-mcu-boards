@@ -78,6 +78,10 @@ next to this repository, or from `CCLINK_DIR`:
 - the BLE input of the ESP32-4848S040 (`blehid`, a Bluetooth mouse, keyboard or gamepad on the
   board): without it the image is built with no BLE input, and the build says so.
 
+While that repository is not public, no image of a release holds code of the Link: the
+ESP32-4848S040 images of the releases are built with `CCLINK_DIR=none`, and V13LINK is in no
+release ([docs/decisions.md](docs/decisions.md)).
+
 The ESP32 build also patches ESP-IDF's NimBLE in the ESP-IDF checkout, only with
 `PATCH_ESP_IDF=1` ([docs/esp32-4848s040.md](docs/esp32-4848s040.md)).
 

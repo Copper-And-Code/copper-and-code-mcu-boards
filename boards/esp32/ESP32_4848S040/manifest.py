@@ -26,14 +26,17 @@ module("buzzer.py", base_path="$(BOARD_DIR)/../../../python")
 
 # A BLE mouse, keyboard or gamepad straight on the board (Copper and Code Link, path B): blehid
 # and the LVGL pointer, frozen from that repo (CCLINK_DIR; by default copper-and-code-link next
-# to this repository). A build without it has no BLE input and display_driver goes on without.
+# to this repository; CCLINK_DIR=none builds without it, as the releases are built,
+# docs/decisions.md). A build without it has no BLE input and display_driver goes on without.
 import os
 
 # A manifest runs in its own directory, boards/esp32/ESP32_4848S040: four levels up is the
 # directory that holds this repository.
-_cc = os.path.abspath(os.environ.get("CCLINK_DIR") or "../../../../copper-and-code-link")
-if os.path.isdir(_cc + "/host/blehid") and os.path.isfile(_cc + "/host/cclink/pointer.py"):
+_cc = os.environ.get("CCLINK_DIR") or "../../../../copper-and-code-link"
+_cc = _cc if _cc == "none" else os.path.abspath(_cc)
+if _cc != "none" and os.path.isdir(_cc + "/host/blehid") and os.path.isfile(_cc + "/host/cclink/pointer.py"):
     package("blehid", base_path=_cc + "/host")
     package("cclink", files=("__init__.py", "pointer.py"), base_path=_cc + "/host")
 else:
-    print("built without Copper and Code Link: no BLE input (" + _cc + " not found)")
+    print("built without Copper and Code Link: no BLE input ("
+          + ("CCLINK_DIR=none" if _cc == "none" else _cc + " not found") + ")")

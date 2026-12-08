@@ -13,7 +13,9 @@
 #   PATCH_ESP_IDF  1 lets the build apply the patches of patches/esp-nimble/ to that checkout,
 #              in place; without it the build stops if they are not there yet, and says which
 #   CCLINK_DIR the copper-and-code-link repository, for blehid and the BLE pointer (default:
-#              copper-and-code-link next to this repository); without it the image has no BLE input
+#              copper-and-code-link next to this repository); without it the image has no BLE
+#              input. "none": without it even if it is there, as the releases are built
+#              (docs/decisions.md, docs/programming.md)
 #   IDF_TOOLS_PATH  passed to ESP-IDF if set
 #   JOBS       parallel jobs (default: nproc)
 #   LVMP_POOLS "none" builds without LVGL's memory pools (modules/esp32_usermods.cmake),
@@ -85,13 +87,17 @@ idf.py --version
 apply_patches "$IDF_PATH/components/bt/host/nimble/nimble" "$REPO/patches/esp-nimble" PATCH_ESP_IDF
 
 # blehid and the BLE pointer come from the copper-and-code-link repository (manifest.py).
-CCLINK_DIR=$(realpath -m "${CCLINK_DIR:-$REPO/../copper-and-code-link}")
-export CCLINK_DIR
-if [[ -d $CCLINK_DIR/host/blehid && -f $CCLINK_DIR/host/cclink/pointer.py ]]; then
-    echo "Copper and Code Link: $CCLINK_DIR"
+if [[ ${CCLINK_DIR:-} == none ]]; then
+    echo "built without Copper and Code Link: no BLE input (CCLINK_DIR=none)"
 else
-    echo "built without Copper and Code Link: no BLE input ($CCLINK_DIR not found)"
+    CCLINK_DIR=$(realpath -m "${CCLINK_DIR:-$REPO/../copper-and-code-link}")
+    if [[ -d $CCLINK_DIR/host/blehid && -f $CCLINK_DIR/host/cclink/pointer.py ]]; then
+        echo "Copper and Code Link: $CCLINK_DIR"
+    else
+        echo "built without Copper and Code Link: no BLE input ($CCLINK_DIR not found)"
+    fi
 fi
+export CCLINK_DIR
 
 MPY=$WORK_DIR/micropython
 export OMNIPYTHON_LVGL_DIR=$WORK_DIR/omnipython-lvgl
