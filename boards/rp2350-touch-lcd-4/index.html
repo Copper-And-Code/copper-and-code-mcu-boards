@@ -946,11 +946,14 @@
 
 
 <h1 id="waveshare-rp2350-touch-lcd-4">Waveshare RP2350-Touch-LCD-4<a class="headerlink" href="#waveshare-rp2350-touch-lcd-4" title="Permanent link">&para;</a></h1>
-<p>Upstream MicroPython v1.29 with LVGL 9.5 (<code>import lvgl as lv</code>, PyDevices binding) for the
+<p>MicroPython v1.29 with LVGL 9.6 (<code>import lvgl as lv</code>, PyDevices' omnipython-lvgl binding) for the
 <a href="https://www.waveshare.com/wiki/RP2350-Touch-LCD-4">Waveshare RP2350-Touch-LCD-4</a>:
 RP2350B, 16 MB flash, 4" 480x480 ST7701S RGB panel, GT911 capacitive touch.</p>
-<p>This is an out-of-tree board: no fork of MicroPython or of the LVGL binding. The RGB
-panel is driven by <code>rgbpanel</code>, a user C module in this repo (PIO + DMA, no CPU and no
+<p>This is an out-of-tree board. MicroPython is built with the patches of <code>patches/micropython/</code> (two of them for the
+RP2350), the
+binding from the Copper-And-Code fork with one fix, and one patch of the binding for LVGL's
+TLSF pools, which this board uses (see the
+<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/README.md">repository's README</a>). The RGB panel is driven by <code>rgbpanel</code>, a user C module in this repo (PIO + DMA, no CPU and no
 interrupts during scan-out).</p>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
 <p>Measured on boards without PSRAM, and on one with an 8 MB PSRAM fitted on U9
@@ -1056,8 +1059,9 @@ timing is set for 240 MHz at boot.</p>
 <p>Linux x86-64, with git, make, cmake, Python 3 and a host C compiler:</p>
 <div class="highlight"><pre><span></span><code>scripts/build_rp2.sh<span class="w">            </span><span class="c1"># → dist/WAVESHARE_RP2350_TOUCH_LCD_4-&lt;commit&gt;.uf2</span>
 </code></pre></div>
-<p>The script clones MicroPython <code>v1.29.0</code> and PyDevices <code>omnipython-lvgl</code> (the binding, with
-LVGL 9.5 as its submodule) at pinned commits into <code>.work/</code>, downloads the
+<p>The script clones MicroPython <code>v1.29.0</code> and <code>omnipython-lvgl</code> (the binding of PyDevices, from
+the Copper-And-Code fork, with LVGL 9.6 as its submodule) at pinned commits into <code>.work/</code>,
+applies the patches of <code>patches/</code>, downloads the
 xPack arm-none-eabi-gcc 15.2.1-1.1 toolchain (checksum verified) and builds. Running it
 again reuses everything. <code>WORK_DIR</code> and <code>TOOLCHAIN_DIR</code> override the locations.</p>
 <p>By hand, with checkouts of the pinned versions:</p>

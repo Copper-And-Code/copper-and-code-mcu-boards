@@ -909,6 +909,10 @@ older, there is no <code>CONTRACT</code>.</p>
 <td>The touch input device, or <code>None</code> if no touch controller answered.</td>
 </tr>
 <tr>
+<td><code>mouse</code></td>
+<td>The Bluetooth mouse's input device, a second pointer with a cursor (<code>cclink.pointer</code>): through a Copper and Code Link companion (V13LINK), or the board's own BLE on the ESP32-4848S040 (<code>blehid</code>, BLE on only once a device is bonded); both come from the copper-and-code-link repository, not published yet; <code>None</code> elsewhere, the RP2350 included. Not part of contract 1's promises yet.</td>
+</tr>
+<tr>
 <td><code>start()</code></td>
 <td>Resumes the background service. Calling it while LVGL is being served does nothing.</td>
 </tr>

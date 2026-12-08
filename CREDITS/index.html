@@ -734,12 +734,16 @@
   (LVGL binding).</li>
 <li><strong>MicroPython</strong> — <code>ports/rp2/boards/WAVESHARE_RP2350B_CORE</code> as starting point of the
   board definition (MIT).</li>
-<li><strong>Nunzio Raciti (Copper-And-Code)</strong> — the STM32H743 boards come from his earlier
-  work, reused and adapted to MicroPython 1.29 out-of-tree boards:
-  <code>boards/stm32/STM32H7_CORE/</code> from <code>Copper-And-Code/micropython</code> commit <code>7d0f87a84</code>
-  (branch <code>add-STM32H7_CORE-board</code>); <code>boards/stm32/{DEV190806042,FK743M5-XIH6}/</code>
-  <code>mpconfigboard.h</code> from <code>Copper-And-Code/lv_micropython</code> commits <code>c3545d440</code>,
-  <code>a763dc856</code>, <code>d84e00f8e</code>. Schematics and photos: <code>Copper-And-Code/stm32h7-boards-docs</code>
+<li><strong>Nunzio Raciti (Copper-And-Code)</strong> — the STM32H743 boards come from earlier work of
+  the same author, reused and adapted to MicroPython 1.29 out-of-tree boards. The sources
+  can be read in pull requests that were closed without being merged:
+  <code>boards/stm32/STM32H7_CORE/</code> from commit <code>7d0f87a84</code>, the head of
+  <a href="https://github.com/micropython/micropython/pull/19262">micropython/micropython#19262</a>;
+  <code>boards/stm32/{DEV190806042,FK743M5-XIH6}/</code> (<code>mpconfigboard.h</code> and <code>mpconfigboard.mk</code>) from commits <code>c3545d440</code>,
+  <code>a763dc856</code> and <code>d84e00f8e</code>, in
+  <a href="https://github.com/lvgl/lv_micropython/pull/104">lvgl/lv_micropython#104</a> (head
+  <code>a763dc856</code>) and <a href="https://github.com/lvgl/lv_micropython/pull/105">#105</a> (head
+  <code>d84e00f8e</code>, all three). Schematics and photos: <code>Copper-And-Code/stm32h7-boards-docs</code>
   (schematic owners listed there). See <code>docs/stm32-inventory.md</code>.</li>
 <li><strong>HomeDing, Matthias Hertel</strong> (BSD 3-Clause) — the ST7701 init sequence of the
   ESP32-4848S040 panel (<code>modules/esp_rgb/st7701_init.h</code>, re-encoded as data, with a

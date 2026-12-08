@@ -398,6 +398,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#for-the-maintainer-what-a-release-carries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For the maintainer: what a release carries
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -836,6 +847,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#for-the-maintainer-what-a-release-carries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        For the maintainer: what a release carries
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -917,7 +939,9 @@ program written for one runs on the other.</p>
 <h2 id="2-the-firmware">2. The firmware<a class="headerlink" href="#2-the-firmware" title="Permanent link">&para;</a></h2>
 <p>Take the image for your board from the
 <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/latest">latest release</a>
-and check it against <code>SHA256SUMS</code>.</p>
+and check it against <code>SHA256SUMS</code>. Next to each image the release has
+<code>&lt;image&gt;-licenses.zip</code>: the texts of the licenses of the code of others that the image holds.
+Keep it with the image when you pass it on.</p>
 <p><strong>RP2350:</strong> hold BOOT and plug the USB cable (or press RESET with BOOT held). The board
 appears as a drive called <code>RP2350</code>: copy the <code>.uf2</code> onto it. It restarts by itself with the
 new firmware. Your files are kept: the filesystem lives after the firmware in the flash.
@@ -1027,6 +1051,33 @@ weather and the games, all on the SD card.</p>
   port with DTR low (<code>scripts/uart_run.py --dtr 0</code>). With <code>mpremote</code> and Thonny this board
   has not been tried yet.</li>
 </ul>
+<h2 id="for-the-maintainer-what-a-release-carries">For the maintainer: what a release carries<a class="headerlink" href="#for-the-maintainer-what-a-release-carries" title="Permanent link">&para;</a></h2>
+<p><code>scripts/build.sh</code> leaves in <code>dist/</code>, for each board of the releases, the image and
+<code>&lt;image&gt;-licenses.zip</code>, each with its <code>.sha256</code>. Built from a tag (<code>git describe</code> gives the tag
+alone), the names are those of the release. The zip comes with the releases after v0.1.12; the
+earlier ones do not have it. A release carries both files of every board, and one <code>SHA256SUMS</code>
+over all of them. <code>dist/</code> keeps the files of earlier builds too, so name the release's own,
+and check that every image has its zip:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>dist
+<span class="nv">REV</span><span class="o">=</span>v0.1.13<span class="w">                     </span><span class="c1"># the tag of the release</span>
+<span class="nv">files</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.uf2<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.dfu<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.hex<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.bin<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>--<span class="w"> </span>-V13LINK-<span class="k">)</span>
+<span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nv">$files</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">f</span><span class="p">%.*</span><span class="si">}</span><span class="s2">-licenses.zip"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"no zip for </span><span class="nv">$f</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+sha256sum<span class="w"> </span><span class="nv">$files</span><span class="w"> </span><span class="k">$(for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nv">$files</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">f</span><span class="p">%.*</span><span class="si">}</span><span class="s2">-licenses.zip"</span><span class="p">;</span><span class="w"> </span><span class="k">done)</span><span class="w"> </span>&gt;<span class="w"> </span>SHA256SUMS
+</code></pre></div>
+<p>No image of a release holds code of the Copper and Code Link while its repository is not
+public (<code>docs/decisions.md</code>, 2026-12-08):</p>
+<ul>
+<li>build the ESP32-4848S040 with <code>CCLINK_DIR=none scripts/build.sh esp32 ESP32_4848S040</code>; its
+  log says <code>built without Copper and Code Link: no BLE input (CCLINK_DIR=none)</code>, and the image
+  froze nothing of the Link:
+  <code>grep -c 'blehid/\|cclink/' .work/esp32/micropython/ports/esp32/build-ESP32_4848S040/frozen_content.c</code>
+  prints <code>0</code>;</li>
+<li>leave out <code>V13LINK</code> (<code>STM32H7_CORE-V13LINK-*</code>): the STM32H7_CORE's images of a release are
+  <code>V10</code> and <code>V13</code>.</li>
+</ul>
+<p>The zip is made by <code>scripts/licenses.py</code> from <code>licenses/</code> and the pinned sources: see the
+comment at its top. A board it has no list for (the STM32F769I-DISCO, for now) gets no zip,
+and must not go in a release without one.</p>
 
 
 

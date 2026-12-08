@@ -835,17 +835,23 @@
 
 <h1 id="stm32h743-boards-design-notes-and-measurements">STM32H743 boards: design notes and measurements<a class="headerlink" href="#stm32h743-boards-design-notes-and-measurements" title="Permanent link">&para;</a></h1>
 <p>DEV190806042, FK743M5-XIH6, STM32H7_CORE V1.0 / V1.3 on MicroPython 1.29.0 with the
-PyDevices LVGL binding (LVGL 9.5): omnipython-lvgl (its <code>ports/micropython</code>) since
-2026-11-10, before that the archived lvgl-micropython with a patch in <code>patches/lvgl-micropython/</code>
+PyDevices LVGL binding: omnipython-lvgl (its <code>ports/micropython</code>) since 2026-11-10, with
+LVGL 9.5 up to v0.1.10 (PyDevices' own repository) and LVGL 9.6 from v0.1.11, built from the
+Copper-And-Code fork (see <code>docs/target.md</code>); before that the archived lvgl-micropython with a patch in <code>patches/lvgl-micropython/</code>
 (removed when the RP2350 board moved too; in the git history). The old port and its sources are described in
 <code>docs/stm32-inventory.md</code>. Work in progress: filled in phase by phase.</p>
 <h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Out-of-tree boards in <code>boards/stm32/&lt;BOARD&gt;/</code> (<code>BOARD_DIR</code>), STM32H7_CORE with
   <code>BOARD_VARIANT=V10|V13</code> (required). <code>scripts/build.sh stm32 &lt;BOARD&gt; [VARIANT]</code>.</li>
+<li><code>V13LINK</code>: the V1.3 with a Copper and Code Link companion on USART2 (<code>manifest_link.py</code>,
+  taken by the variant itself). It freezes the Link's host modules from the
+  copper-and-code-link repository, <strong>not published yet</strong>: next to this repository, or
+  <code>CCLINK_DIR</code>; without it the build stops. <code>V10SAFE</code>: a diagnostic V1.0 that runs neither
+  <code>boot.py</code> nor <code>main.py</code>.</li>
 <li><strong>Binding:</strong> <code>scripts/build.sh</code> clones omnipython-lvgl at a pinned commit (<code>OPL_SHA</code>)
-  into <code>$WORK_DIR/omnipython-lvgl</code> and passes <code>LVMP_DIR=.../ports/micropython</code>; no
-  patches. A build directory made with the other binding fails ("duplicate member
+  into <code>$WORK_DIR/omnipython-lvgl</code> and passes <code>LVMP_DIR=.../ports/micropython</code>, with
+  the patch of <code>patches/omnipython-lvgl/</code>. A build directory made with the other binding fails ("duplicate member
   lvmp_pool_mem" among the root pointers): delete
   <code>.work/micropython/ports/stm32/build-&lt;NAME&gt;</code> after a binding switch.</li>
 <li><code>manifest.py</code>: LVGL (<code>$(LVMP_DIR)/manifest.py</code>) and <code>modules/st_ltdc</code>;

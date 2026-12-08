@@ -913,15 +913,58 @@
 
 <h1 id="esp32-4848s040-notes-and-measurements">ESP32-4848S040: notes and measurements<a class="headerlink" href="#esp32-4848s040-notes-and-measurements" title="Permanent link">&para;</a></h1>
 <p>ESP32-S3 (240 MHz), 16 MB QIO flash, 8 MB octal PSRAM, 4" 480x480 ST7701 panel on a 16-bit
-RGB bus, GT911 touch, CH340 on UART0. MicroPython 1.29, LVGL 9.5. This is the first board
+RGB bus, GT911 touch, CH340 on UART0. MicroPython 1.29, LVGL 9.6 (9.5 until v0.1.10). This is the first board
 of the repo on <a href="https://github.com/PyDevices/omnipython-lvgl">omnipython-lvgl</a>, the
 successor of the archived lvgl-micropython (the STM32 and RP2350 boards followed on
 2026-11-10).</p>
 <h2 id="build-and-bench">Build and bench<a class="headerlink" href="#build-and-bench" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>scripts/build.sh esp32 ESP32_4848S040</code>, which hands over to <code>scripts/build_esp32.sh</code>:
-  pins MicroPython, omnipython-lvgl (official, not a fork) and ESP-IDF v5.5.2. MicroPython
-  1.29 supports the 5.x series only, not ESP-IDF 6.</li>
+  pins MicroPython, omnipython-lvgl (the Copper-And-Code fork at <code>v9.6.3-cac.1</code>, see <code>docs/target.md</code>) and ESP-IDF v5.5.2. MicroPython
+  1.29 supports the 5.x series only, not ESP-IDF 6. <code>IDF_PATH</code> must name the ESP-IDF
+  checkout.</li>
+<li>The BLE input (<code>blehid</code> and the pointer of <code>display_driver.mouse</code>) comes from the
+  copper-and-code-link repository, <strong>not published yet</strong>: next to this repository, or
+  <code>CCLINK_DIR</code>. Without it the image has no BLE input, and the build prints
+  <code>built without Copper and Code Link: no BLE input</code>.</li>
+<li>The patches of <code>patches/micropython/</code> apply here too (the same pinned MicroPython as the
+  STM32 build). For this board: <code>0004-nimble-gattc-read-long.patch</code>, <code>bluetooth.BLE.gattc_read</code>
+  reads long values (a BLE HID report map) in pieces, several <code>_IRQ_GATTC_READ_RESULT</code> then one
+  <code>_IRQ_GATTC_READ_DONE</code>; <code>0003</code> (readline) as on the STM32. Local patches, not sent upstream.</li>
+<li>BLE handlers: copy what the IRQ gives (<code>bytes(mv)</code>, <code>bluetooth.UUID(bytes(u))</code>) before keeping
+  it. A <code>UUID</code> kept from a service result and used later crashed the board (InstrFetchProhibited,
+  PC 0xa5a5a5a5): it points into a buffer NimBLE reuses.</li>
+<li>BLE handlers do not run in the program's thread. This port calls them from the NimBLE host
+  task, with the GIL, about 5 KB of stack and MicroPython's scheduler locked
+  (<code>MICROPY_PY_BLUETOOTH_USE_SYNC_EVENTS_WITH_INTERLOCK</code>): no LVGL, no files, nothing long
+  there. Pass the work on (<code>micropython.schedule</code>, or a queue read from the program's loop);
+  <code>machine.Timer</code> callbacks do run in the program's thread.</li>
+<li>BLE next to WiFi: there is one radio. For as long as a BLE scan is on, a WiFi download runs
+  43 to 47 % slower, whatever the scan's window and interval (11 ms in every 1280 costs what
+  30 in every 30 does); the screen and the program lose nothing. A scan that is on for a
+  short time costs in proportion (500 ms every 2 s: 14 %). Measured on 2026-12-04 on an
+  ESP32-4848S040, RSSI -61 dBm, a download of 14 s per case with BLE off before and after it,
+  by <code>tests/scancost_esp32.py</code> and <code>tests/blecost_esp32.py</code> of the copper-and-code-link
+  repository (not published yet). The figures: <code>docs/log/2026-12-04-esp32-ble-wifi.md</code>.</li>
+<li>With a device bonded (<code>/blehid_bonds.json</code>), <code>import display_driver</code> turns BLE on: <code>blehid</code>
+  looks for the device (300 ms of scan every 2 s, a direct attempt every 60 s). A program that
+  uses <code>bluetooth</code> itself shares the radio with it, and its <code>gap_scan()</code> raises <code>OSError(16)</code>
+  while an attempt is on. To have the radio alone: <code>import blehid; blehid.stop()</code> first.</li>
+<li><code>bluetooth.BLE().active(False)</code> restarted the board once (2026-12-04, in some 200 times):
+  <code>Guru Meditation Error ... LoadProhibited</code> in the <code>esp_timer</code> task, <code>npl_freertos_eventq_put</code>.
+  ESP-IDF 5.5.2 freed the event of a NimBLE timer before it stopped the timer
+  (<code>npl_freertos_callout_deinit</code>, <code>npl_os_freertos.c</code>); one that fired in between read a NULL
+  pointer. <code>patches/esp-nimble/0001-npl-stop-a-callout-timer-before-freeing-its-event.patch</code>
+  puts the two in order. That narrows the window and does not close it: a timer callback
+  already past its check when the timer is stopped can still run after the event is freed.
+  Espressif has not changed the order up to ESP-IDF v5.5.6, <code>release/v6.0</code> and <code>master</code>
+  (checked 2026-12-08). <code>scripts/build_esp32.sh</code> applies it <strong>to the ESP-IDF checkout, in
+  place</strong> (<code>$IDF_PATH/components/bt/host/nimble/nimble</code>), and only with <code>PATCH_ESP_IDF=1</code>:
+  without it the build stops and names the patch. Other ESP32 builds that use the same
+  checkout get it too, and ESP-IDF then describes itself as <code>v5.5.2-dirty</code>. To take it out:
+  <code>git -C $IDF_PATH/components/bt/host/nimble/nimble checkout .</code>. The fault did not come back
+  on purpose (150 times BLE off without it, before the patch and after), so the patch is
+  checked for doing no harm, not proven by a test.</li>
 <li>Flash, at offset 0 (the image is complete):
   <code>esptool.py --chip esp32s3 -p /dev/ttyUSB0 -b 460800 write_flash 0x0 dist/&lt;file&gt;.bin</code>.
   On a board that had other firmware run <code>esptool.py --chip esp32s3 -p /dev/ttyUSB0 erase_flash</code>
@@ -965,11 +1008,13 @@ lost pixels only show on the panel.</p>
 <p><strong>Drive strength of the data lines.</strong> At ESP-IDF's default drive (2, about 20 mA) the panel showed
 coloured specks wherever many bits change from one pixel to the next: single-pixel lines at a
 quarter, a half and three quarters of a grey ramp, red and green sparkles along the edges of
-photos. With the data lines at drive 1 (about 10 mA) or 0 the ramp and the photos are clean;
-the pixel clock at 10 MHz instead of 12, or data on the other clock edge, changed nothing.
-<code>esp_rgb.init()</code> sets the 16 data lines to <code>MICROPY_HW_RGB_DATA_DRIVE</code>, drive 1 unless the
-board says otherwise; the pixel clock keeps the default. Checked by eye on one board
-(dcb4d90487c0), with a grey ramp, the primaries and photos, 21 November 2026.</p>
+photos. With the data lines at drive 1 (about 10 mA) the ramp and the photos were clean on one
+board (dcb4d90487c0, 21 November 2026), but another (8c45988b5d6c, 4 December 2026) still showed
+red specks on a photo, which went away at drive 0 (about 5 mA) and came back at drive 1, the
+drive changed by hand with the photo on the screen. The pixel clock at 10 MHz instead of 12, or
+data on the other clock edge, changed nothing. <code>esp_rgb.init()</code> sets the 16 data lines to
+<code>MICROPY_HW_RGB_DATA_DRIVE</code>, drive 0 since v0.1.10 (drive 1 in v0.1.9) unless the board says
+otherwise; the pixel clock keeps the default.</p>
 <p><strong>Soft reset</strong>: this port has no board hook after a soft reset, where the other drivers call
 <code>mp_lv_deinit_gc()</code>, and a later <code>lv.init()</code> panics (LoadProhibited). The board's <code>_boot.py</code>
 calls <code>esp_rgb.lvgl_guard()</code>, which leaves an object whose finaliser does it, run by
