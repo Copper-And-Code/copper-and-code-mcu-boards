@@ -10,8 +10,10 @@ Website: **https://copper-and-code.github.io/copper-and-code-mcu-boards/**. Part
 [Copper and Code](https://copper-and-code.github.io/copper-and-code/); the same MicroPython and
 LVGL on Linux boards: [copper-and-code-linux-boards](https://github.com/Copper-And-Code/copper-and-code-linux-boards).
 
-> A personal, experimental project for makers. It is not affiliated with, sponsored or endorsed by
-> any of the manufacturers of the boards and chips it uses; their names only identify the hardware.
+> A personal, experimental project for makers. Its author works at STMicroelectronics,
+> which makes some of the chips used here; the project is not part of that work and uses
+> public documentation only. It is not sponsored or endorsed by ST or by any other
+> manufacturer of the boards and chips it uses; their names only identify the hardware.
 
 MicroPython + LVGL firmware for boards that upstream MicroPython does not cover, built as
 out-of-tree boards and user C modules on MicroPython v1.29.0 and on the LVGL binding

@@ -67,7 +67,9 @@ The program can end there: `display_driver` keeps LVGL running from a timer.
 firmware into `dist/`: see [Building](target.md) and the
 [repository](https://github.com/Copper-And-Code/copper-and-code-mcu-boards).
 
-> A personal, experimental project for makers, not affiliated with, sponsored or endorsed by any of
-> the manufacturers of the boards and chips it uses; their names only identify the hardware.
+> A personal, experimental project for makers. Its author works at STMicroelectronics,
+> which makes some of the chips used here; the project is not part of that work and uses
+> public documentation only. It is not sponsored or endorsed by ST or by any other
+> manufacturer of the boards and chips it uses; their names only identify the hardware.
 
 MIT licence; third-party data and provenance in [Credits](CREDITS.md).
