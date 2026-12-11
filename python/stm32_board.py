@@ -19,7 +19,8 @@ BOARDS = {
     "DEV190806042": {"touch": ("I8", "H7", ("H6", "G7"))},
     "FK743M5-XIH6": {"touch": ("I10", "I11", ("G3", "G7"))},
     "STM32H7_CORE V1.0": {"touch": ("H7", "E3", 4)},
-    "STM32H7_CORE V1.3": {"touch": ("B14", "H7", ("B12", "B13"))},
+    # audio: the DAC on PA5 to an amplifier, through audio.py (python/stm32_dac).
+    "STM32H7_CORE V1.3": {"touch": ("B14", "H7", ("B12", "B13")), "audio": True},
     # The V1.3 in the Velxio simulator: touch from a mailbox (velxio_touch.py).
     "STM32H7_CORE Velxio": {"touch": ("velxio",)},
     # MB1166 in landscape: x = raw y, y = 479 - raw x (docs/log/f769-phase3-2026-11-20.txt),

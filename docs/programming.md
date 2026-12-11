@@ -160,7 +160,8 @@ Measurements in [the board's page](esp32-4848s040.md#wifi).
 
 **Sound.** `buzzer.beep(880)` and the other functions of `buzzer` work on both: on the RP2350
 through the buzzer, on the ESP32 through the speaker. On the ESP32 the module `audio` also
-plays WAV files.
+plays WAV files. The STM32H7_CORE V1.3 has the same `audio` through its DAC on PA5, for an
+amplifier coupled through a capacitor (see docs/stm32h743.md, "Sound").
 
 **The ESP32's home.** [examples/home](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/tree/main/examples/home)
 turns the ESP32 into a small computer: a menu of apps on the touch screen, a shell, the
