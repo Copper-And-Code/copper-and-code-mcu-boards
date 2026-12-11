@@ -204,7 +204,7 @@ def volume(percent=None):
 
 
 def stop():
-    """Silence at once."""
+    """Silence within 64 samples (3 ms at 22 050 Hz): those already ahead of the DMA play."""
     global _left, _w
     _left = 0
     _close()
@@ -264,7 +264,7 @@ def _wav_data(f):
         if tag == b"fmt ":
             fmt = f.read(size + (size & 1))
             code, channels, rate, _, _, bits = struct.unpack("<HHIIHH", fmt[:16])
-            if code != 1 or bits != 16 or channels > 2:
+            if code != 1 or bits != 16 or channels not in (1, 2) or not rate:
                 raise ValueError("only PCM, 16 bit, mono or stereo")
         else:
             f.seek(size + (size & 1), 1)
@@ -281,8 +281,13 @@ def play(path, atten=0):
     _close()
     _step = 2 * channels
     _atten = atten
-    if _buf is None:
-        _buf = bytearray(4096)
-    _file, _left = f, size - size % _step
-    _run(rate)
-    _feed()
+    try:
+        if _buf is None:
+            _buf = bytearray(4096)
+        _file, _left = f, size - size % _step
+        _run(rate)
+        _feed()
+    except Exception:
+        _left = 0
+        _halt()  # closes the file too: back to no sound, the DAC at mid-scale
+        raise
