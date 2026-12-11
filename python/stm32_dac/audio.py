@@ -281,10 +281,10 @@ def play(path, atten=0):
     _close()
     _step = 2 * channels
     _atten = atten
+    _file, _left = f, size - size % _step  # first: a failure below closes it
     try:
         if _buf is None:
             _buf = bytearray(4096)
-        _file, _left = f, size - size % _step
         _run(rate)
         _feed()
     except Exception:
