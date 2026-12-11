@@ -7,7 +7,7 @@
 #
 # RP2350-Touch-LCD-4: passive buzzer on GPIO1 (PWM). STM32 boards: the "buzzer"
 # pin of stm32_board.CONFIG, none so far, or its "audio" (the STM32F769I-DISCO's codec, the
-# STM32H7_CORE V1.3's DAC on PA5, through audio.py). ESP32-4848S040: the speaker, through audio.py.
+# STM32H7_CORE's DAC on PA5 (V1.0 and V1.3), through audio.py). ESP32-4848S040: the speaker, through audio.py.
 
 import sys
 
