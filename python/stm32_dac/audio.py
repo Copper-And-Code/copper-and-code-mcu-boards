@@ -1,4 +1,4 @@
-# Audio out of the STM32H7_CORE V1.3 through its DAC: beeps, tones and WAV files, in the
+# Audio out of the STM32H7_CORE (V1.0 and V1.3) through its DAC: beeps, tones and WAV files, in the
 # background. The same calls as python/esp32/audio.py and python/stm32/audio.py, so buzzer.py
 # and the apps use any of them.
 #
@@ -14,7 +14,7 @@
 #
 # DAC1 channel 2 on PA5, 12 bit, 0 to 3.3 V around 1.65 V: a line level for an amplifier
 # (a PAM8302 or the like), not a speaker. VREF+ must be wired to 3.3 V (on the V1.3 it is
-# only on a header pin): without it the DAC puts out nothing. Couple it through a capacitor (1 uF in series
+# only on a header pin, the V1.0 has it wired): without it the DAC puts out nothing. Couple it through a capacitor (1 uF in series
 # to A+, A- to GND): the 1.65 V bias straight into the amplifier saturates it, no sound
 # and a hum. TIM6 clocks the DAC and DMA1 stream 6 reads a
 # ring of samples over and over (pyb.DAC.write_timed, CIRCULAR); a machine.Timer every
