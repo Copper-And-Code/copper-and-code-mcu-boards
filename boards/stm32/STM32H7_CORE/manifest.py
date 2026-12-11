@@ -6,4 +6,6 @@ module("gt911.py", base_path="$(BOARD_DIR)/../../../python")
 module("stm32_board.py", base_path="$(BOARD_DIR)/../../../python")
 module("display_driver.py", base_path="$(BOARD_DIR)/../../../python/stm32")
 module("ui.py", base_path="$(BOARD_DIR)/../../../python")
+# Sound through the DAC on PA5; buzzer.py uses it where stm32_board.CONFIG has "audio".
+module("audio.py", base_path="$(BOARD_DIR)/../../../python/stm32_dac")
 module("buzzer.py", base_path="$(BOARD_DIR)/../../../python")
