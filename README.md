@@ -18,8 +18,10 @@
 - **Waveshare RP2350-Touch-LCD-4:** the v0.1.14 image tried on 2026-12-11, at 480x480: board
   checks, LVGL, the panel at 57.80 fps, speed, taps, a 15 min soak
   ([log](docs/log/rp2350-v0.1.14-2026-12-11.txt)).
-- **DEV190806042, FK743M5-XIH6:** v0.1.14 not tried. Last tried on 2026-11-20 with a
-  development build on LVGL 9.5 (v0.1.8-dirty).
+- **DEV190806042:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+  LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt)).
+- **FK743M5-XIH6:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+  LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt)).
 
 Website: **https://copper-and-code.github.io/copper-and-code-mcu-boards/**. Part of
 [Copper and Code](https://copper-and-code.github.io/copper-and-code/); the same MicroPython and

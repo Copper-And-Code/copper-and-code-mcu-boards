@@ -22,8 +22,14 @@ bootloader v3.1, chip id 0x450, commands 0001021121314463738292
 image 08000000-0812e74b (1238860 bytes), erasing sectors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 erased in 6.3 s
 bank 2 erased in 11.4 s
-write   0%write   1%write   2%write   3%write   5%write   6%write   7%write   9%write  10%write  11%write  13%write  14%write  15%write  17%write  18%write  19%write  21%write  22%write  23%write  25%write  26%write  27%write  29%write  30%write  31%write  33%write  34%write  35%write  37%write  38%write  39%write  40%write  42%write  43%write  44%write  46%write  47%write  48%write  50%write  51%write  52%write  54%write  55%write  56%write  58%write  59%write  60%write  62%write  63%write  64%write  66%write  67%write  68%write  70%write  71%write  72%write  74%write  75%write  76%write  78%write  79%write  80%write  81%write  83%write  84%write  85%write  87%write  88%write  89%write  91%write  92%write  93%write  95%write  96%write  97%write  99%written 4840 blocks in 159.7 s
-verify   0%verify   1%verify   2%verify   3%verify   5%verify   6%verify   7%verify   9%verify  10%verify  11%verify  13%verify  14%verify  15%verify  17%verify  18%verify  19%verify  21%verify  22%verify  23%verify  25%verify  26%verify  27%verify  29%verify  30%verify  31%verify  33%verify  34%verify  35%verify  37%verify  38%verify  39%verify  40%verify  42%verify  43%verify  44%verify  46%verify  47%verify  48%verify  50%verify  51%verify  52%verify  54%verify  55%verify  56%verify  58%verify  59%verify  60%verify  62%verify  63%verify  64%verify  66%verify  67%verify  68%verify  70%verify  71%verify  72%verify  74%verify  75%verify  76%verify  78%verify  79%verify  80%verify  81%verify  83%verify  84%verify  85%verify  87%verify  88%verify  89%verify  91%verify  92%verify  93%verify  95%verify  96%verify  97%verify  99%verify: ok
+
+write  99%
+
+written 4840 blocks in 159.7 s
+
+verify  99%
+
+verify: ok
 reset into the firmware
 exit=0
 
@@ -62,7 +68,7 @@ after: still running, free 28651664
 uname: (sysname='pyboard', nodename='pyboard', release='1.29.0', version='v1.29.0-patched on 2026-12-08', machine='STM32H7_CORE V1.3 with STM32H743')
 ok   known board STM32H7_CORE V1.3 with STM32H743
 freq: (480000000, 240000000, 120000000, 120000000)
-ok   cpu 480 MHz 
+ok   cpu 480 MHz
 ok   heap in SDRAM total 28687744 free 28679664
 ok   QSPI fs size 16742400 bytes (expected about 16 MB)
 mounts: ['flash']
@@ -70,7 +76,7 @@ note SD not mounted: card inserted? (not counted as a failure)
 LED1 blinked 3 times
 LED2 blinked 3 times
 touch i2c: SoftI2C(scl=B12, sda=B13, freq=500000) ['0x5d']
-ok   GT911 on touch bus 
+ok   GT911 on touch bus
 ok   GT911 product id b'911\x00'
 
 ID=<chip unique id removed>
