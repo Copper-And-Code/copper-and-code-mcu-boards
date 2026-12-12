@@ -4,8 +4,12 @@ At power-on the [shell](../shell/) on the display, with the keyboard of the seri
 the terminal opens a menu of apps; a tap on an app resets the board and starts that app alone, with
 all the memory. The home button brings the menu back the same way. It is hidden while the app
 runs, so that it covers nothing and takes none of the app's touches: a pull down from the top edge
-of the screen shows it at the top centre for three seconds (and it shows for the first three
-seconds of every app, as a hint). An entry of the menu can be a folder (such as "Games") with a menu of its own. The home, its menu and the apps
+of the screen shows it at the top centre for three seconds, with a thin bar along that edge. The
+pull starts within a tenth of the screen from the edge (60 px at 600, 48 px at 480), so that a
+finger finds it where the frame of a case covers the edge, and goes down at least 40 px. The
+button and the bar show for the first three seconds of every app too, as a hint, counted from
+when the app has drawn its screen, or from 15 seconds after the start for an app that draws
+nothing. An entry of the menu can be a folder (such as "Games") with a menu of its own. The home, its menu and the apps
 live in the flash on the ESP32-4848S040, whose 16 MB have room for them, so that it needs no SD card
 (a card, when there is one, is mounted at `/sd` for the photos); on an STM32 board, whose flash is
 small, they live on the SD card. Below, `HOME` is `/` on the ESP32 and `/sd/` on an STM32.
