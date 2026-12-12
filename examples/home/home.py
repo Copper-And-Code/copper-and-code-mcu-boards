@@ -3,7 +3,7 @@
 # shell on the display (keyboard from the serial terminal); a tap on the terminal opens a menu of
 # apps. An app runs alone after a reset of the board, and the home button brings the shell back
 # the same way. The home button is hidden while the app runs, so that it covers nothing: a pull
-# down from the top edge of the screen shows it at the top centre for a few seconds.
+# down from near the top edge of the screen shows it at the top centre for a few seconds.
 #
 # Ported from mpy_home of copper-and-code-linux-boards. The home, its menu and the apps are in the flash on the
 # ESP32-4848S040, whose flash has room for them, and on the SD card on an STM32 board, whose flash
@@ -364,10 +364,15 @@ def _hook_terminal():
 
 
 HOME_SHOW_MS = 3000  # the home button stays this long after a pull from the top edge
-EDGE = 24  # a pull begins this close to the top edge
+# A pull begins this close to the top edge: a tenth of the screen (60 px at 600, 48 at 480), so
+# that a finger finds it even where the frame of a case covers the edge, and at least 24 px.
+EDGE = max(24, H // 10)
 PULL = 40  # and goes down at least this much
+HINT_WAIT_MS = 15000  # an app that draws nothing for this long gets its hint all the same
 
 _home = None
+_bar = None  # a thin bar along the top edge, shown with the button: where to pull from
+_first = None  # [screen, its children, start, unloaded] when the app started: the hint waits for the app to draw
 _touch = None
 _point = None
 _pull_from = None  # y where a touch began at the top edge, while it lasts
@@ -379,9 +384,19 @@ def _home_button():
     # The home button is hidden while the app runs, so it covers nothing of the app and takes none
     # of its touches. A pull down from the top edge of the screen shows it at the top centre, over
     # every screen, for HOME_SHOW_MS; a tap on it goes home. It is shown too for the first seconds
-    # of the app, as a hint. A timer reads the touch screen directly instead of an object catching
-    # touches: the app gets every touch as before.
-    global _home, _touch, _point, _hide_at
+    # of the app, as a hint, counted from when the app has drawn its screen: an app that takes a
+    # while to start (a network to reach) would otherwise cover it before it was seen. A thin bar
+    # along the top edge comes with it, to show where a pull begins. A timer reads the touch screen
+    # directly instead of an object catching touches: the app gets every touch as before.
+    global _home, _bar, _touch, _point, _hide_at, _first
+    bar = lv.obj(lv.layer_top())
+    bar.remove_style_all()
+    bar.set_size(W, 6)
+    bar.align(lv.ALIGN.TOP_MID, 0, 0)
+    bar.set_style_bg_color(lv.color_hex(0xFFFFFF), 0)
+    bar.set_style_bg_opa(110, 0)
+    bar.remove_flag(lv.obj.FLAG.CLICKABLE)
+    _bar = bar
     b = lv.button(lv.layer_top())
     b.set_size(96, 44)
     b.align(lv.ALIGN.TOP_MID, 0, 0)
@@ -396,13 +411,40 @@ def _home_button():
         keynav.skip.append(b)  # never focused: F12 and the gamepad's Home do what it does
     _point = lv.point_t()
     _touch = getattr(display_driver, "indev", None)  # the GT911, None without a touch screen
-    _hide_at = time.ticks_add(time.ticks_ms(), HOME_SHOW_MS)
+    screen = lv.screen_active()
+    _first = [screen, screen.get_child_count(), time.ticks_ms(), False]
+    # The app loads a screen of its own: an event, as two wrappers of one LVGL object need not be equal.
+    screen.add_event_cb(_unloaded, lv.EVENT.SCREEN_UNLOADED, None)
+    _hide_at = time.ticks_add(time.ticks_ms(), HINT_WAIT_MS + HOME_SHOW_MS)
     lv.timer_create(_watch_touch, 30, None)
 
 
+def _unloaded(e):
+    first = _first  # one read: LVGL's service may run _watch_touch between two
+    if first is not None:
+        first[3] = True
+
+
+def _show(now):
+    global _hide_at
+    _hide_at = time.ticks_add(now, HOME_SHOW_MS)
+    _home.remove_flag(lv.obj.FLAG.HIDDEN)
+    _bar.remove_flag(lv.obj.FLAG.HIDDEN)
+
+
 def _watch_touch(timer):
-    global _pull_from, _was_pressed, _hide_at
+    global _pull_from, _was_pressed, _first
     now = time.ticks_ms()
+    if _first is not None:  # the hint: from the app's first screen, or its first drawing
+        screen, children, started, unloaded = _first
+        if not unloaded:
+            try:
+                unloaded = screen.get_child_count() != children
+            except Exception:  # the screen of the start deleted by the app: it has drawn its own
+                unloaded = True
+        if unloaded or time.ticks_diff(now, started) >= HINT_WAIT_MS:
+            _first = None
+            _show(now)
     pressed = _touch is not None and _touch.get_state() == lv.INDEV_STATE.PRESSED
     if pressed:
         _touch.get_point(_point)
@@ -411,11 +453,11 @@ def _watch_touch(timer):
         elif _pull_from is not None and _point.y - _pull_from >= PULL:
             _pull_from = None
             _touch.wait_release()  # the rest of this touch is the pull's: nothing of the app gets a click
-            _hide_at = time.ticks_add(now, HOME_SHOW_MS)
-            _home.remove_flag(lv.obj.FLAG.HIDDEN)
+            _show(now)
     _was_pressed = pressed
     if not pressed and time.ticks_diff(_hide_at, now) <= 0 and not _home.has_flag(lv.obj.FLAG.HIDDEN):
         _home.add_flag(lv.obj.FLAG.HIDDEN)
+        _bar.add_flag(lv.obj.FLAG.HIDDEN)
 
 
 def _brightness():
