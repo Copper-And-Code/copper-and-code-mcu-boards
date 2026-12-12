@@ -17,11 +17,17 @@
   touch, sound, a 15 min soak ([log](docs/log/esp32-v0.1.14-2026-12-11.txt)).
 - **Waveshare RP2350-Touch-LCD-4:** the v0.1.14 image tried on 2026-12-11, at 480x480: board
   checks, LVGL, the panel at 57.80 fps, speed, taps, a 15 min soak
-  ([log](docs/log/rp2350-v0.1.14-2026-12-11.txt)).
+  ([log](docs/log/rp2350-v0.1.14-2026-12-11.txt)). At 240x240, the board as Waveshare sells it,
+  v0.1.14 not tried. Last tried at 240x240 on 2026-11-20, on LVGL 9.5: the v0.1.8 image started
+  ([log](docs/log/rp2350-flash-v0.1.8.txt)) and a development build (b20bb72) ran the panel at
+  57.80 fps and the Ctrl-C checks ([log](docs/log/rp2350-nopsram-b20bb72-2026-11-20.txt)); the
+  1 h soak at 240x240 is of 2026-11-10 ([log](docs/log/rp2350-soak-opl.txt)).
 - **DEV190806042:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt)).
 - **FK743M5-XIH6:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt)).
+
+How this project was built, by whom and with which limits: [docs/how-it-was-built.md](docs/how-it-was-built.md).
 
 Website: **https://copper-and-code.github.io/copper-and-code-mcu-boards/**. Part of
 [Copper and Code](https://copper-and-code.github.io/copper-and-code/); the same MicroPython and

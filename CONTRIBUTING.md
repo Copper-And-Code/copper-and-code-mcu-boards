@@ -52,7 +52,7 @@ releases when a push or a pull request changes their files. Before a pull reques
 ## Contributions written with an AI assistant
 
 They are welcome: most of this repository was written by AI agents under the author's direction
-(the commits say so with `Co-Authored-By`). Say so in the pull request, with the tool you used,
+(the commits say so with `Co-Authored-By`; [how it was built](docs/how-it-was-built.md) says it in full). Say so in the pull request, with the tool you used,
 and read and test what you submit as if you had written it yourself: you answer for it.
 
 ## Code of conduct
