@@ -1,0 +1,112 @@
+# ESP32-4848S040, release image v0.1.14, 2026-12-11 18:30-19:03 (Europe/Rome)
+Board:  ESP32-4848S040 (ESP32-S3, 8 MB PSRAM).
+Image:  ESP32_4848S040-v0.1.14.bin, written at 0x0 with esptool.
+        sha256 7f61277fc1935c5b1d0db0ac8562a3dc2a00a46f46488d2d25d4d0e684d35f8f
+        (the same as in the release's SHA256SUMS)
+How the image is known: the esptool command named dist/ESP32_4848S040-v0.1.14.bin after
+        `sha256sum -c` of it passed. That file was the build of 3c433cd, kept in the copy
+        boards-release-dist-3c433cd; the rebuild at abb92f7 gave the same bytes, so the
+        image written is the one published.
+Tests and results:
+  - write_flash at 0x0 ..................................... Wrote 2856064 bytes; Hash of data verified
+  - esp32/t03_panel ........................................ 42.20 fps (nominal 42.27); RESULT: ok
+                                                             (a check by eye is not recorded here)
+  - esp32/t05_perf ......................................... full refresh avg 72.8 ms; animation 54.2
+                                                             LVGL refreshes/s, 42.30 fps; RESULT: ok
+  - touch, 5 targets ....................................... 5/5 presses on their targets
+  - sound with LVGL animating (t07_audio) .................. beeps, mono and stereo WAV played (263-1209 ms),
+                                                             LVGL 55-57 refreshes/s; a bad file refused; RESULT: ok
+  - esp32/t05_soak (900 s) ................................. 49.0 LVGL refreshes/s, 42.28 fps, 0 errors;
+                                                             RESULT: ok
+
+Raw output follows each header: carriage-return progress counters are reduced to their last
+value, and MAC addresses, chip unique ids and paths of the host PC are removed. The tests
+are the repository's tests/hil scripts unless a section says otherwise.
+
+## write_flash
+
+esptool.py v4.13.0
+Serial port /dev/ttyUSB1
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: <MAC removed>
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x002b9fff...
+Compressed 2856064 bytes to 1763353...
+Wrote 2856064 bytes (1763353 compressed) at 0x00000000 in 40.0 seconds (effective 570.9 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+
+## esp32/t03_panel, esp32/t05_perf
+
+== tests/hil/esp32/t03_panel.py (1/2)
+info: {'buffers': 2, 'pclk': 12000000, 'backlight': 100, 'frames': 0, 'fb_addr': 1009453376, 'fps_nominal': 42.273764, 'shown': 0, 'height': 480, 'width': 480, 'running': True}
+bars drawn in 5614 ms
+swap: True
+frames 211 in 5000 ms -> 42.20 fps (nominal 42.27)
+wrote 200 KB in 1565 ms, frames 66
+RESULT: ok
+>
+== tests/hil/esp32/t05_perf.py (2/2)
+full refresh us: min 69887 avg 72837
+label change us: min 4754 avg 21004
+animation: LVGL 54.2 refreshes/s, panel 42.30 fps
+mem_free 4462288
+RESULT: ok
+>
+
+## touch
+
+GT911 product id 911 cmd 0xff
+read() no touch, avg us: 342
+touch the 5 white squares, one at a time
+press 1: x 465 y 8 -> nearest top-right (centre 460,20, off 5,-12)
+press 2: x 9 y 473 -> nearest bottom-left (centre 20,460, off -11,13)
+press 3: x 248 y 227 -> nearest centre (centre 240,240, off 8,-13)
+press 4: x 15 y 21 -> nearest top-left (centre 20,20, off -5,1)
+press 5: x 447 y 460 -> nearest bottom-right (centre 460,460, off -13,0)
+done, presses: 5
+>
+
+## sound
+
+beep   returned in 5 ms, lasted 301 ms, LVGL 56.5/s, longest gap 22 ms
+mono   returned in 12 ms, lasted 1209 ms, LVGL 55.4/s, longest gap 25 ms
+stereo returned in 11 ms, lasted 1117 ms, LVGL 55.5/s, longest gap 24 ms
+cut    returned in 9 ms, lasted 510 ms, LVGL 54.9/s, longest gap 24 ms
+beep   returned in 2 ms, lasted 265 ms, LVGL 56.6/s, longest gap 24 ms
+beep   returned in 8 ms, lasted 263 ms, LVGL 57.0/s, longest gap 23 ms
+beep   returned in 3 ms, lasted 266 ms, LVGL 56.4/s, longest gap 23 ms
+bad file: not a WAV file
+RESULT: ok
+>
+
+## esp32/t05_soak
+
+t=    0s lvgl_rps=17.3 panel_fps=46.24 mem_free=2463808 min_free=2463968 allocs=40 errors=0 touch_errors=0
+t=   60s lvgl_rps=48.9 panel_fps=42.27 mem_free=2435632 min_free=2433792 allocs=9800 errors=0 touch_errors=0
+t=  120s lvgl_rps=48.9 panel_fps=42.27 mem_free=2427632 min_free=2425792 allocs=19560 errors=0 touch_errors=0
+t=  180s lvgl_rps=49.0 panel_fps=42.29 mem_free=2439632 min_free=2425792 allocs=29320 errors=0 touch_errors=0
+t=  240s lvgl_rps=48.9 panel_fps=42.26 mem_free=2433632 min_free=2425792 allocs=39040 errors=0 touch_errors=0
+t=  300s lvgl_rps=48.9 panel_fps=42.28 mem_free=2425632 min_free=2425792 allocs=48800 errors=0 touch_errors=0
+t=  360s lvgl_rps=48.9 panel_fps=42.27 mem_free=2437632 min_free=2425792 allocs=58560 errors=0 touch_errors=0
+t=  420s lvgl_rps=48.9 panel_fps=42.27 mem_free=2431632 min_free=2425792 allocs=68280 errors=0 touch_errors=0
+t=  480s lvgl_rps=49.0 panel_fps=42.27 mem_free=2443680 min_free=2425792 allocs=78040 errors=0 touch_errors=0
+t=  540s lvgl_rps=49.0 panel_fps=42.27 mem_free=2435632 min_free=2425792 allocs=87800 errors=0 touch_errors=0
+t=  600s lvgl_rps=49.0 panel_fps=42.29 mem_free=2429632 min_free=2425792 allocs=97520 errors=0 touch_errors=0
+t=  660s lvgl_rps=48.9 panel_fps=42.27 mem_free=2441632 min_free=2425792 allocs=107280 errors=0 touch_errors=0
+t=  720s lvgl_rps=49.0 panel_fps=42.27 mem_free=2433632 min_free=2425792 allocs=117040 errors=0 touch_errors=0
+t=  780s lvgl_rps=48.8 panel_fps=42.28 mem_free=2427632 min_free=2425792 allocs=126760 errors=0 touch_errors=0
+t=  840s lvgl_rps=49.0 panel_fps=42.27 mem_free=2439632 min_free=2425792 allocs=136520 errors=0 touch_errors=0
+SOAK DONE t=900s lvgl_rps=49.0 panel_fps=42.28 min_free=2425792 allocs=146200 errors=0 touch_errors=0
+RESULT: ok
+>

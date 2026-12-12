@@ -1,0 +1,222 @@
+# STM32H7_CORE V1.3 + IPS 1024x600 + PAM8302 on PA5, 2026-12-11 18:13-18:42 (Europe/Rome)
+Board:  STM32H7_CORE V1.3, the one of the bench.
+Image:  a build of main at 3c433cd (after #4, before #5), NOT the release image: it was named
+        STM32H7_CORE-V13-v0.1.14.hex, and the release was built again from abb92f7 after #5.
+        sha256 dc0d58fed6922f2a0f47313e11d406443d6e0b2491bd55936178ab1b38a5d5db
+How the image is known: the flash command named dist/STM32H7_CORE-V13-v0.1.14.hex of the
+        release worktree, checked out at 3c433cd from 17:57; that build was kept unchanged in
+        a copy of dist/ (boards-release-dist-3c433cd) before the rebuild, and the hash above
+        is of that copy.
+Tests and results:
+  - flash over UART with verify ........................... verify: ok
+  - t01_board .............................................. RESULT: all 6 checks ok (SD not mounted: note)
+  - t02_lvgl_softreset x3 .................................. OK, OK, OK
+  - t05_lvgl_gc ............................................ 300/300, 0 wrong, both rounds; RESULT: ok
+  - t03_panel .............................................. 57.98 fps (nominal 58.31), 0 underruns; patterns A-D
+                                                             drawn (the check by eye is not recorded here)
+  - t03_softreset x3 ....................................... scan-out survived, 0 underruns, OK x3
+  - t04_touch_paint ........................................ 5/5 presses on their targets
+  - t04_click .............................................. 5/5 clicks, read_cb max 830 us, 0 underruns
+  - sound sequence (audio_listen) .......................... ran to the end, buzzer.AVAILABLE True (whether it
+                                                             was heard is not recorded here)
+  - t05_perf ............................................... DIRECT 2 buf full refresh avg 53.6 ms, 0 underruns
+  - flash_stress ........................................... 58.32 fps while writing /flash, 0 underruns
+  - t05_soak (900 s) ....................................... 35.1 LVGL refreshes/s, 58.33 fps, 0 underruns,
+                                                             0 errors; RESULT: ok
+
+Raw output follows each header: carriage-return progress counters are reduced to their last
+value, and MAC addresses, chip unique ids and paths of the host PC are removed. The tests
+are the repository's tests/hil scripts unless a section says otherwise.
+
+## flash
+
+bootloader v3.1, chip id 0x450, commands 0001021121314463738292
+image 08000000-0812f693 (1242772 bytes), erasing sectors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+erased in 6.3 s
+bank 2 erased in 11.3 s
+
+written 4855 blocks in 160.3 s
+
+verify: ok
+reset into the firmware
+
+## t01, t02 x3, t05_lvgl_gc, t03_panel, t03_softreset x3
+
+== tests/hil/stm32/t01_board.py (1/9)
+uname: (sysname='pyboard', nodename='pyboard', release='1.29.0', version='v1.29.0-patched on 2026-12-11', machine='STM32H7_CORE V1.3 with STM32H743')
+ok   known board STM32H7_CORE V1.3 with STM32H743
+freq: (480000000, 240000000, 120000000, 120000000)
+ok   cpu 480 MHz
+ok   heap in SDRAM total 28687744 free 28679664
+ok   QSPI fs size 16742400 bytes (expected about 16 MB)
+mounts: ['flash']
+note SD not mounted: card inserted? (not counted as a failure)
+LED1 blinked 3 times
+LED2 blinked 3 times
+touch i2c: SoftI2C(scl=B12, sda=B13, freq=500000) ['0x5d']
+ok   GT911 on touch bus
+ok   GT911 product id b'911\x00'
+
+ID=<chip unique id removed>
+DEVID=0x0450
+REVID=0x2003
+S=480000000
+H=240000000
+P1=120000000
+P2=120000000
+_etext=812f170
+_sidata=812f178
+_sdata=24000000
+_edata=2400051c
+_sbss=2400051c
+_ebss=24004430
+_sstack=2407bff8
+_estack=2407fff8
+_ram_start=24000000
+_heap_start=24004430
+_heap_end=2407bff8
+_ram_end=24080000
+qstr:
+  n_pool=2
+  n_qstr=31
+  n_str_data_bytes=203
+  n_total_bytes=683
+GC:
+  28687744 total
+  9488 : 28678256
+  1=81 2=32 m=233
+SPI flash size: 16777216
+QSPI flash size: 16777216
+LFS free: 16732160 bytes
+
+RESULT: all 6 checks ok
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (2/9)
+run: init+refr 3 ms, flushed [320], mem_free before 28684496 after 28497328, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (3/9)
+run: init+refr 3 ms, flushed [320], mem_free before 28684496 after 28497328, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (4/9)
+run: init+refr 3 ms, flushed [320], mem_free before 28684496 after 28497328, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t05_lvgl_gc.py (5/9)
+round 1: 300/300 callbacks, 0 wrong, 28 ms, mem_free 28312736
+round 2 (after lv.deinit/lv.init): 300/300 callbacks, 0 wrong, 12 ms, mem_free 28312672
+RESULT: ok
+>
+== tests/hil/stm32/t03_panel.py (6/9)
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+A colour bars + yellow frame: drawn in 6961 ms, swap True
+B ramps red/green/blue/grey: drawn in 6943 ms, swap True
+C 1-pixel checkerboard: drawn in 6932 ms, swap True
+D 20 swaps: 2059 ms (incl. 20 x 100 ms sleep)
+frames 174 in 3001 ms -> 57.98 fps (nominal 58.31), underruns 0
+wrote 200 KB in 2777 ms, frames 168 (expected ~161), underruns 0
+mem_free: 28672704
+info: {'zone_bytes': 4194304, 'cpsr_y': 26, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 1, 'running': True, 'polarity': 8, 'frames': 3202, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+RESULT: patterns shown; check A-D by eye; underruns 0
+>
+== tests/hil/stm32/t03_softreset.py (7/9)
+scan-out survived the soft reset: True frames 3369 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 10 ms, shown buffer 0
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 605, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 3372, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== tests/hil/stm32/t03_softreset.py (8/9)
+scan-out survived the soft reset: True frames 3541 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 9 ms, shown buffer 1
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 424, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 1, 'running': True, 'polarity': 8, 'frames': 3544, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== tests/hil/stm32/t03_softreset.py (9/9)
+scan-out survived the soft reset: True frames 3713 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 9 ms, shown buffer 0
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 231, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 3716, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+
+## t04_touch_paint, t04_click
+
+== tests/hil/stm32/t04_touch_paint.py (1/2)
+board STM32H7_CORE V1.3 panel IPS1024x600 1024x600
+GT911 product id 911 cmd 0xff
+read() no touch, avg us: 238
+touch the 5 white squares, one at a time
+press 1: x 511 y 290 -> nearest centre (centre 512,300, off -1,-10)
+press 2: x 29 y 584 -> nearest bottom-left (centre 20,580, off 9,4)
+press 3: x 26 y 16 -> nearest top-left (centre 20,20, off 6,-4)
+press 4: x 983 y 555 -> nearest bottom-right (centre 1004,580, off -21,-25)
+press 5: x 980 y 14 -> nearest top-right (centre 1004,20, off -24,-6)
+done, presses: 5
+>
+== tests/hil/stm32/t04_click.py (2/2)
+gt911 read() no touch, avg us: 331
+tap the button 5 times
+clicked 1
+clicked 2
+clicked 3
+clicked 4
+clicked 5
+done, clicks: 5 read_cb {'max_us': 830, 'down': 12, 'calls': 74} frames 150 underruns 0
+>
+
+## sound sequence (a script of the session, not in the repository)
+
+build STM32H7_CORE-V13
+buzzer.AVAILABLE True
+6 1 beep x3
+8 2 tone 440 Hz 2 s
+11 3 tone 1000 Hz 2 s
+13 4 scale C4-C5
+17 5 volume 100, 70, 40, 20, 5 (tone 660)
+21 6 WAV: sweep 200-2000 Hz, 2 s, 16 kHz mono
+29 7 stop in the middle of a tone (1 s then stop)
+30 RESULT done
+>
+
+## t05_perf, flash_stress, t05_soak
+
+== tests/hil/stm32/t05_perf.py (1/3)
+panel IPS1024x600 board STM32H7_CORE V1.3 freq (480000000, 240000000, 120000000, 120000000)
+driver QoS: INI5_READ_QOS=e INI2_READ_QOS=0 TARG5_FN_MOD_ISS_BM=1 INI5_WRITE_QOS=e INI2_WRITE_QOS=0 INI6_READ_QOS=f INI6_WRITE_QOS=f
+off    loop  220 ms  alloc  287 ms  copy   74 MB/s  gc 111 ms  underruns 0
+qos    loop  220 ms  alloc  292 ms  copy   49 MB/s  gc 138 ms  underruns 0
+noqos  loop  221 ms  alloc  291 ms  copy   49 MB/s  gc 135 ms  underruns 0
+qos    vs off: loop +0%  alloc +1%  copy -34%  gc +24%
+noqos  vs off: loop +0%  alloc +1%  copy -34%  gc +21%
+DIRECT 2 buf  full refr min  50109 avg  53611 us   label min  7159 avg 17236 us   underruns 0
+DIRECT 1 buf  full refr min  49884 avg  50036 us   label min   876 avg  1174 us   underruns 0
+PARTIAL 60    full refr min  85237 avg  85405 us   label min   880 avg  1197 us   underruns 0
+PARTIAL 200   full refr min  75693 avg  76392 us   label min  1003 avg  1199 us   underruns 0
+end QoS: INI5_READ_QOS=e INI2_READ_QOS=0 TARG5_FN_MOD_ISS_BM=1 INI5_WRITE_QOS=e INI2_WRITE_QOS=0 INI6_READ_QOS=f INI6_WRITE_QOS=f
+mem_free 26475200
+>
+== tests/hil/stm32/flash_stress.py (2/3)
+panel IPS1024x600 targets ['/flash'] nominal 58.31 fps
+/flash: 11 files, 2200 KB in 32203 ms (68 KB/s, write + delete)
+frames 1878 in 32203 ms -> 58.32 fps (nominal 58.31)
+underruns 0, info {'zone_bytes': 4194304, 'cpsr_y': 504, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 2762, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== tests/hil/stm32/t05_soak.py (3/3)
+t=    0s lvgl_rps=4.1 panel_fps=78.84 underruns=0 mem_free=26545104 min_free=26545440 allocs=40 errors=0 touch_errors=0
+t=   60s lvgl_rps=35.2 panel_fps=58.32 underruns=0 mem_free=26516624 min_free=26506960 allocs=7800 errors=0 touch_errors=0
+t=  120s lvgl_rps=35.0 panel_fps=58.31 underruns=0 mem_free=26510624 min_free=26506960 allocs=15520 errors=0 touch_errors=0
+t=  180s lvgl_rps=35.0 panel_fps=58.32 underruns=0 mem_free=26524672 min_free=26506960 allocs=23240 errors=0 touch_errors=0
+t=  240s lvgl_rps=35.1 panel_fps=58.31 underruns=0 mem_free=26520624 min_free=26506960 allocs=30920 errors=0 touch_errors=0
+t=  300s lvgl_rps=35.1 panel_fps=58.30 underruns=0 mem_free=26514624 min_free=26506960 allocs=38640 errors=0 touch_errors=0
+t=  360s lvgl_rps=35.0 panel_fps=58.33 underruns=0 mem_free=26508624 min_free=26506960 allocs=46360 errors=0 touch_errors=0
+t=  420s lvgl_rps=35.0 panel_fps=58.31 underruns=0 mem_free=26524672 min_free=26506960 allocs=54040 errors=0 touch_errors=0
+t=  480s lvgl_rps=35.2 panel_fps=58.31 underruns=0 mem_free=26518624 min_free=26506960 allocs=61760 errors=0 touch_errors=0
+t=  540s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26514624 min_free=26506960 allocs=69440 errors=0 touch_errors=0
+t=  600s lvgl_rps=35.2 panel_fps=58.30 underruns=0 mem_free=26508624 min_free=26506960 allocs=77160 errors=0 touch_errors=0
+t=  660s lvgl_rps=34.9 panel_fps=58.32 underruns=0 mem_free=26524672 min_free=26506960 allocs=84840 errors=0 touch_errors=0
+t=  720s lvgl_rps=35.0 panel_fps=58.31 underruns=0 mem_free=26518624 min_free=26506960 allocs=92560 errors=0 touch_errors=0
+t=  780s lvgl_rps=35.0 panel_fps=58.31 underruns=0 mem_free=26514624 min_free=26506960 allocs=100240 errors=0 touch_errors=0
+t=  840s lvgl_rps=35.1 panel_fps=58.31 underruns=0 mem_free=26506624 min_free=26506960 allocs=108000 errors=0 touch_errors=0
+SOAK DONE t=900s lvgl_rps=35.1 panel_fps=58.33 underruns=0 min_free=26506960 allocs=115680 errors=0 touch_errors=0
+RESULT: ok
+>

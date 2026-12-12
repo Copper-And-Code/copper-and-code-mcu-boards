@@ -1,0 +1,192 @@
+# Waveshare RP2350-Touch-LCD-4, release image v0.1.14, 2026-12-11 19:49-20:29 (Europe/Rome)
+Board:  Waveshare RP2350-Touch-LCD-4 (`machine` 'Waveshare RP2350-Touch-LCD-4 with RP2350').
+Image:  release v0.1.14, WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2, copied to the board's
+        BOOTSEL drive (the files on the board kept).
+        sha256 c7e762409dd762e6385917776670347de6d3506d908a18681ee99cbb1fe32c80
+        (the same as in the release's SHA256SUMS)
+How the image is known: the copy command named dist/WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2
+        after the rebuild at abb92f7 (19:30); its hash is the published one. Its output is the
+        first section below.
+Tests and results:
+  - first try of t01, t02, t04 ............................. not run: mpremote could not enter the raw
+                                                             REPL while the shell was up (tool, not board)
+  - t01_board .............................................. RTC, GT911, IMU found; 12 MB filesystem; rc=0
+  - t02_lvgl_smoke ......................................... OK (twice, with a deinit between)
+  - t04_crc ................................................ ran with tests/hil mounted; CRCs printed (no
+                                                             comparison with the unix port recorded)
+  - t06_perf ............................................... 57.67 fps at 150 MHz, 76.67 fps at 200 and
+                                                             240 MHz, 0 underruns
+  - t03_panel .............................................. 57.80 fps (nominal 57.73), 0 underruns, also
+                                                             while writing 200 KB
+  - t05_click .............................................. 3/3 taps
+  - t06_soak, 900 s (the test's DURATION_S set to 900) ...... 57.75 fps, 0 underruns, 0 errors
+
+Raw output follows each header: carriage-return progress counters are reduced to their last
+value, and MAC addresses, chip unique ids and paths of the host PC are removed. The tests
+are the repository's tests/hil scripts unless a section says otherwise.
+
+## copy of the UF2 (recorded in the session's command output)
+
+UF2 Bootloader v1.1
+Model: Raspberry Pi RP2350
+Board-ID: RP2350
+copied
+/dev/ttyACM0
+Bus 003 Device 054: ID 2e8a:0005 MicroPython Board in FS mode
+
+## first try: t01, t02, t04 through mpremote
+
+b'\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ Mi\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ Mic\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ Micr\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ Micro\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroP\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPy\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPyt\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPyth\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPytho\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPython\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPython \r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPython s\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPython sh\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPython she\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ MicroPython shel\r\nMicroPython: command not found\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ ^C\r\nCtrl-C again leaves the shell\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ \r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ \r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ '
+Traceback (most recent call last):
+  File "<python>/bin/mpremote", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<python>/lib/python3.11/site-packages/mpremote/main.py", line 614, in main
+    handler_func(state, args)
+  File "<python>/lib/python3.11/site-packages/mpremote/commands.py", line 500, in do_exec
+    _do_execbuffer(state, args.expr[0], args.follow)
+  File "<python>/lib/python3.11/site-packages/mpremote/commands.py", line 483, in _do_execbuffer
+    state.ensure_raw_repl()
+  File "<python>/lib/python3.11/site-packages/mpremote/main.py", line 551, in ensure_raw_repl
+    self.transport.enter_raw_repl(soft_reset=soft_reset)
+  File "<python>/lib/python3.11/site-packages/mpremote/transport_serial.py", line 179, in enter_raw_repl
+    raise TransportError("could not enter raw repl")
+mpremote.transport.TransportError: could not enter raw repl
+=== t01_board
+b'\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ ^C\r\nCtrl-C again leaves the shell\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ \r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ \r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ '
+Traceback (most recent call last):
+  File "<python>/bin/mpremote", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<python>/lib/python3.11/site-packages/mpremote/main.py", line 614, in main
+    handler_func(state, args)
+  File "<python>/lib/python3.11/site-packages/mpremote/commands.py", line 535, in do_soft_reset
+    state.ensure_raw_repl(soft_reset=True)
+  File "<python>/lib/python3.11/site-packages/mpremote/main.py", line 551, in ensure_raw_repl
+    self.transport.enter_raw_repl(soft_reset=soft_reset)
+  File "<python>/lib/python3.11/site-packages/mpremote/transport_serial.py", line 179, in enter_raw_repl
+    raise TransportError("could not enter raw repl")
+mpremote.transport.TransportError: could not enter raw repl
+rc=1
+=== t02_lvgl_smoke
+b'\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ ^C\r\nCtrl-C again leaves the shell\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ \r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ \r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ '
+Traceback (most recent call last):
+  File "<python>/bin/mpremote", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<python>/lib/python3.11/site-packages/mpremote/main.py", line 614, in main
+    handler_func(state, args)
+  File "<python>/lib/python3.11/site-packages/mpremote/commands.py", line 535, in do_soft_reset
+    state.ensure_raw_repl(soft_reset=True)
+  File "<python>/lib/python3.11/site-packages/mpremote/main.py", line 551, in ensure_raw_repl
+    self.transport.enter_raw_repl(soft_reset=soft_reset)
+  File "<python>/lib/python3.11/site-packages/mpremote/transport_serial.py", line 179, in enter_raw_repl
+    raise TransportError("could not enter raw repl")
+mpremote.transport.TransportError: could not enter raw repl
+rc=1
+=== t04_crc
+b'\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ ^C\r\nCtrl-C again leaves the shell\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ \r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ \r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/\x1b[0m$ '
+Traceback (most recent call last):
+  File "<python>/bin/mpremote", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<python>/lib/python3.11/site-packages/mpremote/main.py", line 614, in main
+    handler_func(state, args)
+  File "<python>/lib/python3.11/site-packages/mpremote/commands.py", line 535, in do_soft_reset
+    state.ensure_raw_repl(soft_reset=True)
+  File "<python>/lib/python3.11/site-packages/mpremote/main.py", line 551, in ensure_raw_repl
+    self.transport.enter_raw_repl(soft_reset=soft_reset)
+  File "<python>/lib/python3.11/site-packages/mpremote/transport_serial.py", line 179, in enter_raw_repl
+    raise TransportError("could not enter raw repl")
+mpremote.transport.TransportError: could not enter raw repl
+rc=1
+
+## t01_board, t02_lvgl_smoke, t04_crc, t06_perf
+
+=== t01_board
+uname: (sysname='rp2', nodename='rp2', release='1.29.0', version='v1.29.0-patched on 2026-12-11 (GNU 15.2.1 MinSizeRel)', machine='Waveshare RP2350-Touch-LCD-4 with RP2350')
+freq: 240000000
+mem_free: 8210240 mem_alloc: 5376
+i2c: I2C(1, freq=400000, scl=7, sda=6, timeout=50000)
+i2c scan: ['0x51', '0x5d', '0x6b']
+  0x51 PCF85063 RTC
+  0x5D GT911 (addr 0x5D)
+  0x6B QMI8658 IMU (0x6B)
+fs total: 12582912 free: 12472320
+rc=0
+=== t02_lvgl_smoke
+mem_free before: 8210480
+clicked
+Hello from LVGL - drew 240 px wide refr_now 8569 us
+mem_free after scene: 8119392
+mem_free after deinit: 8210480
+clicked
+Hello from LVGL - drew 240 px wide refr_now 8507 us
+OK
+rc=0
+=== t04_crc
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+ImportError: no module named 'scene_static'
+rc=1
+=== t06_perf
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+ImportError: no module named 'scene_static'
+rc=1
+
+## t04_crc, t06_perf with tests/hil mounted
+
+=== t04_crc
+refr_now full screen us: [7206, 7166, 7186, 7178, 7160]
+CRCS 3003402e 52f4adb0 55720201 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 49096d6a 34d67ed7 f144a869 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 7aff3b95 778729a2 778729a2 778729a2 b61fb888 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 8ceb4f12 62bb5638 f696159d 83dcb599 46b97cda 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 c6c7a7e5 332055e0 332055e0 332055e0 69d9e2d0 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 1f86f6fe 15f8fe2d 15f8fe2d 15f8fe2d e9def503 3872abca 013f543c 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 63026a80 8ea43cc3 45417793 cc5724ae 4e4064c9 f6c385dd 63026a80 63026a80 63026a80 63026a80 63026a80
+Local directory tests/hil is mounted at /remote
+rc=0
+=== t06_perf
+sys 150 MHz pclk 15.0 MHz: fps 57.67 (nominal 57.73), refr_now us min 11396 avg 11483, underruns run 0 flash 0
+sys 200 MHz pclk 20.0 MHz: fps 76.67 (nominal 76.97), refr_now us min 8587 avg 8643, underruns run 0 flash 0
+sys 240 MHz pclk 20.0 MHz: fps 76.67 (nominal 76.97), refr_now us min 7167 avg 7208, underruns run 0 flash 0
+sys 150 MHz pclk 15.0 MHz: fps 57.67 (nominal 57.73), refr_now us min 11416 avg 11484, underruns run 0 flash 0
+200 MHz / 15 MHz refused: pclk_hz must divide sys clock/2 exactly (sys=200000000)
+back to 150000000 15000000 running True
+Local directory tests/hil is mounted at /remote
+rc=0
+
+## t03_panel
+
+info: {'scale': 1, 'width': 480, 'fps_nominal': 57.726, 'sys_clk': 150000000, 'dma_channels': (0, 1, 2), 'fb_addr': 536930304, 'backlight': 80, 'state_machines': (4, 5, 8, 9), 'buffers': 1, 'pclk': 15000000, 'fb_bytes': 460800, 'shown': 0, 'height': 480, 'running': True, 'frames': 597, 'underruns': 0, 'psram': True}
+bars drawn in 3917 ms
+frames 289 in 5000 ms -> 57.80 fps (nominal 57.73)
+underruns during 5 s: 0
+wrote 200 KB in 1230 ms, frames 71 (expected ~71), underruns 0
+rp2.StateMachine(0) on PIO0: ok
+underruns total: 0 frames: 1184
+mem_free: 8203136
+
+## t05_click
+
+gt911 read() avg us: 264
+tap the button
+clicked 1
+clicked 2
+clicked 3
+done, clicks: 3
+
+## t06_soak (900 s)
+
+t=    0s frames=     26 fps=26.00 underruns=0 mem_free=8172992 min_free=8173008 allocs=40 errors=0
+t=   60s frames=   3498 fps=58.30 underruns=0 mem_free=8136864 min_free=8134880 allocs=6760 errors=0
+t=  120s frames=   6950 fps=57.92 underruns=0 mem_free=8142864 min_free=8134880 allocs=13440 errors=0
+t=  180s frames=  10422 fps=57.90 underruns=0 mem_free=8146864 min_free=8134880 allocs=20160 errors=0
+t=  240s frames=  13875 fps=57.81 underruns=0 mem_free=8152912 min_free=8134880 allocs=26840 errors=0
+t=  300s frames=  17346 fps=57.82 underruns=0 mem_free=8136864 min_free=8134880 allocs=33560 errors=0
+t=  360s frames=  20819 fps=57.83 underruns=0 mem_free=8140864 min_free=8134880 allocs=40280 errors=0
+t=  420s frames=  24271 fps=57.79 underruns=0 mem_free=8146864 min_free=8134880 allocs=46960 errors=0
+t=  480s frames=  27743 fps=57.80 underruns=0 mem_free=8150864 min_free=8134880 allocs=53680 errors=0
+t=  540s frames=  31195 fps=57.77 underruns=0 mem_free=8136864 min_free=8134880 allocs=60360 errors=0
+t=  600s frames=  34667 fps=57.78 underruns=0 mem_free=8140864 min_free=8134880 allocs=67080 errors=0
+t=  660s frames=  38119 fps=57.76 underruns=0 mem_free=8146864 min_free=8134880 allocs=73760 errors=0
+t=  720s frames=  41592 fps=57.77 underruns=0 mem_free=8150864 min_free=8134880 allocs=80480 errors=0
+t=  780s frames=  45064 fps=57.77 underruns=0 mem_free=8134864 min_free=8134880 allocs=87200 errors=0
+t=  840s frames=  48516 fps=57.76 underruns=0 mem_free=8140864 min_free=8134880 allocs=93880 errors=0
+SOAK DONE t=900s frames=51971 fps=57.75 underruns=0 min_free=8134880 allocs=100560 errors=0

@@ -1,5 +1,5 @@
 <!--
-Draft pull request for PyDevices/omnipython-lvgl. Written on 2026-12-08 in the audit of the public repositories. Not filed.
+Draft pull request for PyDevices/omnipython-lvgl. Written on 2026-12-08 in the audit of the public repositories. Not sent yet.
 Review, then file it yourself: no agent opens issues or pull requests upstream.
 The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
 out of what is filed.
@@ -22,7 +22,7 @@ boards of copper-and-code-mcu-boards do) against release 9.6.3, with `-Werror`:
 
 ## Versions
 
-Release 9.6.3 (`a3565a4`). Still the same on `main` at `eb813289d2` (2026-12-07): line 32 of
+Release 9.6.3 (`a3565a4`). Still the same on `main` at `f806ec6a8b` (checked on 2026-12-11): line 32 of
 `ports/micropython/src/lvmp_tlsf.c` defines it with no `#undef`.
 
 ## Before sending

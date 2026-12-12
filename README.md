@@ -1,10 +1,25 @@
 # copper-and-code-mcu-boards
 
 **Status:** the latest release is
-[v0.1.12](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.12)
-(2026-12-07): built for every board of the releases, not yet tried on a board. v0.1.11, which differs from it
-by one fix of the binding, was tried on an ESP32-4848S040 and an STM32H7_CORE V1.3; the other
-boards were last tried with older firmware (the figures in the table below).
+[v0.1.14](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.14)
+(2026-12-11). What was tried on a board, from the logs:
+
+- **STM32H7_CORE V1.3:** the v0.1.14 image tried on 2026-12-11: board checks with the SD card,
+  soft resets, LVGL and the GC, the panel at 58.00 fps, the sound calls
+  ([log](docs/log/v13-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak
+  ran the same day on a build of main at 3c433cd, not on the release image
+  ([log](docs/log/v13-3c433cd-2026-12-11.txt)).
+- **STM32H7_CORE V1.0:** the v0.1.14 image tried on 2026-12-11: board checks, soft resets, LVGL
+  and the GC, the panel at 57.98 fps, the sound calls with no amplifier
+  ([log](docs/log/v10-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak on
+  the build of main at 3c433cd ([log](docs/log/v10-3c433cd-2026-12-11.txt)).
+- **ESP32-4848S040:** the v0.1.14 image tried on 2026-12-11: the panel at 42.20 fps, speed,
+  touch, sound, a 15 min soak ([log](docs/log/esp32-v0.1.14-2026-12-11.txt)).
+- **Waveshare RP2350-Touch-LCD-4:** the v0.1.14 image tried on 2026-12-11, at 480x480: board
+  checks, LVGL, the panel at 57.80 fps, speed, taps, a 15 min soak
+  ([log](docs/log/rp2350-v0.1.14-2026-12-11.txt)).
+- **DEV190806042, FK743M5-XIH6:** v0.1.14 not tried. Last tried on 2026-11-20 with a
+  development build on LVGL 9.5 (v0.1.8-dirty).
 
 Website: **https://copper-and-code.github.io/copper-and-code-mcu-boards/**. Part of
 [Copper and Code](https://copper-and-code.github.io/copper-and-code/); the same MicroPython and
@@ -52,13 +67,16 @@ menu of apps (ESP32-4848S040, STM32H7_CORE).
 
 | Board | MCU | Display | State |
 |---|---|---|---|
-| [Waveshare RP2350-Touch-LCD-4](boards/rp2/WAVESHARE_RP2350_TOUCH_LCD_4/README.md) | RP2350B | 4" 480x480 RGB (ST7701S), GT911 touch | works, tested on hardware. Two resolutions, chosen at boot: **240x240** (shown as 2x2 pixels) as Waveshare ships it; **480x480** with an 8 MB QSPI PSRAM (APS6404L) soldered on the empty U9 footprint (since v0.1.8). 57.7 fps both, touch, 30 min soak |
-| [STM32H7_CORE V1.3](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58 fps, 15 min soak, touch, SD card |
-| [STM32H7_CORE V1.0](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58 fps, 15 min soak, SD card |
-| [ESP32-4848S040](docs/esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB (ST7701), GT911 touch | works, tested on hardware: 42 fps, touch, SD card, audio |
-| [DEV190806042](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58 fps, 15 min soak, touch |
-| [FK743M5-XIH6](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58 fps, 15 min soak, touch, SD card |
+| [Waveshare RP2350-Touch-LCD-4](boards/rp2/WAVESHARE_RP2350_TOUCH_LCD_4/README.md) | RP2350B | 4" 480x480 RGB (ST7701S), GT911 touch | works, tested on hardware. Two resolutions, chosen at boot: **240x240** (shown as 2x2 pixels) as Waveshare ships it; **480x480** with an 8 MB QSPI PSRAM (APS6404L) soldered on the empty U9 footprint (since v0.1.8). On v0.1.14 at 480x480: 57.80 fps, touch, 15 min soak. At 240x240: 57.73 fps and a 1 h soak on 2026-11-10, on omnipython-lvgl c34fbee (LVGL 9.5) |
+| [STM32H7_CORE V1.3](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58.00 fps and SD card on v0.1.14; touch and a 15 min soak on main at 3c433cd (2026-12-11) |
+| [STM32H7_CORE V1.0](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 57.98 fps on v0.1.14; touch and a 15 min soak on main at 3c433cd (2026-12-11) |
+| [ESP32-4848S040](docs/esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB (ST7701), GT911 touch | works, tested on hardware: 42.20 fps, touch, audio, 15 min soak on v0.1.14 (2026-12-11); SD card on v0.1.7 (2026-11-21) |
+| [DEV190806042](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware before LVGL 9.6: 58.00 fps on v0.1.8-dirty (2026-11-20); touch and a 15 min soak on v0.1.5-dirty (2026-11-10) |
+| [FK743M5-XIH6](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware before LVGL 9.6: 58.00 fps and SD card on v0.1.8-dirty (2026-11-20); touch on v0.1.5-dirty (2026-11-10), a 15 min soak on v0.1.5-1-g3f8dc1d (2026-11-11) |
 | [STM32F769I-DISCO](boards/stm32/STM32F769_DISCO/) (MB1225B) | STM32F769NI | MB1166 A-02: 4" 800x480 MIPI-DSI (OTM8009A), FT6206 touch | **in development, in no release yet**: tested on hardware, ~60 fps, touch, SD card, Ethernet, audio, `machine` on the Arduino connector |
+
+The STM32H7_CORE V1.0 and V1.3 have sound from v0.1.14: beeps, tones and WAV files through the
+DAC on PA5, to an amplifier such as a PAM8302 ([Sound](docs/stm32h743.md#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13)).
 
 ## Build
 
@@ -139,7 +157,7 @@ The texts of these licenses are in `licenses/`, but for MicroPython's, LVGL's an
 image, the Pico SDK's, TinyUSB's and Mbed TLS's, which are read from the pinned sources at build
 time (`licenses/README.md`). `scripts/build.sh` puts those of what an image links in
 `<image>-licenses.zip`, next to the image in `dist/`, and a release carries that zip
-with each image (from the release after v0.1.12; the earlier releases do not have it). The kits
+with each image (from v0.1.13; the earlier releases do not have it). The kits
 of the ESP32-4848S040 and of the STM32H7_CORE made by
 [Copper and Code Studio](https://github.com/Copper-And-Code/copper-and-code-studio) carry the
 same texts, in their `licenses` folder.

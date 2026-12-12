@@ -1,0 +1,264 @@
+# STM32H7_CORE V1.3 + IPS 1024x600, release image v0.1.14, 2026-12-11 20:00-20:30 (Europe/Rome)
+Board:  STM32H7_CORE V1.3, the one of the bench.
+Image:  release v0.1.14, STM32H7_CORE-V13-v0.1.14.hex (built from abb92f7).
+        sha256 9934c626a422ae1ecc65f32bbeb87a35e745fa811a1a2633a0a34687c69578a9
+        (the same as in the release's SHA256SUMS)
+How the image is known: the flash command named dist/STM32H7_CORE-V13-v0.1.14.hex after the
+        rebuild at abb92f7 (19:30); that file was not changed afterwards and its hash is the
+        published one.
+Tests and results:
+  - flash over UART with verify ........................... verify: ok
+  - t01_board .............................................. RESULT: all 7 checks ok (SD card mounted, 4 GB)
+  - t02_lvgl_softreset x3 .................................. OK, OK, OK
+  - t05_lvgl_gc ............................................ 300/300, 0 wrong, both rounds; RESULT: ok
+  - t03_panel .............................................. 58.00 fps (nominal 58.31), 0 underruns; patterns drawn
+  - t03_softreset x3 ....................................... scan-out survived, 0 underruns, OK x3
+  - sound calls with the frozen module (session script) .... buzzer.AVAILABLE True, beep returns in 25 ms,
+                                                             Python runs while it plays; RESULT done
+  - copy of the SD kit through the raw REPL ................ 109 files, 954512 bytes, each checked by SHA-256
+Not run on this image: touch, t05_perf, flash_stress, the soak (they ran on the 3c433cd build,
+v13-3c433cd-2026-12-11.txt).
+
+Raw output follows each header: carriage-return progress counters are reduced to their last
+value, and MAC addresses, chip unique ids and paths of the host PC are removed. The tests
+are the repository's tests/hil scripts unless a section says otherwise.
+
+## flash
+
+bootloader v3.1, chip id 0x450, commands 0001021121314463738292
+image 08000000-0812f693 (1242772 bytes), erasing sectors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+erased in 6.3 s
+bank 2 erased in 11.3 s
+
+write  98%
+
+written 4855 blocks in 160.1 s
+
+verify  98%
+
+verify: ok
+reset into the firmware
+
+## t01, t02 x3, t05_lvgl_gc, t03_panel, t03_softreset x3, sound calls
+
+== tests/hil/stm32/t01_board.py (1/10)
+uname: (sysname='pyboard', nodename='pyboard', release='1.29.0', version='v1.29.0-patched on 2026-12-11', machine='STM32H7_CORE V1.3 with STM32H743')
+ok   known board STM32H7_CORE V1.3 with STM32H743
+freq: (480000000, 240000000, 120000000, 120000000)
+ok   cpu 480 MHz
+ok   heap in SDRAM total 28687744 free 28678336
+ok   QSPI fs size 16742400 bytes (expected about 16 MB)
+mounts: ['flash', 'sd']
+ok   SD mounted 4017618944 bytes
+LED1 blinked 3 times
+LED2 blinked 3 times
+touch i2c: SoftI2C(scl=B12, sda=B13, freq=500000) ['0x5d']
+ok   GT911 on touch bus
+ok   GT911 product id b'911\x00'
+
+ID=<chip unique id removed>
+DEVID=0x0450
+REVID=0x2003
+S=480000000
+H=240000000
+P1=120000000
+P2=120000000
+_etext=812f170
+_sidata=812f178
+_sdata=24000000
+_edata=2400051c
+_sbss=2400051c
+_ebss=24004430
+_sstack=2407bff8
+_estack=2407fff8
+_ram_start=24000000
+_heap_start=24004430
+_heap_end=2407bff8
+_ram_end=24080000
+qstr:
+  n_pool=2
+  n_qstr=30
+  n_str_data_bytes=195
+  n_total_bytes=675
+GC:
+  28687744 total
+  11152 : 28676592
+  1=89 2=37 m=233
+SPI flash size: 16777216
+QSPI flash size: 16777216
+LFS free: 16529408 bytes
+
+RESULT: all 7 checks ok
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (2/10)
+run: init+refr 3 ms, flushed [320], mem_free before 28683184 after 28496048, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (3/10)
+run: init+refr 3 ms, flushed [320], mem_free before 28683184 after 28496048, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (4/10)
+run: init+refr 4 ms, flushed [320], mem_free before 28683184 after 28496048, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t05_lvgl_gc.py (5/10)
+round 1: 300/300 callbacks, 0 wrong, 28 ms, mem_free 28310880
+round 2 (after lv.deinit/lv.init): 300/300 callbacks, 0 wrong, 11 ms, mem_free 28311376
+RESULT: ok
+>
+== tests/hil/stm32/t03_panel.py (6/10)
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+A colour bars + yellow frame: drawn in 6959 ms, swap True
+B ramps red/green/blue/grey: drawn in 6944 ms, swap True
+C 1-pixel checkerboard: drawn in 6933 ms, swap True
+D 20 swaps: 2057 ms (incl. 20 x 100 ms sleep)
+frames 174 in 3000 ms -> 58.00 fps (nominal 58.31), underruns 0
+wrote 200 KB in 2759 ms, frames 167 (expected ~160), underruns 0
+mem_free: 28671360
+info: {'zone_bytes': 4194304, 'cpsr_y': 622, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 1, 'running': True, 'polarity': 8, 'frames': 3200, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+RESULT: patterns shown; check A-D by eye; underruns 0
+>
+== tests/hil/stm32/t03_softreset.py (7/10)
+scan-out survived the soft reset: True frames 3226 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 10 ms, shown buffer 0
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 42, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 3229, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== tests/hil/stm32/t03_softreset.py (8/10)
+scan-out survived the soft reset: True frames 3257 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 9 ms, shown buffer 1
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 366, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 1, 'running': True, 'polarity': 8, 'frames': 3260, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== tests/hil/stm32/t03_softreset.py (9/10)
+scan-out survived the soft reset: True frames 3289 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 10 ms, shown buffer 0
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 47, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 3292, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== <scratchpad>/v13_sound.py (10/10)
+board STM32H7_CORE V1.3 | CONFIG audio True | buzzer.AVAILABLE True
+beep returned in 25098 us
+loop turns in 300 ms while it plays: 90996
+walls
+paddle
+bricks
+ball lost
+RESULT done
+>
+
+## SD kit copy
+
+['flash', 'sd'] 1452072960
+109 to write, 5 already there, 954512 bytes
+ok apps/block-drop/app_events.mpy                   6681      5 s
+ok apps/block-drop/app_main.py                      1442      6 s
+ok apps/block-drop/board_adapter.py                   90      7 s
+ok apps/block-drop/board_profile.json                767      8 s
+ok apps/block-drop/cac_settings.mpy                 3145      9 s
+ok apps/block-drop/lms_buzzer.mpy                    216     10 s
+ok apps/block-drop/manifest.json                     859     11 s
+ok apps/block-drop/sourcemap.json                  40622     20 s
+ok apps/block-drop/ui.mpy                           3003     21 s
+ok apps/breakout.py                                 7681     23 s
+ok apps/clock/app_events.mpy                        5951     25 s
+ok apps/clock/app_main.py                            730     26 s
+ok apps/clock/board_adapter.py                        90     27 s
+ok apps/clock/board_profile.json                     767     28 s
+ok apps/clock/cac_settings.mpy                      3145     29 s
+ok apps/clock/manifest.json                          769     30 s
+ok apps/clock/sourcemap.json                       27838     36 s
+ok apps/clock/ui.mpy                                 794     37 s
+ok apps/crossword/app_events.mpy                    7082     39 s
+ok apps/crossword/app_main.py                       1356     40 s
+ok apps/crossword/board_adapter.py                    90     41 s
+ok apps/crossword/board_profile.json                 767     42 s
+ok apps/crossword/cac_settings.mpy                  3145     43 s
+ok apps/crossword/lms_buzzer.mpy                     216     44 s
+ok apps/crossword/manifest.json                     1035     45 s
+ok apps/crossword/sourcemap.json                   41031     54 s
+ok apps/crossword/ui.mpy                            2879     55 s
+ok apps/crossword/words_en.mpy                      6360     58 s
+ok apps/crossword/words_it.mpy                      5619     59 s
+ok apps/eim-01/app_events.mpy                      23463     65 s
+ok apps/eim-01/app_main.py                          5166     67 s
+ok apps/eim-01/board_adapter.py                       90     67 s
+ok apps/eim-01/board_profile.json                    767     68 s
+ok apps/eim-01/cac_settings.mpy                     3145     70 s
+ok apps/eim-01/manifest.json                         769     70 s
+ok apps/eim-01/sourcemap.json                      69426     85 s
+ok apps/eim-01/ui.mpy                              33195     93 s
+ok apps/fifteen/app_events.mpy                      6482     95 s
+ok apps/fifteen/app_main.py                         1789     96 s
+ok apps/fifteen/board_adapter.py                      90     97 s
+ok apps/fifteen/board_profile.json                   767     97 s
+ok apps/fifteen/cac_settings.mpy                    3145     99 s
+ok apps/fifteen/lms_buzzer.mpy                       216    100 s
+ok apps/fifteen/manifest.json                        859    100 s
+ok apps/fifteen/sourcemap.json                     37334    109 s
+ok apps/fifteen/ui.mpy                              5291    110 s
+ok apps/forecast/app_events.mpy                    18459    115 s
+ok apps/forecast/app_main.py                        2676    117 s
+ok apps/forecast/board_adapter.py                     90    117 s
+ok apps/forecast/board_profile.json                  767    118 s
+ok apps/forecast/cac_settings.mpy                   3145    119 s
+ok apps/forecast/manifest.json                       769    120 s
+ok apps/forecast/sourcemap.json                    68989    135 s
+ok apps/forecast/ui.mpy                            10425    138 s
+ok apps/ftp-server/app_events.mpy                   1646    140 s
+ok apps/ftp-server/app_main.py                      1020    140 s
+ok apps/ftp-server/board_adapter.py                   90    141 s
+ok apps/ftp-server/board_profile.json                767    142 s
+ok apps/ftp-server/cac_settings.mpy                 3145    143 s
+ok apps/ftp-server/ftp_app.mpy                      4468    145 s
+ok apps/ftp-server/ftp_server.mpy                  12114    148 s
+ok apps/ftp-server/manifest.json                     946    149 s
+ok apps/ftp-server/sourcemap.json                   4747    151 s
+ok apps/ftp-server/ui.mpy                           4151    152 s
+ok apps/ha-panel/app_events.mpy                     3180    154 s
+ok apps/ha-panel/app_main.py                        1308    155 s
+ok apps/ha-panel/board_adapter.py                     90    155 s
+ok apps/ha-panel/board_profile.json                  767    156 s
+ok apps/ha-panel/cac_settings.mpy                   3145    158 s
+ok apps/ha-panel/ha_app.mpy                        23081    163 s
+ok apps/ha-panel/ha_entities.mpy                    7320    165 s
+ok apps/ha-panel/ha_notify.mpy                      7672    167 s
+ok apps/ha-panel/ha_sound.mpy                       1169    168 s
+ok apps/ha-panel/lms_buzzer.mpy                      216    169 s
+ok apps/ha-panel/lms_font_3c599bc95a83.bin         95732    189 s
+ok apps/ha-panel/lms_font_d52c7cf2522b.bin         25028    195 s
+ok apps/ha-panel/manifest.json                      1597    196 s
+ok apps/ha-panel/native_api.mpy                    12651    199 s
+ok apps/ha-panel/native_noise.mpy                   4802    201 s
+ok apps/ha-panel/sourcemap.json                     9660    204 s
+ok apps/ha-panel/ui.mpy                            10551    207 s
+ok apps/photo-frame/app_events.mpy                  9328    209 s
+ok apps/photo-frame/app_main.py                     1454    210 s
+ok apps/photo-frame/board_adapter.py                  90    211 s
+ok apps/photo-frame/board_profile.json               767    212 s
+ok apps/photo-frame/cac_settings.mpy                3145    213 s
+ok apps/photo-frame/manifest.json                    858    214 s
+ok apps/photo-frame/photo_web.mpy                  17951    218 s
+ok apps/photo-frame/sourcemap.json                 42111    228 s
+ok apps/photo-frame/ui.mpy                          5221    229 s
+ok apps/pong.py                                     7070    231 s
+ok apps/settings/app_events.mpy                    15092    235 s
+ok apps/settings/app_main.py                        3503    237 s
+ok apps/settings/board_adapter.py                     90    237 s
+ok apps/settings/board_profile.json                  767    238 s
+ok apps/settings/cac_settings.mpy                   3145    240 s
+ok apps/settings/manifest.json                       769    240 s
+ok apps/settings/sourcemap.json                    51537    252 s
+ok apps/settings/ui.mpy                             9191    255 s
+ok apps/simon.py                                    5455    257 s
+ok apps/snake.py                                    8360    259 s
+ok apps/tictactoe.py                                5246    261 s
+ok boot.py                                           542    262 s
+ok home.json                                        1213    263 s
+ok lib/OFL.txt                                      4480    264 s
+ok lib/cac_settings.py                              9861    267 s
+ok lib/home.py                                     19153    272 s
+ok lib/keynav.py                                   13818    275 s
+ok main.py                                          1748    276 s
+written 109 files, 954512 bytes in 276 s, each checked by SHA-256

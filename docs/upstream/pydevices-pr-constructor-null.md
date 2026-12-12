@@ -1,9 +1,13 @@
 <!--
-Draft pull request for PyDevices/omnipython-lvgl. Written on 2026-12-08 in the audit of the public repositories. Not filed.
-Review, then file it yourself: no agent opens issues or pull requests upstream.
+Sent on 2026-12-11: PyDevices/omnipython-lvgl pull request #58,
+https://github.com/PyDevices/omnipython-lvgl/pull/58 (from the branch constructor-null of
+Copper-And-Code/omnipython-lvgl). The text filed is the one in the pull request; this draft,
+written on 2026-12-08 in the audit of the public repositories, is kept as the record.
 The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
 out of what is filed.
 -->
+
+> **Sent on 2026-12-11** as [PyDevices/omnipython-lvgl#58](https://github.com/PyDevices/omnipython-lvgl/pull/58).
 
 # A constructor that gets NULL from LVGL raises `RuntimeError` instead of crashing
 
@@ -33,7 +37,7 @@ files follow. The firmware v0.1.12 of copper-and-code-mcu-boards and Copper and 
 
 ## Versions
 
-Release 9.6.3 (`a3565a4`). Still the same on `main` at `eb813289d2` (2026-12-07): line 515 of
+Release 9.6.3 (`a3565a4`). Still the same on `main` at `f806ec6a8b` (checked on 2026-12-11): line 515 of
 `binding/emit_c_micropython_style.py` is `if (!lv_obj) return mp_const_none;`.
 
 ## Before sending
