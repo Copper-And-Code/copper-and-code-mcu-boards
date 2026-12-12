@@ -42,13 +42,13 @@ on `main`. The other two are notes in the documentation written by the author on
   author's explicit go-ahead.
 - **Claims follow logs.** A feature is described as tried on a board only if there is a log of
   it in [docs/log](log/), which holds 230 files. The status at the top of the
-  [README](https://github.com/Copper-And-Code/copper-and-code-mcu-boards#readme) says, board by
-  board, which image was tried and when, with a link to the log, and which boards were not tried.
+  [README](https://github.com/Copper-And-Code/copper-and-code-mcu-boards#readme) says, for each
+  board of the releases, which image was tried and when, with a link to the log, and which boards were not tried.
 - **Tests on the boards and on the computer.** `tests/hil` (37 files, 3046 lines) runs on the
   boards: board checks, panel, touch, speed, memory, Ctrl-C, soak. `tests/host` (11 files, 772 lines)
   runs on the computer, on MicroPython's unix port and on Python.
-- **Each push is built on other machines.** The continuous integration builds the firmware
-  images of the boards; it runs no tests.
+- **Changes to the firmware are built on other machines.** The continuous integration builds
+  the firmware images of the boards when a push changes their sources; it runs no tests.
 - **Changes go through pull requests.** Since 2026-12-08 each change reaches `main` as a pull
   request, read by an automated reviewer before the author merges it.
 - **Decisions are written down** with their date and reason, in [decisions.md](decisions.md).
