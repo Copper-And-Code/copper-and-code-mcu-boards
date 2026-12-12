@@ -69,3 +69,4 @@ nav:
   - "RP2350: performance and memory": rp2350-touch-lcd4.md
   - "Hardware: a box for the RP2350 board": hardware/rp2350-touch-lcd4-box.md
   - Credits: CREDITS.md
+  - How it was built: how-it-was-built.md
