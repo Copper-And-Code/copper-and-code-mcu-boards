@@ -31,15 +31,40 @@ the patches of `patches/` listed in the
 </div>
 </div>
 
+## Status
+
+The latest release is
+[v0.1.14](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.14)
+(2026-12-11). What was tried on a board, from the logs:
+
+- **STM32H7_CORE V1.3:** the v0.1.14 image tried on 2026-12-11: board checks with the SD card,
+  soft resets, LVGL and the GC, the panel at 58.00 fps, the sound calls
+  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak ran the
+  same day on a build of main at 3c433cd, not on the release image
+  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-3c433cd-2026-12-11.txt)).
+- **STM32H7_CORE V1.0:** the v0.1.14 image tried on 2026-12-11: board checks, soft resets, LVGL
+  and the GC, the panel at 57.98 fps, the sound calls with no amplifier
+  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v10-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak on the
+  build of main at 3c433cd ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v10-3c433cd-2026-12-11.txt)).
+- **ESP32-4848S040:** the v0.1.14 image tried on 2026-12-11: the panel at 42.20 fps, speed,
+  touch, sound, a 15 min soak ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/esp32-v0.1.14-2026-12-11.txt)).
+- **Waveshare RP2350-Touch-LCD-4:** the v0.1.14 image tried on 2026-12-11, at 480x480: board
+  checks, LVGL, the panel at 57.80 fps, speed, taps, a 15 min soak
+  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/rp2350-v0.1.14-2026-12-11.txt)).
+- **DEV190806042:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+  LVGL 9.5 (v0.1.8-dirty) ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt)).
+- **FK743M5-XIH6:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+  LVGL 9.5 (v0.1.8-dirty) ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt)).
+
 ## Boards
 
 | Board | MCU | Display | State |
 |---|---|---|---|
-| [Waveshare RP2350-Touch-LCD-4](boards/rp2350-touch-lcd-4.md) | RP2350B | 4" 480x480 RGB, touch | works. **240x240** as Waveshare ships it; **480x480** with an 8 MB PSRAM soldered on U9 |
-| [STM32H7_CORE V1.3 and V1.0](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps |
-| [DEV190806042](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps |
-| [FK743M5-XIH6](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps |
-| [ESP32-4848S040](esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB, touch | works, 42 fps, SD card, audio |
+| [Waveshare RP2350-Touch-LCD-4](boards/rp2350-touch-lcd-4.md) | RP2350B | 4" 480x480 RGB, touch | works. **240x240** as Waveshare ships it; **480x480** with an 8 MB PSRAM soldered on U9. 57.80 fps at 480x480 on v0.1.14 |
+| [STM32H7_CORE V1.3 and V1.0](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.14; sound from the DAC on PA5 ([Sound](stm32h743.md#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13)) |
+| [DEV190806042](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.14 not tried |
+| [FK743M5-XIH6](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.14 not tried |
+| [ESP32-4848S040](esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB, touch | works, 42 fps and audio on v0.1.14; SD card on v0.1.7 |
 | STM32F769I-DISCO | STM32F769NI | 4" 800x480 MIPI-DSI, touch | in development, in no release yet |
 
 ## Start

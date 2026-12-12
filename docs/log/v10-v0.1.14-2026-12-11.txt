@@ -1,0 +1,147 @@
+# STM32H7_CORE V1.0 + IPS 1024x600, release image v0.1.14, 2026-12-11 19:50-20:00 (Europe/Rome)
+Board:  STM32H7_CORE V1.0.
+Image:  release v0.1.14, STM32H7_CORE-V10-v0.1.14.hex (built from abb92f7).
+        sha256 d130c0c2b649d3b535b5a43b2ad03ee40fb4c41ffe22b2b3c9c2e524df48f698
+        (the same as in the release's SHA256SUMS)
+How the image is known: the UART verify stopped at 80% (the board left the bootloader). The
+        internal flash was then read on the board and hashed: its sha256 over 0x08000000-
+        0x0812f527 is 1735cc42..., the same as the binary content of the release hex above
+        (and not of the 3c433cd build, 1a2dec12...). Lines "board" and "image" below.
+Tests and results:
+  - flash over UART ........................................ written; verify stopped at 80%; flash read
+                                                             back on the board equal to the image
+  - t01_board .............................................. RESULT: all 6 checks ok (SD not mounted: note)
+  - t02_lvgl_softreset x3 .................................. OK, OK, OK
+  - t05_lvgl_gc ............................................ 300/300, 0 wrong, both rounds; RESULT: ok
+  - t03_panel .............................................. 57.98 fps (nominal 58.31), 0 underruns; patterns drawn
+  - t03_softreset x3 ....................................... scan-out survived, 0 underruns, x3
+  - sound calls with no amplifier (session script) ......... buzzer.AVAILABLE True, beep returns in 25 ms,
+                                                             Python runs while it plays; RESULT done
+Not run on this image: touch, t05_perf, flash_stress, the soak (they ran on the 3c433cd build,
+v10-3c433cd-2026-12-11.txt).
+
+Raw output follows each header: carriage-return progress counters are reduced to their last
+value, and MAC addresses, chip unique ids and paths of the host PC are removed. The tests
+are the repository's tests/hil scripts unless a section says otherwise.
+
+## flash, then the flash read back and hashed on the board
+
+bootloader v3.1, chip id 0x450, commands 0001021121314463738292
+image 08000000-0812f527 (1242408 bytes), erasing sectors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+erased in 6.7 s
+bank 2 erased in 11.7 s
+
+write  98%
+
+written 4854 blocks in 159.7 s
+
+verify  80%
+board 1735cc422219a207d0065b8a35f713d08fce7e7aa07aaa25b6a71dcd0332a857
+image 1735cc422219a207d0065b8a35f713d08fce7e7aa07aaa25b6a71dcd0332a857
+3.4.0; MicroPython v1.29.0-patched on 2026-12-11
+RESULT done
+>
+
+## t01, t02 x3, t05_lvgl_gc, t03_panel, t03_softreset x3, sound calls
+
+== tests/hil/stm32/t01_board.py (1/10)
+uname: (sysname='pyboard', nodename='pyboard', release='1.29.0', version='v1.29.0-patched on 2026-12-11', machine='STM32H7_CORE V1.0 with STM32H743')
+ok   known board STM32H7_CORE V1.0 with STM32H743
+freq: (480000000, 240000000, 120000000, 120000000)
+ok   cpu 480 MHz
+ok   heap in SDRAM total 28687744 free 28679664
+ok   QSPI fs size 16742400 bytes (expected about 16 MB)
+mounts: ['flash']
+note SD not mounted: card inserted? (not counted as a failure)
+LED1 blinked 3 times
+touch i2c: I2C(4, scl=D12, sda=D13, freq=1071428, timingr=0x70330309) ['0x5d']
+ok   GT911 on touch bus
+ok   GT911 product id b'911\x00'
+
+ID=<chip unique id removed>
+DEVID=0x0450
+REVID=0x2003
+S=480000000
+H=240000000
+P1=120000000
+P2=120000000
+_etext=812f004
+_sidata=812f00c
+_sdata=24000000
+_edata=2400051c
+_sbss=2400051c
+_ebss=2400442c
+_sstack=2407bff8
+_estack=2407fff8
+_ram_start=24000000
+_heap_start=2400442c
+_heap_end=2407bff8
+_ram_end=24080000
+qstr:
+  n_pool=2
+  n_qstr=30
+  n_str_data_bytes=195
+  n_total_bytes=675
+GC:
+  28687744 total
+  9408 : 28678336
+  1=80 2=30 m=233
+SPI flash size: 16777216
+QSPI flash size: 16777216
+LFS free: 16742400 bytes
+
+RESULT: all 6 checks ok
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (2/10)
+run: init+refr 4 ms, flushed [320], mem_free before 28684512 after 28497376, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (3/10)
+run: init+refr 3 ms, flushed [320], mem_free before 28684512 after 28497376, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (4/10)
+run: init+refr 4 ms, flushed [320], mem_free before 28684512 after 28497376, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t05_lvgl_gc.py (5/10)
+round 1: 300/300 callbacks, 0 wrong, 28 ms, mem_free 28312752
+round 2 (after lv.deinit/lv.init): 300/300 callbacks, 0 wrong, 11 ms, mem_free 28312720
+RESULT: ok
+>
+== tests/hil/stm32/t03_panel.py (6/10)
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+A colour bars + yellow frame: drawn in 6958 ms, swap True
+B ramps red/green/blue/grey: drawn in 6943 ms, swap True
+C 1-pixel checkerboard: drawn in 6932 ms, swap True
+D 20 swaps: 2058 ms (incl. 20 x 100 ms sleep)
+frames 174 in 3001 ms -> 57.98 fps (nominal 58.31), underruns 0
+wrote 200 KB in 2804 ms, frames 169 (expected ~163), underruns 0
+mem_free: 28672688
+info: {'zone_bytes': 4194304, 'cpsr_y': 204, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 1, 'running': True, 'polarity': 8, 'frames': 3203, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+RESULT: patterns shown; check A-D by eye; underruns 0
+>
+== tests/hil/stm32/t03_softreset.py (7/10)
+scan-out survived the soft reset: True frames 3370 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 10 ms, shown buffer 0
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 92, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 3373, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== tests/hil/stm32/t03_softreset.py (8/10)
+scan-out survived the soft reset: True frames 3542 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 10 ms, shown buffer 1
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 627, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 1, 'running': True, 'polarity': 8, 'frames': 3545, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== tests/hil/stm32/t03_softreset.py (9/10)
+scan-out survived the soft reset: True frames 3713 underruns 0
+init kept the scan-out (same timings): True
+LVGL refr_now 10 ms, shown buffer 0
+OK (left running on purpose) {'zone_bytes': 4194304, 'cpsr_y': 486, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 3716, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+>
+== <scratchpad>/v10/buzz_frozen.py (10/10)
+board STM32H7_CORE V1.0 | CONFIG audio True | buzzer.AVAILABLE True
+beep returned in 24832 us
+loop turns in 300 ms while it plays: 90488
+RESULT done
+>

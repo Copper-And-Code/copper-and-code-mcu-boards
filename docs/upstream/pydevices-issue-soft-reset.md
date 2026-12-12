@@ -1,4 +1,9 @@
 <!--
+Written in the time of LVGL 9.5 (omnipython-lvgl 92f8c0a). Try it again on 9.6.3 before
+sending it. mp_lv_init_gc() is unchanged on upstream main (f806ec6a8b, 2026-12-11); the case
+has not been run on 9.6.3.
+-->
+<!--
 Draft issue for PyDevices/omnipython-lvgl (binding/emit_c_micropython_style.py:
 mp_lv_init_gc, mp_lv_deinit_gc). Not filed. Review, then file it yourself or tell Claude to.
 -->

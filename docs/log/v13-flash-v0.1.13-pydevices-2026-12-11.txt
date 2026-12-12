@@ -1,0 +1,205 @@
+# STM32H7_CORE V1.3 + IPS 1024x600, release image v0.1.13, 2026-12-11 12:28-13:47 (Europe/Rome)
+Board:  STM32H7_CORE V1.3, the one of the bench (UART bootloader chip id 0x450).
+Image:  release v0.1.13, STM32H7_CORE-V13-v0.1.13.hex (omnipython-lvgl 2e14f26 with the
+        LV_MEM_SIZE patch), written with the UART flasher and its verify.
+        sha256 dcc4ff9bb9466a2f093a50eb9491c2fafeedc10b8d965842e559b88391e3bafd
+Purpose: the two PyDevices/omnipython-lvgl pull requests (a NULL from a constructor; LV_MEM_SIZE
+        with the TLSF pools on LVGL 9.6) on hardware.
+Tests and results:
+  - flash over UART with verify ........................... verify: ok
+  - pr_a.py (below): lv.obj() and lv.obj(None) with no
+    display on LVGL 9.6 .................................... RuntimeError both times, the board keeps running
+  - t01_board .............................................. all ok (SD not mounted: note)
+  - t02_lvgl_softreset x3 .................................. OK, OK, OK
+  - t05_lvgl_gc (LVGL in TLSF pools) ....................... 300/300, 0 wrong, both rounds; RESULT: ok
+  - t03_panel (run three times, then A-D one by one) ....... 58.00 fps, 0 underruns; patterns A, B, C, D
+                                                             checked by the author's eye: ok
+The lines "author: ..." record what the author saw on the panel. The chip unique id and the
+paths of the host PC are removed.
+
+# 2026-12-11 12:28:36 V1.3 on /dev/ttyUSB0 (CH340, usb-0:4), UART bootloader; image dist/STM32H7_CORE-V13-v0.1.13.hex sha256 dcc4ff9b (release v0.1.13: omnipython-lvgl 2e14f26 + patch 0001-lvmp-tlsf-lvgl96-mem-size); was 'v1.29.0-patched on 2026-12-04' with LVGL 9.5.0 (no matching hex in dist/); purpose: PyDevices PR A (NULL from a constructor) and PR B (LV_MEM_SIZE) on hardware
+bootloader v3.1, chip id 0x450, commands 0001021121314463738292
+image 08000000-0812e74b (1238860 bytes), erasing sectors [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+erased in 6.3 s
+bank 2 erased in 11.4 s
+
+write  99%
+
+written 4840 blocks in 159.7 s
+
+verify  99%
+
+verify: ok
+reset into the firmware
+exit=0
+
+# 12:34:33 PR A case (no display, lv.obj() and lv.obj(None)), then t01, t02 x3, t03_panel
+== pr_a.py
+    import os, gc
+    import lvgl as lv
+    print("uname:", os.uname().version, "|", os.uname().machine)
+    print("lvgl", lv.version_major(), lv.version_minor(), lv.version_patch())
+    if not lv.is_initialized():
+        lv.init()
+    d = lv.display_get_default()
+    print("display at start:", d)
+    if d is not None:
+        d.delete()
+    print("display now:", lv.display_get_default())
+    for what, call in (("obj()", lambda: lv.obj()), ("obj(None)", lambda: lv.obj(None))):
+        try:
+            r = call()
+            print(what, "returned", r)
+        except Exception as e:
+            print(what, "->", type(e).__name__ + ":", e)
+    gc.collect()
+    print("after: still running, free", gc.mem_free())
+
+== <scratchpad>/pr_a.py (1/6)
+uname: v1.29.0-patched on 2026-12-08 | STM32H7_CORE V1.3 with STM32H743
+lvgl 9 6 0
+display at start: None
+display now: None
+obj() -> RuntimeError: LVGL could not create the object: is there a display?
+obj(None) -> RuntimeError: LVGL could not create the object: is there a display?
+after: still running, free 28651664
+>
+== tests/hil/stm32/t01_board.py (2/6)
+uname: (sysname='pyboard', nodename='pyboard', release='1.29.0', version='v1.29.0-patched on 2026-12-08', machine='STM32H7_CORE V1.3 with STM32H743')
+ok   known board STM32H7_CORE V1.3 with STM32H743
+freq: (480000000, 240000000, 120000000, 120000000)
+ok   cpu 480 MHz
+ok   heap in SDRAM total 28687744 free 28679664
+ok   QSPI fs size 16742400 bytes (expected about 16 MB)
+mounts: ['flash']
+note SD not mounted: card inserted? (not counted as a failure)
+LED1 blinked 3 times
+LED2 blinked 3 times
+touch i2c: SoftI2C(scl=B12, sda=B13, freq=500000) ['0x5d']
+ok   GT911 on touch bus
+ok   GT911 product id b'911\x00'
+
+ID=<chip unique id removed>
+DEVID=0x0450
+REVID=0x2003
+S=480000000
+H=240000000
+P1=120000000
+P2=120000000
+_etext=812e228
+_sidata=812e230
+_sdata=24000000
+_edata=2400051c
+_sbss=2400051c
+_ebss=24004430
+_sstack=2407bff8
+_estack=2407fff8
+_ram_start=24000000
+_heap_start=24004430
+_heap_end=2407bff8
+_ram_end=24080000
+qstr:
+  n_pool=2
+  n_qstr=31
+  n_str_data_bytes=203
+  n_total_bytes=683
+GC:
+  28687744 total
+  9488 : 28678256
+  1=81 2=32 m=233
+SPI flash size: 16777216
+QSPI flash size: 16777216
+LFS free: 16732160 bytes
+
+RESULT: all 6 checks ok
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (3/6)
+run: init+refr 3 ms, flushed [320], mem_free before 28684496 after 28497328, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (4/6)
+run: init+refr 3 ms, flushed [320], mem_free before 28684496 after 28497328, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t02_lvgl_softreset.py (5/6)
+run: init+refr 3 ms, flushed [320], mem_free before 28684496 after 28497328, lv.is_initialized True
+OK (LVGL left initialised on purpose)
+>
+== tests/hil/stm32/t03_panel.py (6/6)
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+A colour bars + yellow frame: drawn in 6960 ms, swap True
+B ramps red/green/blue/grey: drawn in 6942 ms, swap True
+C 1-pixel checkerboard: drawn in 6932 ms, swap True
+D 20 swaps: 2056 ms (incl. 20 x 100 ms sleep)
+frames 174 in 3000 ms -> 58.00 fps (nominal 58.31), underruns 0
+wrote 200 KB in 2694 ms, frames 163 (expected ~157), underruns 0
+mem_free: 28672704
+info: {'zone_bytes': 4194304, 'cpsr_y': 593, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 1, 'running': True, 'polarity': 8, 'frames': 3196, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+RESULT: patterns shown; check A-D by eye; underruns 0
+>
+exit=0
+
+# 12:36:02 t05_lvgl_gc (LVGL memory in TLSF pools, LVMP_POOL_TLSF=1)
+round 1: 300/300 callbacks, 0 wrong, 27 ms, mem_free 28312736
+round 2 (after lv.deinit/lv.init): 300/300 callbacks, 0 wrong, 12 ms, mem_free 28312672
+RESULT: ok
+>
+exit=0
+
+# 12:40:40 t03_panel again, with the author watching the panel
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+A colour bars + yellow frame: drawn in 6961 ms, swap True
+B ramps red/green/blue/grey: drawn in 6942 ms, swap True
+C 1-pixel checkerboard: drawn in 6932 ms, swap True
+D 20 swaps: 2057 ms (incl. 20 x 100 ms sleep)
+frames 174 in 3000 ms -> 58.00 fps (nominal 58.31), underruns 0
+wrote 200 KB in 2712 ms, frames 164 (expected ~158), underruns 0
+mem_free: 28672704
+info: {'zone_bytes': 4194304, 'cpsr_y': 75, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 1, 'running': True, 'polarity': 8, 'frames': 3198, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+RESULT: patterns shown; check A-D by eye; underruns 0
+>
+exit=0
+
+# 12:50:43 t03_panel copy with HOLD_S = 20 and no A (author watching B and C); A checked by the author: bars and yellow frame ok
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+B ramps red/green/blue/grey: drawn in 6946 ms, swap True
+C 1-pixel checkerboard: drawn in 6933 ms, swap True
+D 20 swaps: 2059 ms (incl. 20 x 100 ms sleep)
+frames 174 in 3000 ms -> 58.00 fps (nominal 58.31), underruns 0
+wrote 200 KB in 2691 ms, frames 163 (expected ~156), underruns 0
+mem_free: 28668672
+info: {'zone_bytes': 4194304, 'cpsr_y': 576, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 4423, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+RESULT: patterns shown; check A-D by eye; underruns 0
+>
+exit=0
+
+# 12:56:57 C alone (t03_panel up to its patterns, then checker only; stays on the panel)
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+only checker, it stays until the next command: drawn in 6933 ms, swap True
+underruns 0
+>
+exit=0
+author: C seen as an even grey, no stripes (the 1-pixel squares cannot be told apart by eye): ok
+
+# 12:57:38 B alone (ramps; stays on the panel)
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+only ramps, it stays until the next command: drawn in 6946 ms, swap True
+underruns 0
+>
+exit=0
+author: B ramps ok
+
+# 13:01:18 D slowed down (one swap a second, 20 swaps), author watching
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+D starts now: one swap a second, 20 swaps
+D swaps ok 20/20, ends on the normal bars True, underruns 0
+>
+exit=0
+
+# 13:46:26 D slowed down, again (author was away)
+panel: IPS1024x600 {'zone_bytes': 4194304, 'cpsr_y': 0, 'backlight': 100, 'pclk_hz': 50000000, 'underruns': 0, 'reload_timeouts': 0, 'fb1_addr': 3251814400, 'buffers': 2, 'bus_errors': 0, 'pll3_n': 40, 'refresh_mhz': 58310, 'zone_addr': 3250585600, 'height': 600, 'shown': 0, 'running': True, 'polarity': 8, 'frames': 0, 'fb0_addr': 3250585600, 'width': 1024, 'pll3_r': 4, 'partial': False}
+D starts now: one swap a second, 20 swaps
+D swaps ok 20/20, ends on the normal bars True, underruns 0
+>
+exit=0
+author: D ok (clean swaps). t03_panel A-D all checked by the author on the panel.

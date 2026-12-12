@@ -1,4 +1,13 @@
 <!--
+Superseded: do not file. Fixed upstream by PyDevices/omnipython-lvgl#42 (commit 022ab0b), in
+release 9.6.3. Checked on the code of upstream main (f806ec6a8b) on 2026-12-11:
+lv_malloc_core() and lv_realloc_core() call gc_alloc() and gc_realloc() on every build, never
+m_malloc() and m_realloc(), so a failed allocation no longer raises through LVGL's frames; a
+failed LVGL assert after it raises MemoryError for that size, marks the draw task in progress
+failed and frees the software renderer (lv_assert_micropython.c). Clearing already_running and
+rendering_in_progress after an assert was already there, from #13. Kept as the record.
+-->
+<!--
 Draft issue for PyDevices/omnipython-lvgl (ports/micropython/src/lv_mem_core_micropython.c,
 LV_ASSERT_HANDLER in lv_conf.h). Not filed. Review, then file it yourself or tell Claude to.
 -->
