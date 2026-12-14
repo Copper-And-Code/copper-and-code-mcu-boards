@@ -33,20 +33,20 @@ feature is described as tried on a board only if a log in [docs/log](log/) shows
   logs;
 - fixed what the reviews of the pull requests found.
 
-Commits written this way carry a `Co-Authored-By` line naming the model: 119 of the 121 commits
-on `main`. The other two are notes in the documentation written by the author on 2026-10-29.
+Commits written this way carry a `Co-Authored-By` line naming the model: on 2026-12-14, at
+[e9f3359](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/commit/e9f3359), 120 of the 122 commits on `main`. The other two are notes in the documentation written by the author on 2026-10-29.
 
 ## The method
 
 - **Agents do not publish.** Pushes, tags, releases and anything that touches a board need the
   author's explicit go-ahead.
 - **Claims follow logs.** A feature is described as tried on a board only if there is a log of
-  it in [docs/log](log/), which holds 230 files. The status at the top of the
+  it in [docs/log](log/), which held 230 files on 2026-12-14, at e9f3359. The status at the top of the
   [README](https://github.com/Copper-And-Code/copper-and-code-mcu-boards#readme) says, for each
   board of the releases, which image was tried and when, with a link to the log, and which boards were not tried.
-- **Tests on the boards and on the computer.** `tests/hil` (37 files, 3046 lines) runs on the
-  boards: board checks, panel, touch, speed, memory, Ctrl-C, soak. `tests/host` (11 files, 772 lines)
-  runs on the computer, on MicroPython's unix port and on Python.
+- **Tests on the boards and on the computer.** `tests/hil` (37 files, 3046 lines on 2026-12-14) runs
+  on the boards: board checks, panel, touch, speed, memory, Ctrl-C, soak. `tests/host` (11 files, 772 lines on
+  2026-12-14) runs on the computer, on MicroPython's unix port and on Python.
 - **Changes to the firmware are built on other machines.** The continuous integration builds
   the firmware images of the boards when a push changes their sources; it runs no tests.
 - **Changes go through pull requests.** Since 2026-12-08 each change reaches `main` as a pull
@@ -88,8 +88,8 @@ Work started on 2026-10-29 with the Waveshare RP2350-Touch-LCD-4, in a repositor
 mpy-lvgl-boards. The STM32H743 boards came on 2026-11-02, the ESP32-4848S040 on 2026-11-05.
 
 The repository was published on GitHub on 2026-11-05, with its history from the first commit,
-on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. There have been
-15 releases, v0.1.0 to v0.1.14 (2026-12-11).
+on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. By 2026-12-14 there
+had been 15 releases, v0.1.0 to v0.1.14 (2026-12-11).
 
 Up to 2026-12-08 the commits went to `main` directly. Since then each change is a pull request
 merged with "Squash and merge", so one commit of `main` can stand for several commits of its

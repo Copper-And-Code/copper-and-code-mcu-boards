@@ -37,6 +37,9 @@ LVGL on Linux boards: [copper-and-code-linux-boards](https://github.com/Copper-A
 > which makes some of the chips used here; the project is not part of that work and uses
 > public documentation only. It is not sponsored or endorsed by ST or by any other
 > manufacturer of the boards and chips it uses; their names only identify the hardware.
+>
+> It is not affiliated with or endorsed by MicroPython, LVGL or PyDevices, whose
+> names belong to their owners.
 
 MicroPython + LVGL firmware for boards that upstream MicroPython does not cover, built as
 out-of-tree boards and user C modules on MicroPython v1.29.0 and on the LVGL binding

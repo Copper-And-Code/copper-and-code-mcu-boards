@@ -96,5 +96,8 @@ firmware into `dist/`: see [Building](target.md) and the
 > which makes some of the chips used here; the project is not part of that work and uses
 > public documentation only. It is not sponsored or endorsed by ST or by any other
 > manufacturer of the boards and chips it uses; their names only identify the hardware.
+>
+> It is not affiliated with or endorsed by MicroPython, LVGL or PyDevices, whose
+> names belong to their owners.
 
 MIT licence; third-party data and provenance in [Credits](CREDITS.md).
