@@ -1,6 +1,6 @@
-# Balance check of examples/pong.py on CPython, LVGL and hardware stubbed out:
+# Balance check of examples/paddles.py on CPython, LVGL and hardware stubbed out:
 # simulated players of different speed against the MCU paddle.
-#   python3 -I tests/host/pong_balance.py examples/pong.py
+#   python3 -I tests/host/paddles_balance.py examples/paddles.py
 import sys, types, random
 class D:
     def __init__(self,*a,**k): pass

@@ -42,7 +42,7 @@ Also there:
 - `HOME/lib/`: `shell.py`, `ansiterm.py`, `ansifont.py` (and `OFL.txt`) from [examples/shell](../shell/);
 - `HOME/bin/`: `vi.py`, `edit.py`, from the same folder;
 - `HOME/apps/`: the games [snake.py](../snake.py),
-  [breakout.py](../breakout.py), [pong.py](../pong.py), [simon.py](../simon.py),
+  [bricks.py](../bricks.py), [paddles.py](../paddles.py), [repeat.py](../repeat.py),
   [tictactoe.py](../tictactoe.py).
 
 ## A Bluetooth keyboard and gamepad (STM32H7_CORE V1.3)

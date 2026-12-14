@@ -1,6 +1,6 @@
-# Pong: you (left paddle) against the microcontroller (right paddle).
+# Paddles: you (left paddle) against the microcontroller (right paddle).
 #
-#   mpremote run examples/pong.py
+#   mpremote run examples/paddles.py
 #
 # Drag your finger up and down anywhere on the screen to move your paddle.
 # Where the ball hits a paddle sets its angle; every hit makes it a little
