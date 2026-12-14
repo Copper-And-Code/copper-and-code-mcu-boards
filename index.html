@@ -841,8 +841,12 @@ the patches of <code>patches/</code> listed in the
 </div>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
 <p>The latest release is
-<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.14">v0.1.14</a>
-(2026-12-11). What was tried on a board, from the logs:</p>
+<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.15">v0.1.15</a>
+(2026-12-14). Its firmware is built from the same sources as v0.1.14, and no v0.1.15 image was
+tried on a board; what changed is the examples and the home: the games are renamed Bricks,
+Paddles and Repeat, and the home button is easier to reach. The three games ran on 2026-12-14 on the STM32H7_CORE V1.0 and V1.3, the ESP32-4848S040
+and the RP2350-Touch-LCD-4 at 480x480, on the v0.1.14 firmware (on the V1.3 a V13LINK build of it) (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/games-generic-names-2026-12-14.txt">log</a>).
+What was tried on a board, from the logs:</p>
 <ul>
 <li><strong>STM32H7_CORE V1.3:</strong> the v0.1.14 image tried on 2026-12-11: board checks with the SD card,
   soft resets, LVGL and the GC, the panel at 58.00 fps, the sound calls
@@ -937,6 +941,8 @@ firmware into <code>dist/</code>: see <a href="target/">Building</a> and the
 which makes some of the chips used here; the project is not part of that work and uses
 public documentation only. It is not sponsored or endorsed by ST or by any other
 manufacturer of the boards and chips it uses; their names only identify the hardware.</p>
+<p>It is not affiliated with or endorsed by MicroPython, LVGL or PyDevices, whose
+names belong to their owners.</p>
 </blockquote>
 <p>MIT licence; third-party data and provenance in <a href="CREDITS/">Credits</a>.</p>
 

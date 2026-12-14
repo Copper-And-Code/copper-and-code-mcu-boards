@@ -717,15 +717,15 @@ STM32H7_CORE V1.3 on the bench (CH340 on UART1, DTR/RTS wired to BOOT0/NRST):
 <td>typing on a C64-style keyboard (TCA8418 on connector H4 of the RP2350 board, see <code>python/c64keyboard.py</code>); without it, says so</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/breakout.py">breakout.py</a></td>
+<td><a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/bricks.py">bricks.py</a></td>
 <td>a game: drag the paddle, break the bricks (ball physics in an LVGL timer, buzzer if the board has one)</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/pong.py">pong.py</a></td>
+<td><a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/paddles.py">paddles.py</a></td>
 <td>a game: you against the microcontroller, drag your paddle up and down</td>
 </tr>
 <tr>
-<td><a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/simon.py">simon.py</a></td>
+<td><a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/repeat.py">repeat.py</a></td>
 <td>a game: repeat the growing sequence of colours (LVGL timer, buzzer if the board has one)</td>
 </tr>
 <tr>
@@ -754,7 +754,7 @@ STM32H7_CORE V1.3 on the bench (CH340 on UART1, DTR/RTS wired to BOOT0/NRST):
 (<code>python/ui.py</code>: <code>n</code> times the shorter side / 240, so unchanged on the RP2350 board),
 fonts with <code>ui.font(size)</code> (the closest Montserrat compiled in: 14, 16, 24, 32, 40),
 positions from <code>display_driver.WIDTH</code> / <code>HEIGHT</code> or LVGL alignment. Game speeds scale
-with <code>ui.UNIT</code> too; the breakout wall and the snake field get more columns on a wide
+with <code>ui.UNIT</code> too; the wall of bricks and the snake field get more columns on a wide
 display. Sound goes through <code>python/buzzer.py</code> (GPIO1 on the RP2350 board; silent where
 there is no buzzer, as on the STM32 boards so far).</p>
 <p>Every example ends after building its screen: <code>display_driver</code> keeps LVGL running from

@@ -885,19 +885,19 @@ feature is described as tried on a board only if a log in <a href="https://githu
   logs;</li>
 <li>fixed what the reviews of the pull requests found.</li>
 </ul>
-<p>Commits written this way carry a <code>Co-Authored-By</code> line naming the model: 119 of the 121 commits
-on <code>main</code>. The other two are notes in the documentation written by the author on 2026-10-29.</p>
+<p>Commits written this way carry a <code>Co-Authored-By</code> line naming the model: on 2026-12-14, at
+<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/commit/e9f3359">e9f3359</a>, 120 of the 122 commits on <code>main</code>. The other two are notes in the documentation written by the author on 2026-10-29.</p>
 <h2 id="the-method">The method<a class="headerlink" href="#the-method" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Agents do not publish.</strong> Pushes, tags, releases and anything that touches a board need the
   author's explicit go-ahead.</li>
 <li><strong>Claims follow logs.</strong> A feature is described as tried on a board only if there is a log of
-  it in <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/tree/main/docs/log">docs/log</a>, which holds 230 files. The status at the top of the
+  it in <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/tree/main/docs/log">docs/log</a>, which held 230 files on 2026-12-14, at e9f3359. The status at the top of the
   <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards#readme">README</a> says, for each
   board of the releases, which image was tried and when, with a link to the log, and which boards were not tried.</li>
-<li><strong>Tests on the boards and on the computer.</strong> <code>tests/hil</code> (37 files, 3046 lines) runs on the
-  boards: board checks, panel, touch, speed, memory, Ctrl-C, soak. <code>tests/host</code> (11 files, 772 lines)
-  runs on the computer, on MicroPython's unix port and on Python.</li>
+<li><strong>Tests on the boards and on the computer.</strong> <code>tests/hil</code> (37 files, 3046 lines on 2026-12-14) runs
+  on the boards: board checks, panel, touch, speed, memory, Ctrl-C, soak. <code>tests/host</code> (11 files, 772 lines on
+  2026-12-14) runs on the computer, on MicroPython's unix port and on Python.</li>
 <li><strong>Changes to the firmware are built on other machines.</strong> The continuous integration builds
   the firmware images of the boards when a push changes their sources; it runs no tests.</li>
 <li><strong>Changes go through pull requests.</strong> Since 2026-12-08 each change reaches <code>main</code> as a pull
@@ -929,6 +929,8 @@ on <code>main</code>. The other two are notes in the documentation written by th
   RP2350-Touch-LCD-4 at 240x240, as Waveshare sells it, was not tried on v0.1.14 either. On the
   STM32H7_CORE V1.0 and V1.3, touch, speed and the soak ran on a build of <code>main</code> the same day,
   not on the release image.</li>
+<li><strong>v0.1.15 on a board.</strong> No v0.1.15 image was tried on a board: it is built from the sources
+  of v0.1.14.</li>
 <li><strong>Other users.</strong> The repository records no test by anyone but the author: no issue has been
   opened, and every pull request is his. How many people have tried the firmware is not known.</li>
 </ul>
@@ -936,8 +938,8 @@ on <code>main</code>. The other two are notes in the documentation written by th
 <p>Work started on 2026-10-29 with the Waveshare RP2350-Touch-LCD-4, in a repository named
 mpy-lvgl-boards. The STM32H743 boards came on 2026-11-02, the ESP32-4848S040 on 2026-11-05.</p>
 <p>The repository was published on GitHub on 2026-11-05, with its history from the first commit,
-on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. There have been
-15 releases, v0.1.0 to v0.1.14 (2026-12-11).</p>
+on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. By 2026-12-14 there
+had been 16 releases, v0.1.0 to v0.1.15 (2026-12-14).</p>
 <p>Up to 2026-12-08 the commits went to <code>main</code> directly. Since then each change is a pull request
 merged with "Squash and merge", so one commit of <code>main</code> can stand for several commits of its
 branch.</p>
