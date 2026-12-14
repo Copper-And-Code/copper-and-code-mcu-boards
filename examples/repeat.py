@@ -1,6 +1,6 @@
-# Simon: repeat the sequence of colours, one more at every round.
+# Repeat: repeat the sequence of colours, one more at every round.
 #
-#   mpremote run examples/simon.py
+#   mpremote run examples/repeat.py
 #
 # Tap the centre to start. The microcontroller plays the sequence (pads light
 # up, the board's buzzer, if any, plays a note for each colour); then tap the pads in
@@ -21,7 +21,7 @@ except (ImportError, AttributeError, OSError):
     ITALIAN = False
 IT = {
     'Score %d\nBest %d\nTap': 'Punti %d\nRecord %d\nTocca',
-    'Simon\nTap': 'Simon\nTocca',
+    'Repeat\nTap': 'Repeat\nTocca',
 }
 
 
@@ -203,6 +203,6 @@ for i, p in enumerate(pads):
     p.add_event_cb(lambda e, i=i: on_pad(e, i), lv.EVENT.RELEASED, None)
 centre.add_event_cb(on_centre, lv.EVENT.CLICKED, None)
 
-set_centre(t("Simon\nTap"))
+set_centre(t("Repeat\nTap"))
 timer = lv.timer_create(on_tick, TICK, None)
 lv.screen_load(scr)

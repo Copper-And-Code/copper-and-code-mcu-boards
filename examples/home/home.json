@@ -7,9 +7,9 @@
   {"name": "Photo Frame", "path": "/apps/photo-frame/app_main.py"},
   {"name": "Games", "apps": [
     {"name": "Snake", "path": "/apps/snake.py"},
-    {"name": "Breakout", "path": "/apps/breakout.py"},
-    {"name": "Pong", "path": "/apps/pong.py"},
-    {"name": "Simon", "path": "/apps/simon.py"},
+    {"name": "Bricks", "path": "/apps/bricks.py"},
+    {"name": "Paddles", "path": "/apps/paddles.py"},
+    {"name": "Repeat", "path": "/apps/repeat.py"},
     {"name": "Tic-tac-toe", "path": "/apps/tictactoe.py"},
     {"name": "Block Drop", "path": "/apps/block-drop/app_main.py"},
     {"name": "Star Guard", "path": "/apps/star-guard/app_main.py"},

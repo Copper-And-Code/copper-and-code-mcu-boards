@@ -1,6 +1,6 @@
-# Breakout: break all the bricks with the ball, do not let it fall.
+# Bricks: break all the bricks with the ball, do not let it fall.
 #
-#   mpremote run examples/breakout.py
+#   mpremote run examples/bricks.py
 #
 # Drag your finger anywhere on the screen to move the paddle; lift it to
 # launch the ball. Where the ball hits the paddle sets its angle: the edges

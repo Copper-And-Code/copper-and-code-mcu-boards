@@ -29,7 +29,7 @@ whose GT911 does not answer (`log/board2-check.txt`), so without touch,
   touch on this board (`log/rp2350-examples-opl.txt`).
 - Board 1 (with touch), the same file: the same figures (CRCs, perf, heap states), LVGL
   clicks 3/3, the 5 touch targets at the corners and centre, GT911 `read()` 200 us (236 before),
-  the 10 examples start, Breakout played by hand: touch responsive, no glitches
+  the 10 examples start, the bricks game (now `bricks.py`) played by hand: touch responsive, no glitches
   (`log/rp2350-board1-opl.txt`).
 
 **The pools fix the open issue below.** `lv.refr_now()` of `scene_static` after a 60 ms

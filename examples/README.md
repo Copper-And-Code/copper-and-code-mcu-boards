@@ -15,9 +15,9 @@ STM32H7_CORE V1.3 on the bench (CH340 on UART1, DTR/RTS wired to BOOT0/NRST):
 | [animation.py](animation.py) | LVGL animations (no tearing: double buffered) |
 | [backlight.py](backlight.py) | a slider setting the backlight with `display_driver.backlight()` (on/off on the STM32 boards for now) |
 | [c64_keyboard.py](c64_keyboard.py) | typing on a C64-style keyboard (TCA8418 on connector H4 of the RP2350 board, see `python/c64keyboard.py`); without it, says so |
-| [breakout.py](breakout.py) | a game: drag the paddle, break the bricks (ball physics in an LVGL timer, buzzer if the board has one) |
-| [pong.py](pong.py) | a game: you against the microcontroller, drag your paddle up and down |
-| [simon.py](simon.py) | a game: repeat the growing sequence of colours (LVGL timer, buzzer if the board has one) |
+| [bricks.py](bricks.py) | a game: drag the paddle, break the bricks (ball physics in an LVGL timer, buzzer if the board has one) |
+| [paddles.py](paddles.py) | a game: you against the microcontroller, drag your paddle up and down |
+| [repeat.py](repeat.py) | a game: repeat the growing sequence of colours (LVGL timer, buzzer if the board has one) |
 | [snake.py](snake.py) | a game: snake controlled by tapping on the side to turn to (LVGL objects reused as segments) |
 | [tictactoe.py](tictactoe.py) | a game: you (X) against the microcontroller (O, minimax: it never loses) |
 | [shell/](shell/) | a Linux-like shell on the screen, keyboard from a terminal on the serial port: files, pipes, wildcards, history, Tab; with `vi` and a friendlier `edit`, and an ANSI terminal module for your own programs. The font in `ansifont.py` is under the [SIL OFL](shell/OFL.txt). Goes in `/` (`shell.py`, `ansiterm.py`, `ansifont.py`) and `/bin` (`vi.py`, `edit.py`), then `import shell; shell.main()`. On the RP2350 (no PSRAM) copy `shell`, `ansiterm` and `ansifont` compiled with `mpy-cross` (`.mpy`): compiled on the board they leave too little heap for the terminal's 115 KB framebuffer (MemoryError) |
@@ -28,7 +28,7 @@ Any resolution: sizes are written for a 240 px display and scaled with `ui.px(n)
 (`python/ui.py`: `n` times the shorter side / 240, so unchanged on the RP2350 board),
 fonts with `ui.font(size)` (the closest Montserrat compiled in: 14, 16, 24, 32, 40),
 positions from `display_driver.WIDTH` / `HEIGHT` or LVGL alignment. Game speeds scale
-with `ui.UNIT` too; the breakout wall and the snake field get more columns on a wide
+with `ui.UNIT` too; the wall of bricks and the snake field get more columns on a wide
 display. Sound goes through `python/buzzer.py` (GPIO1 on the RP2350 board; silent where
 there is no buzzer, as on the STM32 boards so far).
 
