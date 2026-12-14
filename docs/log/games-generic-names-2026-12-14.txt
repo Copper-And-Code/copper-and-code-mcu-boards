@@ -1,0 +1,110 @@
+# The games with their generic names on four boards, 2026-12-14 (Europe/Rome)
+#
+# Games: examples/bricks.py, paddles.py, repeat.py as on main after #10 (the same files as
+# at e6cb9a9 and f837e77), sha256:
+#   bricks.py  238b0c62bc0a566139cef1143b1e30b5478e12d989e9c8354c3104f0478f1a1b
+#   paddles.py 19d28c1bc3a340e5c98eeba63e4b372265b5a4d222e192e40ae12335f992b6c2
+#   repeat.py  11131774bc6c04e740933428d1ab6d7ee68841addebd3a6f361fea3f117dc38b
+# How: each game sent from RAM with scripts/uart_run.py --soft-reset, followed by a footer that
+# keeps it on the screen for 180 s and prints GAME ... STARTED / ALIVE. Nothing was written to
+# the flash or the SD card of any board. Played by hand by Nunzio, who judged it by touch, eye
+# and ear; his verdicts are below, as he gave them. A run stopped before 180 s was stopped on
+# purpose, after his verdict, to go to the next game.
+#
+# Firmware, identified by reading the flash (read only) and hashing the bytes of the image:
+#   STM32H7_CORE V1.0  (native USB): the release image STM32H7_CORE-V10-v0.1.14.hex
+#       (file sha256 d130c0c2b649d3b535b5a43b2ad03ee40fb4c41ffe22b2b3c9c2e524df48f698);
+#       0x08000000, 1242408 bytes, sha256 1735cc422219a207d0065b8a35f713d08fce7e7aa07aaa25b6a71dcd0332a857 on the board = in the hex.
+#   STM32H7_CORE V1.3  (native USB): NOT a release image: STM32H7_CORE-V13LINK-v0.1.14.hex,
+#       built from the tag v0.1.14 (abb92f7) on 2026-12-11 (file sha256
+#       6f7ffb0c0dc238c09a4b840d7c3a801299929c41fcae5026ef8687bf194cba9c);
+#       0x08000000, 1273060 bytes, sha256 20399cf7b47d73d054432d9ef9b31d5a5f10157445f1f18d9eca09d85e264898 on the board = in the hex.
+#   Waveshare RP2350-Touch-LCD-4, 480x480 with PSRAM (native USB): the release image
+#       WAVESHARE_RP2350_TOUCH_LCD_4-v0.1.14.uf2 (file sha256
+#       c7e762409dd762e6385917776670347de6d3506d908a18681ee99cbb1fe32c80);
+#       0x10000000, 1179904 bytes, sha256 9df3ea1c5bbedb02556f5fd78e78365520de3aece6360b6c3fe47bca74929d88 on the board = in the uf2.
+#   ESP32-4848S040 (CH340 on UART0): the release image ESP32_4848S040-v0.1.14.bin (file sha256
+#       7f61277fc1935c5b1d0db0ac8562a3dc2a00a46f46488d2d25d4d0e684d35f8f); esptool read_flash
+#       of its 2856064 bytes: bootloader, partition table and the factory app (0x10000, 2790528
+#       bytes) equal to the image; only the NVS partition (0x9000-0xbfff, data of the board) differs.
+#
+# Results
+#   board        Bricks                          Paddles                         Repeat
+#   V1.0         works (paddle, bricks)          works (paddle follows finger)   works (sequence)
+#   V1.3         works, sound heard              works (paddle follows finger)   all ok
+#   RP2350       works, with sound               works                           works
+#   ESP32        works                           ok                              ok
+# Not checked here: the menu of the home with the new names (home.json was not changed on any
+# board), and the upgrade of a card or flash with board_sd.py.
+
+== STM32H7_CORE V1.0
+-- bricks (start time, then the board's output)
+2026-12-14 09:02:42
+GAME bricks STARTED mem_free 28612128
+-- paddles (start time, then the board's output)
+2026-12-14 09:03:14
+GAME paddles STARTED mem_free 28615536
+-- repeat (start time, then the board's output)
+2026-12-14 09:03:35
+GAME repeat STARTED mem_free 28622528
+
+== STM32H7_CORE V1.3
+-- bricks (start time, then the board's output)
+2026-12-14 09:04:04
+GAME bricks STARTED mem_free 28576048
+exit=1
+-- paddles (start time, then the board's output)
+2026-12-14 09:07:06
+GAME paddles STARTED mem_free 28579680
+-- repeat (start time, then the board's output)
+2026-12-14 09:07:38
+GAME repeat STARTED mem_free 28586752
+GAME repeat ALIVE after 180 s, mem_free 27312304
+>
+
+== Waveshare RP2350-Touch-LCD-4
+-- bricks (start time, then the board's output)
+2026-12-14 09:14:35
+GAME bricks STARTED mem_free 8140048
+GAME bricks ALIVE after 180 s, mem_free 7502112
+>
+-- paddles (start time, then the board's output)
+2026-12-14 09:21:47
+GAME paddles STARTED mem_free 8140688
+-- repeat (start time, then the board's output)
+2026-12-14 09:24:46
+GAME repeat STARTED mem_free 8147776
+GAME repeat ALIVE after 180 s, mem_free 7510048
+>
+
+== ESP32-4848S040
+-- bricks (start time, then the board's output)
+2026-12-14 09:29:11
+GAME bricks STARTED mem_free 4517296
+-- paddles (start time, then the board's output)
+2026-12-14 09:31:04
+GAME paddles STARTED mem_free 4517840
+-- repeat (start time, then the board's output)
+2026-12-14 09:32:00
+GAME repeat STARTED mem_free 4524672
+GAME repeat ALIVE after 180 s, mem_free 4504896
+>
+
+== Verdicts, as given (the time is when each was written down)
+2026-12-14 09:03:11 verdict (Nunzio, by touch and eye): Bricks works, paddle and bricks ok
+2026-12-14 09:03:35 verdict (Nunzio, by touch and eye): Paddles works, the paddle follows the finger
+2026-12-14 09:04:11 verdict (Nunzio, by touch and eye): Repeat works, the sequence ok
+2026-12-14 09:07:06 verdict (Nunzio, by touch, eye and ear): Bricks works, sound heard (the serial session had dropped at 09:06:48, USB reset when the CH340 was plugged in)
+2026-12-14 09:07:38 verdict (Nunzio, by touch and eye): Paddles works, the paddle follows the finger
+2026-12-14 09:14:35 verdict (Nunzio): Repeat on the V1.3 all ok
+2026-12-14 09:21:47 verdict (Nunzio): Bricks on the RP2350 works, with sound
+2026-12-14 09:24:46 verdict (Nunzio): Paddles on the RP2350 works
+2026-12-14 09:29:11 verdict (Nunzio): Repeat on the RP2350 works
+2026-12-14 09:31:04 verdict (Nunzio): Bricks on the ESP32-4848S040 works
+2026-12-14 09:32:00 verdict (Nunzio): Paddles on the ESP32-4848S040 ok
+2026-12-14 09:37:21 verdict (Nunzio): Repeat on the ESP32-4848S040 ok
+
+Note: on the V1.3 the serial session of Bricks dropped at 09:06:48, when the USB hub reset
+both STM32 boards after the CH340 of the ESP32 was plugged in (09:06:28); the game went on on
+the screen and was played (uart_run.py: SerialException, device reports readiness to read but
+returned no data).
