@@ -79,6 +79,8 @@ These are three of the errors found so far, each found in a different way.
   RP2350-Touch-LCD-4 at 240x240, as Waveshare sells it, was not tried on v0.1.14 either. On the
   STM32H7_CORE V1.0 and V1.3, touch, speed and the soak ran on a build of `main` the same day,
   not on the release image.
+- **v0.1.15 on a board.** No v0.1.15 image was tried on a board: it is built from the sources
+  of v0.1.14.
 - **Other users.** The repository records no test by anyone but the author: no issue has been
   opened, and every pull request is his. How many people have tried the firmware is not known.
 
@@ -89,7 +91,7 @@ mpy-lvgl-boards. The STM32H743 boards came on 2026-11-02, the ESP32-4848S040 on 
 
 The repository was published on GitHub on 2026-11-05, with its history from the first commit,
 on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. By 2026-12-14 there
-had been 15 releases, v0.1.0 to v0.1.14 (2026-12-11).
+had been 16 releases, v0.1.0 to v0.1.15 (2026-12-14).
 
 Up to 2026-12-08 the commits went to `main` directly. Since then each change is a pull request
 merged with "Squash and merge", so one commit of `main` can stand for several commits of its
