@@ -78,8 +78,9 @@ These are three of the errors found so far, each found in a different way.
   their last test is of 2026-11-20, on a development build with LVGL 9.5. The
   RP2350-Touch-LCD-4 at 240x240, as Waveshare sells it, was not tried on v0.1.14 either. On the
   STM32H7_CORE V1.0 and V1.3, touch, speed and the soak ran on a build of `main` the same day,
-  not on the release image. No v0.1.15 image was tried on a board: it is built from the
-  sources of v0.1.14.
+  not on the release image.
+- **v0.1.15 on a board.** No v0.1.15 image was tried on a board: it is built from the sources
+  of v0.1.14.
 - **Other users.** The repository records no test by anyone but the author: no issue has been
   opened, and every pull request is his. How many people have tried the firmware is not known.
 

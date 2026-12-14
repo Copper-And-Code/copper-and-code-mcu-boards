@@ -3,8 +3,8 @@
 **Status:** the latest release is
 [v0.1.15](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.15)
 (2026-12-14). Its firmware is built from the same sources as v0.1.14, and no v0.1.15 image was
-tried on a board; what changed is the examples and the home: the games renamed Bricks, Paddles
-and Repeat, the home button easier to reach. The three games ran on 2026-12-14 on the STM32H7_CORE V1.0 and V1.3, the ESP32-4848S040
+tried on a board; what changed is the examples and the home: the games are renamed Bricks,
+Paddles and Repeat, and the home button is easier to reach. The three games ran on 2026-12-14 on the STM32H7_CORE V1.0 and V1.3, the ESP32-4848S040
 and the RP2350-Touch-LCD-4 at 480x480, on the v0.1.14 firmware (on the V1.3 a V13LINK build of it) ([log](docs/log/games-generic-names-2026-12-14.txt)).
 What was tried on a board, from the logs:
 
