@@ -36,3 +36,33 @@ read, under no published license. Decided, on review of pull request #2:
   release images stay `V10` and `V13`;
 - the steps are in `docs/programming.md`, "For the maintainer: what a release carries".
   When copper-and-code-link is published, a new entry here replaces this one.
+
+## 2026-12-15: the binding stays on our fork until PyDevices releases 9.6.4
+
+PyDevices merged our two fixes on 2026-12-14: the constructor that gets NULL
+([#58](https://github.com/PyDevices/omnipython-lvgl/pull/58), `a134cf7`, the same code as our
+fork's `2e14f26` but for four comments) and `#undef LV_MEM_SIZE` in `lvmp_tlsf.c`
+([#60](https://github.com/PyDevices/omnipython-lvgl/pull/60), `55c8e39`, the line of
+`patches/omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch`). Both are in the tags
+v9.6.4.dev1 and v9.6.4.dev2, which PyDevices marks as pre-releases; their latest release is
+still 9.6.3, which has neither. Decided: `OPL_SHA` stays at our fork's `v9.6.3-cac.1` for now.
+Why:
+
+- a pre-release is not a pin to build releases on;
+- the dev tags bring more than our two fixes. PyDevices #59 adds a guard whose finaliser drops
+  LVGL's state at every soft reset, requires `MICROPY_ENABLE_FINALISER`, calls a hook at the end
+  of every `lv.init()`, and lets a build replace LodePNG with `pngio`. The soft reset is checked on
+  the STM32H7_CORE only, by `tests/hil/stm32/t02_lvgl_softreset.py` and `t03_softreset.py`; the
+  ESP32-4848S040 and the RP2350 have no such test yet. So the move needs a soft-reset check
+  written for those two first, then a full round of hardware tests on the V1.3, the V1.0, the
+  ESP32-4848S040 and the RP2350;
+- Copper and Code Studio (its simulator and the web runtime) and the Linux boards build the same
+  commit `2e14f26`: the binding should move in the three repositories together.
+
+When PyDevices releases 9.6.4 (or later) with #58 and #60: in `scripts/build.sh` and
+`scripts/build_esp32.sh`, move `OPL_URL` to `https://github.com/PyDevices/omnipython-lvgl.git`
+and `OPL_SHA` to the commit of that release's tag,
+drop `patches/omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch`, check the license texts
+(`scripts/licenses.py`), run the hardware tests, and tell Studio and the Linux boards. Until then
+the fork is the source of the binding; after it, the fork stays only as the place for a future fix
+of ours that PyDevices has not taken yet.

@@ -51,8 +51,11 @@ out-of-tree boards and user C modules on MicroPython v1.29.0 and on the LVGL bin
 of lvgl-micropython, now archived), with LVGL 9.6. The binding is built from
 [our fork](https://github.com/Copper-And-Code/omnipython-lvgl), at tag `v9.6.3-cac.1`: PyDevices'
 release 9.6.3 with one fix of ours on top (a constructor that gets NULL from LVGL raises
-`RuntimeError` instead of crashing), not yet in PyDevices' repository. The build scripts apply
-more patches from `patches/`:
+`RuntimeError` instead of crashing). PyDevices merged that fix
+([#58](https://github.com/PyDevices/omnipython-lvgl/pull/58)) and the fix in the first patch below
+([#60](https://github.com/PyDevices/omnipython-lvgl/pull/60)) on 2026-12-14; both are in their
+pre-releases v9.6.4.dev1 and dev2, not yet in a release. Why the firmware stays on the fork for now:
+[docs/decisions.md](docs/decisions.md). The build scripts apply more patches from `patches/`:
 
 - `omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch`: LVGL's TLSF pools with LVGL 9.6
   (the STM32 and RP2350 boards);

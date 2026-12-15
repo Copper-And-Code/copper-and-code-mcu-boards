@@ -1,9 +1,14 @@
 <!--
-Draft pull request for PyDevices/omnipython-lvgl. Written on 2026-12-08 in the audit of the public repositories. Not sent yet.
-Review, then file it yourself: no agent opens issues or pull requests upstream.
+Sent on 2026-12-14: PyDevices/omnipython-lvgl pull request #60,
+https://github.com/PyDevices/omnipython-lvgl/pull/60 (from the branch lvmp-tlsf-lvgl96 of
+Copper-And-Code/omnipython-lvgl). The text filed is the one in the pull request; this draft,
+written on 2026-12-08 in the audit of the public repositories, is kept as the record.
 The sections "Before sending" and "The upstream's rules" are notes for the author: leave them
 out of what is filed.
 -->
+
+> **Sent on 2026-12-14** as [PyDevices/omnipython-lvgl#60](https://github.com/PyDevices/omnipython-lvgl/pull/60),
+> **merged the same day** (`55c8e39`), in the pre-release v9.6.4.dev1.
 
 # `lvmp_tlsf.c`: LVGL 9.6 defines `LV_MEM_SIZE` with every allocator
 

@@ -7,7 +7,8 @@ The sections "Before sending" and "The upstream's rules" are notes for the autho
 out of what is filed.
 -->
 
-> **Sent on 2026-12-11** as [PyDevices/omnipython-lvgl#58](https://github.com/PyDevices/omnipython-lvgl/pull/58).
+> **Sent on 2026-12-11** as [PyDevices/omnipython-lvgl#58](https://github.com/PyDevices/omnipython-lvgl/pull/58),
+> **merged on 2026-12-14** (`a134cf7`), in the pre-release v9.6.4.dev1.
 
 # A constructor that gets NULL from LVGL raises `RuntimeError` instead of crashing
 
