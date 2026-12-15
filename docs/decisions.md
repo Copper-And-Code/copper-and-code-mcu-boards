@@ -51,14 +51,18 @@ Why:
 - a pre-release is not a pin to build releases on;
 - the dev tags bring more than our two fixes. PyDevices #59 adds a guard whose finaliser drops
   LVGL's state at every soft reset, requires `MICROPY_ENABLE_FINALISER`, calls a hook at the end
-  of every `lv.init()`, and lets a build replace LodePNG with `pngio`. The soft reset is what
-  `t02_lvgl_softreset` checks on each board, so the move needs a full round of hardware tests on
-  the V1.3, the V1.0, the ESP32-4848S040 and the RP2350;
+  of every `lv.init()`, and lets a build replace LodePNG with `pngio`. The soft reset is checked on
+  the STM32H7_CORE only, by `tests/hil/stm32/t02_lvgl_softreset.py` and `t03_softreset.py`; the
+  ESP32-4848S040 and the RP2350 have no such test yet. So the move needs a soft-reset check
+  written for those two first, then a full round of hardware tests on the V1.3, the V1.0, the
+  ESP32-4848S040 and the RP2350;
 - Copper and Code Studio (its simulator and the web runtime) and the Linux boards build the same
   commit `2e14f26`: the binding should move in the three repositories together.
 
-When PyDevices releases 9.6.4 (or later) with #58 and #60: move `OPL_SHA` in
-`scripts/build.sh` and `scripts/build_esp32.sh` to its tag on `PyDevices/omnipython-lvgl`,
+When PyDevices releases 9.6.4 (or later) with #58 and #60: in `scripts/build.sh` and
+`scripts/build_esp32.sh`, move `OPL_URL` to `https://github.com/PyDevices/omnipython-lvgl.git`
+and `OPL_SHA` to the commit of that release's tag,
 drop `patches/omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch`, check the license texts
-(`scripts/licenses.py`), run the hardware tests, and tell Studio and the Linux boards. The fork
-stays, for a fix of ours that upstream has not taken yet.
+(`scripts/licenses.py`), run the hardware tests, and tell Studio and the Linux boards. Until then
+the fork is the source of the binding; after it, the fork stays only as the place for a future fix
+of ours that PyDevices has not taken yet.
