@@ -74,13 +74,10 @@ These are three of the errors found so far, each found in a different way.
 - **Independent tests.** The tests on the boards were written by the same kind of agent that
   wrote the code, so a wrong assumption can sit in both. They run only on the author's boards,
   not in the continuous integration.
-- **v0.1.14 on every board.** The DEV190806042 and the FK743M5-XIH6 were not tried on v0.1.14:
-  their last test is of 2026-11-20, on a development build with LVGL 9.5. The
-  RP2350-Touch-LCD-4 at 240x240, as Waveshare sells it, was not tried on v0.1.14 either. On the
-  STM32H7_CORE V1.0 and V1.3, touch, speed and the soak ran on a build of `main` the same day,
-  not on the release image.
-- **v0.1.15 on a board.** No v0.1.15 image was tried on a board: it is built from the sources
-  of v0.1.14.
+- **v0.1.16 on every board.** The STM32H7_CORE V1.0, the DEV190806042 and the FK743M5-XIH6 were
+  not tried on v0.1.16. The V1.0 was last tried on 2026-12-11 (v0.1.14), the other two on
+  2026-11-20, on a development build with LVGL 9.5. The RP2350-Touch-LCD-4 at 240x240, as
+  Waveshare sells it, was not tried on v0.1.16 either.
 - **Other users.** The repository records no test by anyone but the author: no issue has been
   opened, and every pull request is his. How many people have tried the firmware is not known.
 
@@ -90,8 +87,8 @@ Work started on 2026-10-29 with the Waveshare RP2350-Touch-LCD-4, in a repositor
 mpy-lvgl-boards. The STM32H743 boards came on 2026-11-02, the ESP32-4848S040 on 2026-11-05.
 
 The repository was published on GitHub on 2026-11-05, with its history from the first commit,
-on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. By 2026-12-14 there
-had been 16 releases, v0.1.0 to v0.1.15 (2026-12-14).
+on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. By 2026-12-19 there
+had been 17 releases, v0.1.0 to v0.1.16 (2026-12-19).
 
 Up to 2026-12-08 the commits went to `main` directly. Since then each change is a pull request
 merged with "Squash and merge", so one commit of `main` can stand for several commits of its

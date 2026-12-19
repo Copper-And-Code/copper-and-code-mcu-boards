@@ -34,42 +34,45 @@ the patches of `patches/` listed in the
 ## Status
 
 The latest release is
-[v0.1.15](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.15)
-(2026-12-14). Its firmware is built from the same sources as v0.1.14, and no v0.1.15 image was
-tried on a board; what changed is the examples and the home: the games are renamed Bricks,
-Paddles and Repeat, and the home button is easier to reach. The three games ran on 2026-12-14 on the STM32H7_CORE V1.0 and V1.3, the ESP32-4848S040
-and the RP2350-Touch-LCD-4 at 480x480, on the v0.1.14 firmware (on the V1.3 a V13LINK build of it) ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/games-generic-names-2026-12-14.txt)).
+[v0.1.16](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.16)
+(2026-12-19): a new board, the JC1060P470C-I-W-Y with an ESP32-P4, and for every board the
+correction of a memory fault of MicroPython 1.29.0. The images of four boards ran before the
+tag, and came out the same byte for byte when built from it.
 What was tried on a board, from the logs:
 
-- **STM32H7_CORE V1.3:** the v0.1.14 image tried on 2026-12-11: board checks with the SD card,
-  soft resets, LVGL and the GC, the panel at 58.00 fps, the sound calls
-  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak ran the
-  same day on a build of main at 3c433cd, not on the release image
-  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-3c433cd-2026-12-11.txt)).
-- **STM32H7_CORE V1.0:** the v0.1.14 image tried on 2026-12-11: board checks, soft resets, LVGL
-  and the GC, the panel at 57.98 fps, the sound calls with no amplifier
+- **JC1060P470C-I-W-Y:** the v0.1.16 image: the panel at 60.8 fps, speed, camera, Ethernet, a
+  15 min soak, sound and microphone on their numbers ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/jc1060p470-2026-12-19-pr14-review.md)). Touch by
+  finger, sound and microphone heard on the build before it, the same day ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/jc1060p470-2026-12-18-power.md)).
+- **ESP32-4848S040:** the v0.1.16 image: the panel at 42.20 fps, speed, a 15 min soak
+  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/jc1060p470-2026-12-19-pr14-review.md)). Touch by finger, Wi-Fi and the sound heard on a
+  build of 2026-12-18 ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/esp32-4848s040-2026-12-18.md)).
+- **STM32H7_CORE V1.3:** the v0.1.16 image: board checks with the SD card, soft resets, LVGL and
+  the GC, the panel at 58.00 fps, speed, touch, a 15 min soak
+  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md)). The sound calls on v0.1.14
+  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-v0.1.14-2026-12-11.txt)).
+- **Waveshare RP2350-Touch-LCD-4:** the v0.1.16 image, at 480x480: board checks, LVGL, the panel
+  at 57.80 fps, touch, a 15 min soak ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md)). At 240x240, the
+  board as Waveshare sells it, not tried since 2026-11-20, on LVGL 9.5
+  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/rp2350-nopsram-b20bb72-2026-11-20.txt)).
+- **STM32H7_CORE V1.0:** v0.1.16 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
+  soft resets, LVGL and the GC, the panel at 57.98 fps, the sound calls with no amplifier
   ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v10-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak on the
   build of main at 3c433cd ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v10-3c433cd-2026-12-11.txt)).
-- **ESP32-4848S040:** the v0.1.14 image tried on 2026-12-11: the panel at 42.20 fps, speed,
-  touch, sound, a 15 min soak ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/esp32-v0.1.14-2026-12-11.txt)).
-- **Waveshare RP2350-Touch-LCD-4:** the v0.1.14 image tried on 2026-12-11, at 480x480: board
-  checks, LVGL, the panel at 57.80 fps, speed, taps, a 15 min soak
-  ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/rp2350-v0.1.14-2026-12-11.txt)).
-- **DEV190806042:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+- **DEV190806042:** v0.1.16 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt)).
-- **FK743M5-XIH6:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+- **FK743M5-XIH6:** v0.1.16 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt)).
 
 ## Boards
 
 | Board | MCU | Display | State |
 |---|---|---|---|
-| [Waveshare RP2350-Touch-LCD-4](boards/rp2350-touch-lcd-4.md) | RP2350B | 4" 480x480 RGB, touch | works. **240x240** as Waveshare ships it; **480x480** with an 8 MB PSRAM soldered on U9. 57.80 fps at 480x480 on v0.1.14 |
-| [STM32H7_CORE V1.3 and V1.0](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.14; sound from the DAC on PA5 ([Sound](stm32h743.md#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13)) |
-| [DEV190806042](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.14 not tried |
-| [FK743M5-XIH6](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.14 not tried |
-| [ESP32-4848S040](esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB, touch | works, 42 fps and audio on v0.1.14; SD card on v0.1.7 |
-| [JC1060P470C-I-W-Y](jc1060p470.md) | ESP32-P4 | 7" 1024x600 MIPI-DSI, touch | in development, in no release yet: 60.8 fps, touch, audio, microSD tested |
+| [Waveshare RP2350-Touch-LCD-4](boards/rp2350-touch-lcd-4.md) | RP2350B | 4" 480x480 RGB, touch | works. **240x240** as Waveshare ships it; **480x480** with an 8 MB PSRAM soldered on U9. 57.80 fps at 480x480 on v0.1.16 |
+| [STM32H7_CORE V1.3 and V1.0](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps (V1.3 on v0.1.16, V1.0 on v0.1.14); sound from the DAC on PA5 ([Sound](stm32h743.md#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13)) |
+| [DEV190806042](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.16 not tried |
+| [FK743M5-XIH6](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.16 not tried |
+| [ESP32-4848S040](esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB, touch | works, 42 fps on v0.1.16; SD card on v0.1.7 |
+| [JC1060P470C-I-W-Y](jc1060p470.md) | ESP32-P4 | 7" 1024x600 MIPI-DSI, touch | works, since v0.1.16: 60.8 fps, touch, audio, microSD, Ethernet, Wi-Fi, camera |
 | STM32F769I-DISCO | STM32F769NI | 4" 800x480 MIPI-DSI, touch | in development, in no release yet |
 
 ## Start
@@ -77,7 +80,8 @@ What was tried on a board, from the logs:
 1. Download the image for your board from the
    [latest release](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/latest).
 2. Flash it: the RP2350 takes the `.uf2` on its USB drive; the STM32 boards [with DFU](flash-dfu.md);
-   the ESP32-4848S040 [with esptool](esp32-4848s040.md).
+   the ESP32-4848S040 [with esptool](esp32-4848s040.md), the JC1060P470C-I-W-Y with esptool too,
+   [at another address](jc1060p470.md#build-and-flash).
 3. Run an [example](examples.md):
 
 ```python
