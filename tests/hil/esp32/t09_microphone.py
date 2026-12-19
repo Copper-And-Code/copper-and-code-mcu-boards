@@ -36,11 +36,10 @@ with open(PATH, "rb") as f:
         print("peak %5d  rms %6.0f  mean %6.0f" % (peak, rms, mean))
 
 time.sleep_ms(300)
-audio.beep(660, 100)
-audio.finish()
-time.sleep_ms(100)
-audio.beep(660, 100)
-audio.finish()
+for i in range(2):
+    audio.beep(660, 100)
+    while audio.playing():  # the next sound would cut it: it comes out about 150 ms late
+        time.sleep_ms(10)
 audio.play(PATH)
 while audio.playing():  # finish() now would cut the file after its first buffer
     time.sleep_ms(50)
@@ -49,4 +48,4 @@ os.remove(PATH)
 loud = max(peaks) if peaks else 0
 clipped = sum(1 for p in peaks if p >= 32767)
 print("loudest %d, half seconds clipped %d of %d" % (loud, clipped, len(peaks)))
-print("RESULT:", "ok" if loud > 1000 and clipped < len(peaks) else "FAIL")
+print("RESULT:", "ok" if loud > 1000 and clipped < len(peaks) else "FAILED")

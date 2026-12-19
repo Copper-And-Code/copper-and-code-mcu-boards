@@ -93,6 +93,9 @@ def link_up(lan):
     return time.ticks_diff(time.ticks_ms(), t)
 
 
+bad = []  # downloads without data, or stopped by an error
+
+
 def download(blocking):
     srv = socket.socket()
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -111,6 +114,9 @@ def download(blocking):
             r = c.readinto(buf)
             if r is None:
                 time.sleep_ms(1)
+            elif r == 0:
+                end = ", closed by the PC"
+                break
             else:
                 n += r
     except OSError as e:
@@ -118,6 +124,8 @@ def download(blocking):
     dt = time.ticks_diff(time.ticks_ms(), t)
     c.close()
     srv.close()
+    if end or not n:
+        bad.append(end or "no data")
     return ", %.2f Mbit/s (%d KB)%s" % (n * 8 / dt / 1000, n // 1024, end)
 
 
@@ -149,4 +157,5 @@ lan.active(False)
 phase("lan off")
 gc.collect()
 print("mem_free", gc.mem_free())
-print("RESULT: ok" if b" 200 " in line else "RESULT: FAILED")
+print("downloads without data or stopped:", len(bad))
+print("RESULT: ok" if b" 200 " in line and not bad else "RESULT: FAILED")

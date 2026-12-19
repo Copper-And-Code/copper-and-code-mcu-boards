@@ -100,4 +100,6 @@ while True:
 i = panel.frame_count()
 print("SOAK DONE t=%ds lvgl_rps=%.1f panel_fps=%.2f min_free=%d allocs=%d errors=%d touch_errors=%d"
       % (DURATION_S, (refr[0] - r0) / DURATION_S, (i - i0) / DURATION_S, min_free, allocs, errors, touch_errors()))
-print("RESULT:", "ok" if errors == 0 else "FAILED")
+flush_errors = panel.info()["flush_errors"]  # LVGL's flush does not raise: it counts
+print("flush_errors=%d" % flush_errors)
+print("RESULT:", "ok" if errors == 0 and flush_errors == 0 else "FAILED")

@@ -56,7 +56,11 @@ def _start(rate, channels, atten):
     fmt = I2S.MONO if channels == 1 else I2S.STEREO
     _i2s = I2S(0, sck=Pin(SCK), ws=Pin(WS), sd=Pin(SD), mode=I2S.TX, bits=16, format=fmt, rate=rate, ibuf=IBUF)
     if _codec:
-        _codec.setup(rate)  # once BCLK runs: it is the codec's clock
+        try:
+            _codec.setup(rate)  # once BCLK runs: it is the codec's clock
+        except Exception:
+            stop()  # or playing() stays True for a sound that never starts
+            raise
     _buf = bytearray(BLOCK)
     _view = memoryview(_buf)
     _atten = atten

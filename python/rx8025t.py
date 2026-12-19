@@ -26,6 +26,12 @@ def _tobcd(v):
     return ((v // 10) << 4) | (v % 10)
 
 
+def _days(year, month):
+    if month == 2:
+        return 29 if year % 4 == 0 else 28  # right for 2000-2099
+    return 30 if month in (4, 6, 9, 11) else 31
+
+
 class RX8025T:
     def __init__(self, i2c, address=ADDRESS):
         self.i2c = i2c
@@ -54,10 +60,16 @@ class RX8025T:
         year, month, day, weekday, hours, minutes, seconds = dt[:7]
         if not 2000 <= year <= 2099:
             raise ValueError("year 2000-2099")
+        if not (1 <= month <= 12 and 1 <= day <= _days(year, month) and 0 <= weekday <= 6
+                and 0 <= hours <= 23 and 0 <= minutes <= 59 and 0 <= seconds <= 59):
+            raise ValueError("not a date and time")
         # The chip counts the weekday as one bit, bit 0 Sunday; machine.RTC has 0 for Monday.
         self._write(_CONTROL, (0x40 | 0x01,))  # RESET: the divider starts from 0 with the new seconds
-        self._write(0, (_tobcd(seconds), _tobcd(minutes), _tobcd(hours), 1 << ((weekday + 1) % 7),
-                        _tobcd(day), _tobcd(month), _tobcd(year - 2000)))
-        self._write(_FLAG, (0x00,))  # VLF and the alarm flags cleared: the time is valid
-        self._write(_CONTROL, (0x40,))  # 2 s temperature compensation, running
+        try:
+            self._write(0, (_tobcd(seconds), _tobcd(minutes), _tobcd(hours), 1 << ((weekday + 1) % 7),
+                            _tobcd(day), _tobcd(month), _tobcd(year - 2000)))
+            self._write(_FLAG, (0x00,))  # VLF and the alarm flags cleared: the time is valid
+        finally:
+            # 2 s temperature compensation, running: also after an error, or the clock stays stopped
+            self._write(_CONTROL, (0x40,))
         return None
