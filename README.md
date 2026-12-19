@@ -89,6 +89,7 @@ menu of apps (ESP32-4848S040, STM32H7_CORE).
 | [STM32H7_CORE V1.3](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58.00 fps and SD card on v0.1.14; touch and a 15 min soak on main at 3c433cd (2026-12-11) |
 | [STM32H7_CORE V1.0](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 57.98 fps on v0.1.14; touch and a 15 min soak on main at 3c433cd (2026-12-11) |
 | [ESP32-4848S040](docs/esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB (ST7701), GT911 touch | works, tested on hardware: 42.20 fps, touch, audio, 15 min soak on v0.1.14 (2026-12-11); SD card on v0.1.7 (2026-11-21) |
+| [JC1060P470C-I-W-Y](docs/jc1060p470.md) (Guition) | ESP32-P4 (rev. 3) | 7" 1024x600 MIPI-DSI (JD9165), GT911 touch | **in development, in no release yet**: tested on hardware on 2026-12-16: 60.8 fps, touch, audio (ES8311), microSD, a 15 min soak, Wi-Fi and BLE scans through the ESP32-C6 ([log](docs/log/jc1060p470-2026-12-16.txt)) |
 | [DEV190806042](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware before LVGL 9.6: 58.00 fps on v0.1.8-dirty (2026-11-20); touch and a 15 min soak on v0.1.5-dirty (2026-11-10) |
 | [FK743M5-XIH6](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware before LVGL 9.6: 58.00 fps and SD card on v0.1.8-dirty (2026-11-20); touch on v0.1.5-dirty (2026-11-10), a 15 min soak on v0.1.5-1-g3f8dc1d (2026-11-11) |
 | [STM32F769I-DISCO](boards/stm32/STM32F769_DISCO/) (MB1225B) | STM32F769NI | MB1166 A-02: 4" 800x480 MIPI-DSI (OTM8009A), FT6206 touch | **in development, in no release yet**: tested on hardware, ~60 fps, touch, SD card, Ethernet, audio, `machine` on the Arduino connector |
@@ -104,6 +105,7 @@ scripts/build.sh <port> <BOARD> [VARIANT]   # pinned sources and toolchain in .w
 scripts/build.sh rp2 WAVESHARE_RP2350_TOUCH_LCD_4   # same as scripts/build_rp2.sh
 scripts/build.sh stm32 STM32H7_CORE V13             # V10 or V13, the variant is required
 scripts/build.sh esp32 ESP32_4848S040               # needs ESP-IDF v5.5.2, see scripts/build_esp32.sh
+scripts/build.sh esp32 JC1060P470                   # needs ESP-IDF v5.5.5 (ESP32-P4 v3.2, docs/jc1060p470.md)
 scripts/build.sh stm32 STM32F769_DISCO              # flash with st-flash (ST-LINK on the board)
 ```
 
@@ -134,7 +136,7 @@ since v0.1.5 is (`docs/stm32h743.md`, Bench).
 boards/<port>/<BOARD>/   board definitions (BOARD_DIR)
 modules/                 user C modules (rgbpanel: RGB panel scan-out with PIO + DMA;
                          st_ltdc: LTDC and DMA2D on the STM32H743, and MIPI-DSI on the F769;
-                         esp_rgb: RGB panel on the ESP32-S3)
+                         esp_rgb: RGB panel on the ESP32-S3; esp_dsi: MIPI-DSI on the ESP32-P4)
 python/                  frozen drivers (display_driver.py, gt911.py, ui.py, buzzer.py)
 examples/                small LVGL examples to run with mpremote
 scripts/                 build scripts; UART flasher and script runner (STM32)

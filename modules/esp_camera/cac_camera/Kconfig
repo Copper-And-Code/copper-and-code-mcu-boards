@@ -1,0 +1,32 @@
+# The options the OV02C10 driver (ov02c10/, from the maker's copy of esp_cam_sensor) reads, which
+# the published esp_cam_sensor does not define. All three formats are built; the camera module
+# picks one by name.
+menu "Copper and Code camera (OV02C10)"
+    config CAMERA_OV02C10
+        bool "OV02C10"
+        default y
+        depends on SOC_MIPI_CSI_SUPPORTED
+
+    config CAMERA_OV02C10_MIPI_RAW10_1288X728_30FPS
+        bool
+        default y if CAMERA_OV02C10
+    config CAMERA_OV02C10_MIPI_RAW10_1920X1080_30FPS_1_LANE
+        bool
+        default y if CAMERA_OV02C10
+    config CAMERA_OV02C10_MIPI_RAW10_1920X1080_30FPS_2_LANE
+        bool
+        default y if CAMERA_OV02C10
+    config CAMERA_OV02C10_MIPI_IF_FORMAT_INDEX_DEFAULT
+        int
+        default 0
+    config CAMERA_OV02C10_MAX_SUPPORT
+        int
+        default 3
+    config CAMERA_OV02C10_ABSOLUTE_GAIN_LIMIT
+        int "Maximum absolute gain (x1000)"
+        default 32000
+        range 4000 126016
+    config CAMERA_OV02C10_DIG_GAIN_PRIORITY
+        bool
+        default y if CAMERA_OV02C10
+endmenu

@@ -38,8 +38,10 @@ import os
 import sys
 import time
 
-# ESP32-4848S040: the SD card, mounted on /sd if it is not mounted yet
+# The SD card of the ESP32 boards, mounted on /sd if it is not mounted yet: SPI on the
+# ESP32-4848S040, SDMMC slot 0 with 4 data lines on the JC1060P470C-I-W-Y (ESP32-P4)
 SD_PINS = {"slot": 2, "sck": 48, "miso": 41, "mosi": 47, "cs": 42, "freq": 10_000_000}
+SD_PINS_P4 = {"slot": 0, "width": 4}
 
 GREEN, BLUE, RESET = "\x1b[1;32m", "\x1b[1;34m", "\x1b[0m"
 CHUNK = 512
@@ -1022,13 +1024,15 @@ def read_line():
 
 
 def mount_sd():
-    """The 4848S040 card; its bus works only with the display started, see docs."""
-    if "4848S040" not in os.uname().machine or "sd" in os.listdir("/"):
+    """The card of an ESP32 board; the 4848S040's bus works only with the display started, see docs."""
+    machine_name = os.uname().machine
+    p4 = "ESP32-P4" in machine_name
+    if not (p4 or "4848S040" in machine_name) or "sd" in os.listdir("/"):
         return
     try:
         import display_driver  # noqa: F401
 
-        os.mount(machine.SDCard(**SD_PINS), "/sd")
+        os.mount(machine.SDCard(**(SD_PINS_P4 if p4 else SD_PINS)), "/sd")
         print("SD card mounted on /sd")
     except Exception as e:
         print("no SD card (%r)" % e)

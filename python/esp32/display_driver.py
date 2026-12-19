@@ -1,13 +1,15 @@
-# LVGL display driver for the ESP32-4848S040 (RGB panel + GT911 touch).
+# LVGL display driver for the ESP32 boards: the ESP32-4848S040 (ESP32-S3, RGB panel, esp_rgb)
+# and the JC1060P470C-I-W-Y (ESP32-P4, MIPI-DSI panel, esp_dsi), both with GT911 touch.
 #
 # `import display_driver` is all an application needs, as on the RP2350 board:
-# it starts the panel (esp_rgb), LVGL on its framebuffers and a periodic
+# it starts the panel, LVGL on its framebuffers and a periodic
 # lv.timer_handler(), so the application has no main loop.
 #
 # LVGL renders in DIRECT mode into the two framebuffers (in PSRAM, outside the GC
 # heap); the flush (in C) shows the new one at the next frame: no tearing.
 # The GT911 is registered as LVGL pointer device (touch, indev). Its RST and INT are
-# not wired on this board.
+# not wired on the ESP32-4848S040; on the JC1060P470C-I-W-Y they are, and the reset selects
+# address 0x5D.
 #
 # Importing again is safe. After a soft reset the panel keeps scanning out the
 # last image (esp_rgb.init() with the same timings does not restart it) and the
@@ -19,7 +21,6 @@
 # The names an application may use, and what they promise, are the contract in
 # docs/display-driver.md (CONTRACT). Everything else here is internal.
 
-import esp_rgb
 import gt911
 import os
 import lvgl as lv
@@ -40,19 +41,30 @@ BUFFERS = 2
 
 TIMER_ID = 0
 BACKLIGHT = 70  # percent, at start
-BACKLIGHT_PIN = 38
 BACKLIGHT_HZ = 2000
-PANEL = "ST7701_4848S040"
+# The board, by the panel module its firmware has.
+try:
+    import esp_dsi as _panel  # JC1060P470C-I-W-Y
+
+    PANEL = "JD9165_JC1060P470"
+    BACKLIGHT_PIN = 23
+    _TOUCH = {"scl": 8, "sda": 7, "rst": 22, "irq": 21}
+except ImportError:
+    import esp_rgb as _panel  # ESP32-4848S040
+
+    PANEL = "ST7701_4848S040"
+    BACKLIGHT_PIN = 38
+    _TOUCH = {"scl": 45, "sda": 19, "rst": None, "irq": None}
 _timing = panels.get(PANEL)
-esp_rgb.init(**_timing, buffers=BUFFERS, backlight=0)
+_panel.init(**_timing, buffers=BUFFERS, backlight=0)
 WIDTH, HEIGHT = _timing["width"], _timing["height"]
 
 if not lv.is_initialized():
     lv.init()
-esp_rgb.lv_tick_install()
+_panel.lv_tick_install()
 disp = lv.display_get_default()
 if disp is None:
-    esp_rgb.lv_display_create()
+    _panel.lv_display_create()
     disp = lv.display_get_default()
     disp.get_refr_timer().set_period(REFR_PERIOD_MS)
 
@@ -62,10 +74,16 @@ try:
         # The Velxio simulator answers the GT911 on the I2C controller, not bit by bit.
         from machine import I2C
 
-        _touch_i2c = I2C(0, scl=Pin(45), sda=Pin(19), freq=400_000)
+        _touch_i2c = I2C(0, scl=Pin(_TOUCH["scl"]), sda=Pin(_TOUCH["sda"]), freq=400_000)
+    elif PANEL == "JD9165_JC1060P470":
+        # The I2C controller, shared with the codec, the RTC and the camera (whose driver needs
+        # the controller): one bus object for all, made once by jc1060.i2c().
+        import jc1060
+
+        _touch_i2c = jc1060.i2c()
     else:
-        _touch_i2c = SoftI2C(scl=Pin(45), sda=Pin(19), freq=400_000)
-    touch = gt911.GT911(i2c=_touch_i2c, rst=None)
+        _touch_i2c = SoftI2C(scl=Pin(_TOUCH["scl"]), sda=Pin(_TOUCH["sda"]), freq=400_000)
+    touch = gt911.GT911(i2c=_touch_i2c, rst=_TOUCH["rst"], irq=_TOUCH["irq"])
     indev = touch.lv_register()
 except OSError as e:
     touch = indev = None

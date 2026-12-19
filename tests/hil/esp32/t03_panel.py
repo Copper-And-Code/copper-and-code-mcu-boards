@@ -1,4 +1,4 @@
-# Phase 3 panel test on the ESP32-4848S040 (eyes, then numbers):
+# Phase 3 panel test on the ESP32 boards (eyes, then numbers):
 #   scripts/uart_run.py tests/hil/esp32/t03_panel.py --dtr 0 --boot-wait 5 --timeout 80
 # 1. top two thirds, colour bars left to right: red, green, blue, white, black, with
 #    a yellow 1-pixel frame on the outer edge; bottom third, three ramps from black to
@@ -10,12 +10,21 @@
 import os
 import time
 
-import esp_rgb
 import panels
 
-esp_rgb.init(**panels.get("ST7701_4848S040"))
-print("info:", esp_rgb.info())
-W, H = 480, 480
+# The board, by the panel module its firmware has.
+try:
+    import esp_dsi as panel  # JC1060P470C-I-W-Y
+
+    TIMING = "JD9165_JC1060P470"
+except ImportError:
+    import esp_rgb as panel  # ESP32-4848S040
+
+    TIMING = "ST7701_4848S040"
+timing = panels.get(TIMING)
+panel.init(**timing)
+print("info:", panel.info())
+W, H = timing["width"], timing["height"]
 COLS = (0xF800, 0x07E0, 0x001F, 0xFFFF, 0x0000)
 
 
@@ -47,22 +56,22 @@ def draw(fb):
     return time.ticks_diff(time.ticks_ms(), t)
 
 
-fb = esp_rgb.framebuffer(1 - esp_rgb.shown())
+fb = panel.framebuffer(1 - panel.shown())
 print("bars drawn in", draw(fb), "ms")
-print("swap:", esp_rgb.swap())
+print("swap:", panel.swap())
 
-f0, t0 = esp_rgb.frame_count(), time.ticks_ms()
+f0, t0 = panel.frame_count(), time.ticks_ms()
 time.sleep_ms(5000)
-f1, t1 = esp_rgb.frame_count(), time.ticks_ms()
+f1, t1 = panel.frame_count(), time.ticks_ms()
 dt = time.ticks_diff(t1, t0)
-print("frames %d in %d ms -> %.2f fps (nominal %.2f)" % (f1 - f0, dt, (f1 - f0) * 1000 / dt, esp_rgb.info()["fps_nominal"]))
+print("frames %d in %d ms -> %.2f fps (nominal %.2f)" % (f1 - f0, dt, (f1 - f0) * 1000 / dt, panel.info()["fps_nominal"]))
 
-f0, t0 = esp_rgb.frame_count(), time.ticks_ms()
+f0, t0 = panel.frame_count(), time.ticks_ms()
 with open("/_t.bin", "wb") as f:
     chunk = bytes(4096)
     for i in range(50):
         f.write(chunk)
 dt = time.ticks_diff(time.ticks_ms(), t0)
 os.remove("/_t.bin")
-print("wrote 200 KB in %d ms, frames %d" % (dt, esp_rgb.frame_count() - f0))
+print("wrote 200 KB in %d ms, frames %d" % (dt, panel.frame_count() - f0))
 print("RESULT: ok")

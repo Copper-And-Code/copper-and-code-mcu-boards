@@ -1,0 +1,152 @@
+# JC1060P470C-I-W-Y, image JC1060P470-v0.1.15-4-g39451bf-dirty, 2026-12-16 (Europe/Rome)
+Boards: two JC1060P470C-I-W-Y, ESP32-P4 rev. 3.2, 16 MB flash, 32 MB PSRAM ("board 1" and
+        "board 2" below; the factory flash of each kept off the repository).
+Image:  dist/JC1060P470-v0.1.15-4-g39451bf-dirty.bin, built from work/jc1060p470 at e958a84's
+        sources (the backlight fix included), written at 0x2000 with esptool on board 2.
+        sha256 49b9e37077affcfdd941c99d607517ac675060687f4fb3393a26b44ee850bdb9
+        Earlier images of the same branch on board 1 (panel bring-up, LVGL, touch, Wi-Fi, BLE)
+        and on board 2 before the backlight fix (microSD, sound).
+How tests ran: the repository's tests/hil/esp32 scripts sent in paste mode over the USB
+        Serial/JTAG (mpremote cannot enter the raw REPL while display_driver runs), after a
+        soft reset. Paste mode echoes the script: those lines are removed below.
+
+Tests and results:
+  - board 1: panel bands, still, 60 Hz; colours right, not mirrored ...... by eye, the author
+  - board 1: display_driver up in 660 ms at 1024x600; GT911 at 0x5D;
+             x left to right, y top to bottom, up to 1023/599; a button counts .. by hand
+  - board 1: soft reset with display_driver: 27.8 MB free after ...... ok
+  - board 1: Wi-Fi scan through the ESP32-C6 (factory C6 firmware) .... 4 networks, best -59 dBm
+  - board 1: BLE on in 16 ms, 4 s scan ................................ 5 devices
+  - board 2: microSD, 7456 MB card, SDMMC 4 bits 40 MHz ............... 2 MB written 5184 KB/s,
+                                                                          read 1856 KB/s, same bytes
+  - board 2: ES8311 at 0x18 (id 0x8311), 441 Hz tone ................. heard, "abbastanza alto"
+  - board 2: audio.py with display_driver: two beeps and a 2 s sweep .. heard; 0 touch errors
+  - board 2: esp32/t03_panel after display_driver and a soft reset .... 60.79 fps (nominal 60.91);
+                                                                          bars, frame, ramps right
+                                                                          by eye; RESULT: ok.
+                                                                          Before the fix the same
+                                                                          sequence left the
+                                                                          backlight off
+  - board 2: esp32/t04_touch_paint .................................... 5/5 presses on their targets
+  - board 2: corners held by hand (raw GT911 points) .................. within 6-22 px of the
+                                                                          targets' centres
+  - board 2: esp32/t05_perf ........................................... full refresh avg 80.0 ms;
+                                                                          animation 55.3 LVGL
+                                                                          refreshes/s, 60.90 fps;
+                                                                          RESULT: ok
+  - board 2: esp32/t07_audio .......................................... heard in order; LVGL
+                                                                          54-56 refreshes/s; a bad
+                                                                          file refused; RESULT: ok
+  - board 2: esp32/t05_soak (900 s) ................................... 53.6 LVGL refreshes/s,
+                                                                          60.92 fps, 0 errors,
+                                                                          0 touch errors; RESULT: ok
+
+## board 2: esp32/t03_panel (after display_driver and a soft reset, image with the fix)
+
+bars drawn in 9248 ms
+frames 304 in 5001 ms -> 60.79 fps (nominal 60.91)
+wrote 200 KB in 1721 ms, frames 105
+RESULT: ok
+
+## board 2: esp32/t04_touch_paint
+
+GT911 product id 911 cmd 0xff
+read() no touch, avg us: 1250
+touch the 5 white squares, one at a time
+press 1: x 11 y 583 -> nearest bottom-left (centre 20,580, off -9,3)
+press 2: x 8 y 0 -> nearest top-left (centre 20,20, off -12,-20)
+press 3: x 521 y 303 -> nearest centre (centre 512,300, off 9,3)
+press 4: x 997 y 21 -> nearest top-right (centre 1004,20, off -7,1)
+press 5: x 988 y 583 -> nearest bottom-right (centre 1004,580, off -16,3)
+done, presses: 5
+MPY: soft reboot
+(the host's reader stopped here: the next test opened the port while it still
+listened; the board had finished)
+
+## board 2: corners held by hand (25 s of GT911 points, one line when the point moves)
+
+cfg ver 99 x max 1024 y max 600 mod 0xd
+go
+pt 1015 585
+pt 8 567
+pt 1004 13
+pt 982 13
+pt 26 7
+end samples 500
+
+## board 2: esp32/t05_perf
+
+full refresh us: min 66739 avg 80031
+label change us: min 7106 avg 18366
+animation: LVGL 55.3 refreshes/s, panel 60.90 fps
+mem_free 27807744
+RESULT: ok
+
+## board 2: esp32/t07_audio
+
+beep   returned in 23 ms, lasted 296 ms, LVGL 54.1/s, longest gap 20 ms
+mono   returned in 30 ms, lasted 1206 ms, LVGL 54.7/s, longest gap 24 ms
+stereo returned in 31 ms, lasted 1115 ms, LVGL 54.7/s, longest gap 21 ms
+cut    returned in 30 ms, lasted 511 ms, LVGL 54.8/s, longest gap 25 ms
+beep   returned in 27 ms, lasted 267 ms, LVGL 56.2/s, longest gap 21 ms
+beep   returned in 23 ms, lasted 267 ms, LVGL 56.2/s, longest gap 21 ms
+beep   returned in 26 ms, lasted 269 ms, LVGL 55.8/s, longest gap 21 ms
+21
+bad file: not a WAV file
+RESULT: ok
+
+## board 2: esp32/t05_soak
+
+t=    0s lvgl_rps=26.8 panel_fps=62.50 mem_free=25635280 min_free=25635440 allocs=40 errors=0 touch_errors=0
+t=   60s lvgl_rps=53.6 panel_fps=60.92 mem_free=25603152 min_free=25597312 allocs=11080 errors=0 touch_errors=0
+t=  120s lvgl_rps=53.5 panel_fps=60.90 mem_free=25613152 min_free=25597312 allocs=22080 errors=0 touch_errors=0
+t=  180s lvgl_rps=53.5 panel_fps=60.91 mem_free=25601152 min_free=25597312 allocs=33120 errors=0 touch_errors=0
+t=  240s lvgl_rps=53.6 panel_fps=60.92 mem_free=25611152 min_free=25597312 allocs=44120 errors=0 touch_errors=0
+t=  300s lvgl_rps=53.6 panel_fps=60.90 mem_free=25599152 min_free=25597312 allocs=55160 errors=0 touch_errors=0
+t=  360s lvgl_rps=53.6 panel_fps=60.91 mem_free=25609152 min_free=25597312 allocs=66160 errors=0 touch_errors=0
+t=  420s lvgl_rps=53.6 panel_fps=60.92 mem_free=25597152 min_free=25597312 allocs=77200 errors=0 touch_errors=0
+t=  480s lvgl_rps=53.7 panel_fps=60.91 mem_free=25607152 min_free=25597312 allocs=88200 errors=0 touch_errors=0
+t=  540s lvgl_rps=53.6 panel_fps=60.92 mem_free=25615200 min_free=25597312 allocs=99240 errors=0 touch_errors=0
+t=  600s lvgl_rps=53.6 panel_fps=60.91 mem_free=25605152 min_free=25597312 allocs=110240 errors=0 touch_errors=0
+t=  660s lvgl_rps=53.6 panel_fps=60.90 mem_free=25613152 min_free=25597312 allocs=121280 errors=0 touch_errors=0
+t=  720s lvgl_rps=53.7 panel_fps=60.92 mem_free=25601152 min_free=25597312 allocs=132320 errors=0 touch_errors=0
+t=  780s lvgl_rps=53.6 panel_fps=60.90 mem_free=25611152 min_free=25597312 allocs=143320 errors=0 touch_errors=0
+t=  840s lvgl_rps=53.5 panel_fps=60.92 mem_free=25599152 min_free=25597312 allocs=154360 errors=0 touch_errors=0
+SOAK DONE t=900s lvgl_rps=53.6 panel_fps=60.92 min_free=25597312 allocs=165360 errors=0 touch_errors=0
+RESULT: ok
+
+== App switches of the home (board 2, the Studio kit installed from scratch) ==
+
+With machine.reset() (the home before 806a37e), reset to the Clock ready, from the console
+(boot.py with times added for the test, then put back):
+  ROM, bootloader, MicroPython up to boot.py      1.0 s
+  WLAN.active(True): ESP-Hosted resets the C6    2.1 s
+  scan                                            3.5 s
+  connect, association and DHCP                   9.4 s
+  display_driver and the home                     2.1 s
+  the app, compiled from source, ready            1.2 s
+  total                                          about 19 s
+Apart, on a connected board: a scan 2.5 s; a join 6.0 s, of which 2.9 s with a static IP
+(the rest is DHCP). A Wi-Fi disconnect before the reset changed nothing.
+After machine.soft_reset() from the REPL: WLAN connected True at boot.py.
+
+With the soft reset (806a37e), taps by hand, times from the console:
+  109.72 MPY: soft reboot                  (home button: the menu)
+  113.72 MPY: soft reboot                  (tap on Photo Frame)
+  114.93 home: running /apps/photo-frame/app_main.py
+  116.13 LMS_APP_READY buffers=2 touch=True
+  123.24 MPY: soft reboot
+  126.55 MPY: soft reboot
+  127.95 home: running /apps/fifteen/app_main.py
+  128.75 LMS_APP_READY buffers=2 touch=True
+  139.67 MPY: soft reboot
+  146.19 MPY: soft reboot
+  147.69 home: running /apps/clock/app_main.py
+  148.49 LMS_APP_READY buffers=2 touch=True
+Tap on an app of the menu to the app ready: 2.4-2.9 s. The user: works.
+
+microSD across soft resets: a full reset, then two soft resets into the Photo Frame, /sd
+mounted by main.py each time; after a soft reset a 1000-byte file written to the card and
+read back matched. The Photo Frame's own SDCard() (4848 pins, and a second init) printed
+OSError(-258, 'ESP_ERR_INVALID_ARG') on an empty card: fixed in Studio's examples.
+RESULT: ok

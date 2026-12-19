@@ -24,8 +24,8 @@ A security problem is not reported in an issue: see [SECURITY.md](SECURITY.md).
 ## Building and testing
 
 `scripts/build.sh <port> <BOARD> [VARIANT]` fetches the pinned sources and, for the rp2 and stm32
-ports, the toolchain, and builds; the esp32 port needs ESP-IDF v5.5.2 installed (`IDF_PATH`, see
-`scripts/build_esp32.sh`)
+ports, the toolchain, and builds; the esp32 port needs ESP-IDF installed at the board's version, v5.5.2
+(v5.5.5 for the JC1060P470; `IDF_PATH`, see `scripts/build_esp32.sh`)
 ([README](README.md#build), [Building](docs/target.md)). The CI builds the boards of the
 releases when a push or a pull request changes their files. Before a pull request:
 

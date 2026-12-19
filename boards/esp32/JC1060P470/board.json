@@ -1,0 +1,13 @@
+{
+    "deploy_options": {
+        "flash_offset": "0x2000"
+    },
+    "docs": "",
+    "features": ["BLE", "PSRAM", "WiFi"],
+    "id": "JC1060P470",
+    "images": [],
+    "mcu": "esp32p4",
+    "product": "JC1060P470C-I-W-Y",
+    "url": "",
+    "vendor": "Guition"
+}

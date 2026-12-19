@@ -1,0 +1,62 @@
+esp32/machine_i2c: I2C(n, ...) again raises when another driver uses the bus
+
+Setting a bus up again deleted it first and ignored the result. i2c_del_master_bus() refuses
+while a device is still attached to the bus, which is the case when a C module keeps a device
+of its own on it (modules/esp_camera: the sensor's SCCB). machine_hw_i2c_init() then made a
+second master on the same port, and no device answered any more, on either handle, until a
+hard reset. On the JC1060P470C-I-W-Y with the camera open, I2C(0, scl=Pin(8), sda=Pin(7)) took
+scan() from 5 devices to 0, and closing the camera did not bring them back
+(docs/log/jc1060p470-2026-12-18-review.md).
+
+Now the bus is freed before the new settings are taken, and when it cannot be freed OSError
+is raised, with the object and the bus as they were.
+
+Copper and Code (mcu-boards), local patch.
+
+diff --git a/ports/esp32/machine_i2c.c b/ports/esp32/machine_i2c.c
+index 2be596a..64cf74b 100644
+--- a/ports/esp32/machine_i2c.c
++++ b/ports/esp32/machine_i2c.c
+@@ -58,6 +58,28 @@ typedef struct _machine_hw_i2c_obj_t {
+ 
+ static machine_hw_i2c_obj_t machine_hw_i2c_obj[I2C_NUM_MAX];
+ 
++// Free the bus, before it is set up again. i2c_del_master_bus() refuses while another driver
++// has a device on the bus: then the bus stays as it is, and this raises.
++static void machine_hw_i2c_release(machine_hw_i2c_obj_t *self) {
++    if (self->bus_handle == NULL) {
++        return;
++    }
++    if (self->dev_handle) {
++        i2c_master_bus_rm_device(self->dev_handle);
++        self->dev_handle = NULL;
++    }
++    if (i2c_del_master_bus(self->bus_handle) != ESP_OK) {
++        i2c_device_config_t dev_cfg = {
++            .dev_addr_length = I2C_ADDR_BIT_LEN_7,
++            .device_address = 0,  // Will be replaced
++            .scl_speed_hz = self->freq,
++        };
++        ESP_ERROR_CHECK(i2c_master_bus_add_device(self->bus_handle, &dev_cfg, &self->dev_handle));
++        mp_raise_msg(&mp_type_OSError, MP_ERROR_TEXT("I2C bus in use by another driver"));
++    }
++    self->bus_handle = NULL;
++}
++
+ static void machine_hw_i2c_init(machine_hw_i2c_obj_t *self, bool first_init) {
+ 
+     if (!first_init && self->dev_handle) {
+@@ -338,6 +360,13 @@ mp_obj_t machine_hw_i2c_make_new(const mp_obj_type_t *type, size_t n_args, size_
+         self->timeout_us = I2C_DEFAULT_TIMEOUT_US;
+     }
+ 
++    #if MICROPY_HW_ESP_NEW_I2C_DRIVER
++    if (!first_init) {
++        // Before the new settings are taken: when this raises, the object is as it was.
++        machine_hw_i2c_release(self);
++    }
++    #endif
++
+     if (args[ARG_scl].u_obj != MP_OBJ_NULL) {
+         self->scl = machine_pin_get_id(args[ARG_scl].u_obj);
+     }

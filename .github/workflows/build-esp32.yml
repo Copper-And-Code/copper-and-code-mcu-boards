@@ -1,6 +1,7 @@
 # Build-only CI for the esp32 boards of this repo: no hardware, no release.
-# The pins (MicroPython, omnipython-lvgl, ESP-IDF version) live in scripts/build_esp32.sh;
-# the container below must carry the same ESP-IDF version.
+# The pins (MicroPython, omnipython-lvgl, ESP-IDF version) live in scripts/build_esp32.sh, and
+# a board's own ESP-IDF version in boards/esp32/<BOARD>/idf_version; each board's container
+# below must carry that version.
 name: build esp32
 
 on:
@@ -16,11 +17,15 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container: espressif/idf:v5.5.2
+    container: espressif/idf:v${{ matrix.idf }}
     strategy:
       fail-fast: false
       matrix:
-        board: [ESP32_4848S040]
+        include:
+          - board: ESP32_4848S040
+            idf: 5.5.2
+          - board: JC1060P470
+            idf: 5.5.5   # its ESP32-P4 v3.2: boards/esp32/JC1060P470/idf_version
     steps:
       - uses: actions/checkout@v4
         with:

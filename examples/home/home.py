@@ -26,10 +26,15 @@
 # shell instead, the way out of an app that does not let the board be used. The home button of
 # an app goes to the menu, not to the app of power-on.
 #
-# The board starts the app with machine.reset(), not machine.soft_reset(): a soft reset works only
-# from the program's top level, and here the tap arrives in an LVGL callback while the shell waits
-# for a key. The app to run is written to home.next in the flash first: /home.next on the ESP32,
-# /flash/home.next on an STM32, whose / is not a folder that can be written.
+# The next program starts after a reset, with a clean heap: the Studio's apps share module names
+# (ui, app_events). The app to run is written to home.next in the flash first: /home.next on the
+# ESP32, /flash/home.next on an STM32, whose / is not a folder that can be written. After an app
+# or the menu is up, main.py waits in wait(), and the reset is machine.soft_reset(), called there:
+# the network stays connected, and on the JC1060P470C-I-W-Y a switch takes about 3 s instead of 19
+# (ESP-Hosted resets the ESP32-C6, and the WiFi connects again, after a machine.reset()). A soft
+# reset works only from the program's top level, not from the LVGL callback where the tap arrives:
+# the callback only asks, and wait() does it. Where nothing waits, as under the shell, in an app
+# with a loop of its own or after a Ctrl-C, the callback calls machine.reset(), as before.
 #
 # The brightness and the Wi-Fi networks are in /cac_settings.json in the flash, written by the
 # Settings app of Copper and Code Studio (its examples/settings) and read through cac_settings.py,
@@ -221,17 +226,45 @@ def go_home():
 
 
 def _restart():
+    global _asked
     # A word on the screen first: the reset and the start of the next program take a few seconds.
     screen = lv.obj()
     screen.set_style_bg_color(lv.color_hex(BACK), 0)
     _label(screen, lv.SYMBOL.REFRESH + "  " + _t("Starting..."), 24, 0xFFFFFF).center()
     lv.screen_load(screen)
     lv.refr_now(None)
+    if _waiting:
+        _asked = True  # wait() does the soft reset, at the top level
+        return
+    _unmount()
+    machine.reset()
+
+
+def _unmount():
     try:
         os.umount("/sd")  # the card's writes are done before the reset
     except OSError:
         pass
-    machine.reset()
+
+
+_waiting = False  # True while main.py is in wait()
+_asked = False  # a program to start: wait() resets
+
+
+def wait():
+    """Called by main.py after main() put up an app or the menu: wait for the next program and start
+    it with a soft reset. A Ctrl-C (Thonny, mpremote, the Studio) returns, to the REPL."""
+    global _waiting
+    _waiting = True
+    try:
+        while not _asked:
+            time.sleep_ms(50)
+    except KeyboardInterrupt:
+        return
+    finally:
+        _waiting = False
+    _unmount()
+    machine.soft_reset()
 
 
 def _label(parent, text, size, color):
@@ -527,12 +560,12 @@ def main():
     if path and path not in (MENU, SHELL):  # an app
         print("home: running", path)
         run_app(path)
-        return
+        return True
     if path == MENU:  # back from an app: the menu alone, with no shell; its Shell tile starts one
         _keys(None)
         menu()
         display_driver.start()
-        return
+        return True
     _hook_terminal()
     _keys(menu)  # over the shell: F12 or Home opens the menu
     if keynav is not None:

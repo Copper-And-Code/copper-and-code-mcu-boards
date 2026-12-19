@@ -1,0 +1,24 @@
+# The chip is of revision 3 (v3.2 on the board at hand). ESP-IDF 5.5.2 builds for the earlier
+# revisions unless told otherwise, and MicroPython's sdkconfig.p4 asks for revision 3 with an
+# option that depends on this one: without it the image is for revisions 0.1-1.99 and esptool
+# refuses to write it.
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=n
+CONFIG_ESP32P4_REV_MIN_300=y
+
+# The panel keeps running while the flash is written: its interrupt is in internal RAM, and
+# code and constants run from PSRAM.
+CONFIG_LCD_DSI_ISR_IRAM_SAFE=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+
+# The camera: an OmniVision OV02C10 on the 2-lane MIPI-CSI connector (modules/esp_camera).
+CONFIG_CAMERA_OV02C10=y
+# The panel makes the DW-GDMA objects DRAM-safe, and then the DMA refuses a callback context
+# outside internal RAM: the CSI controller allocates its context there only when cache-safe
+# ("CSI: ESP_ERR_INVALID_ARG", "user context not in internal RAM" otherwise).
+CONFIG_CAM_CTLR_MIPI_CSI_ISR_CACHE_SAFE=y
+
+# ESP-IDF 5.5.5 adds BT_NIMBLE_STATIC_TO_DYNAMIC, on by default: NimBLE's host state moves to a
+# context allocated by nimble_port_init(), and ble_hs_max_attrs and its siblings become macros
+# into it. MicroPython's mp_bluetooth_init() zeroes them before nimble_port_init(), through a
+# NULL pointer: bluetooth.BLE().active(True) panicked (Store access fault, MTVAL 0x2).
+CONFIG_BT_NIMBLE_STATIC_TO_DYNAMIC=n

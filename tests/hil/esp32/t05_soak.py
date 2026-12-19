@@ -1,4 +1,4 @@
-# Phase 5 soak on the ESP32-4848S040: display_driver (DIRECT, 2 buffers), continuous
+# Phase 5 soak on the ESP32 boards: display_driver (DIRECT, 2 buffers), continuous
 # animations, Python allocation churn, gc.collect() every 10 s, and 2 MB of
 # application data kept in the heap.
 #   scripts/uart_run.py tests/hil/esp32/t05_soak.py --dtr 0 --boot-wait 5 --timeout 1100
@@ -9,10 +9,10 @@
 import gc
 import time
 
-import esp_rgb
 import lvgl as lv
 
 import display_driver
+from display_driver import _panel as panel  # esp_rgb or esp_dsi
 
 DURATION_S = 900
 W, H = display_driver.WIDTH, display_driver.HEIGHT
@@ -62,7 +62,7 @@ def touch_errors():
 
 
 start = time.ticks_ms()
-i0 = esp_rgb.frame_count()
+i0 = panel.frame_count()
 r0 = refr[0]
 errors = 0
 allocs = 0
@@ -89,7 +89,7 @@ while True:
         print("ERROR", elapsed, repr(e))
     if elapsed // 60 != last_log:
         last_log = elapsed // 60
-        now, i = time.ticks_ms(), esp_rgb.frame_count()
+        now, i = time.ticks_ms(), panel.frame_count()
         dt = max(time.ticks_diff(now, last_min[0]), 1)
         print("t=%5ds lvgl_rps=%.1f panel_fps=%.2f mem_free=%d min_free=%d allocs=%d errors=%d touch_errors=%d"
               % (elapsed, (refr[0] - last_min[1]) * 1000 / dt, (i - last_min[2]) * 1000 / dt,
@@ -97,7 +97,7 @@ while True:
         last_min = (now, refr[0], i)
     time.sleep_ms(200)
 
-i = esp_rgb.frame_count()
+i = panel.frame_count()
 print("SOAK DONE t=%ds lvgl_rps=%.1f panel_fps=%.2f min_free=%d allocs=%d errors=%d touch_errors=%d"
       % (DURATION_S, (refr[0] - r0) / DURATION_S, (i - i0) / DURATION_S, min_free, allocs, errors, touch_errors()))
 print("RESULT:", "ok" if errors == 0 else "FAILED")

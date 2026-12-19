@@ -10,7 +10,9 @@
 // are in PSRAM, allocated by esp_lcd outside the GC heap: they stay valid across a
 // soft reset, so the image stays too. The panel is fed through two bounce buffers
 // in internal RAM, copied by the CPU in an interrupt, because the LCD DMA reading
-// PSRAM directly loses pixels whenever anything else uses that memory.
+// PSRAM directly loses pixels whenever anything else uses that memory. After deinit(), or
+// an init() with other settings, the framebuffers are freed: a memoryview that framebuffer()
+// gave is no longer valid.
 //
 // esp_lcd does not report FIFO underruns: underruns() and info() have none to give.
 //
@@ -37,7 +39,9 @@
 #include "esp_err.h"
 #include "esp_lcd_panel_ops.h"
 #include "esp_lcd_panel_rgb.h"
+#include "esp_rom_gpio.h"
 #include "esp_rom_sys.h"
+#include "soc/gpio_sig_map.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/idf_additions.h"
@@ -94,6 +98,7 @@ static struct {
     uint32_t pclk_hz, htotal, vtotal;
     void *fb[2];
     volatile uint32_t frames;
+    uint32_t flush_errors;
 } st;
 
 #if !MICROPY_HW_RGB_VELXIO
@@ -158,6 +163,11 @@ static void check(esp_err_t err) {
 
 static void set_backlight(int percent) {
     st.backlight = percent;
+    // Take the pin back as a plain output: a PWM on it (display_driver's) leaves it routed to
+    // the LEDC, also once a soft reset has stopped the PWM, and then the level written here
+    // never reaches the pin: the panel runs with its backlight off.
+    esp_rom_gpio_connect_out_signal(MICROPY_HW_RGB_BL, SIG_GPIO_OUT_IDX, false, false);
+    gpio_set_direction(MICROPY_HW_RGB_BL, GPIO_MODE_OUTPUT);
     gpio_set_level(MICROPY_HW_RGB_BL, percent > 0);
 }
 
@@ -168,6 +178,36 @@ static void panel_stop(void) {
     if (st.panel != NULL) {
         esp_lcd_panel_del(st.panel);
         st.panel = NULL;
+    }
+    #endif
+    // Nothing of the stopped panel stays in info().
+    st.width = st.height = st.buffers = st.shown = 0;
+    st.pclk_hz = st.htotal = st.vtotal = 0;
+    st.fb[0] = st.fb[1] = NULL;
+}
+
+#if ESP_RGB_LVGL
+// True while LVGL has a display that draws in the framebuffers of this module. A soft reset
+// forgets LVGL (lvgl_guard), and its displays with it.
+static bool lvgl_display_exists(void) {
+    if (!lv_is_initialized()) {
+        return false;
+    }
+    for (lv_display_t *d = lv_display_get_next(NULL); d != NULL; d = lv_display_get_next(d)) {
+        if (lv_display_get_driver_data(d) == &st) {
+            return true;
+        }
+    }
+    return false;
+}
+#endif
+
+// Before the framebuffers are freed: LVGL would go on drawing where they were.
+static void check_not_in_use(void) {
+    #if ESP_RGB_LVGL
+    if (lvgl_display_exists()) {
+        mp_raise_msg(&mp_type_RuntimeError,
+            MP_ERROR_TEXT("LVGL draws in the framebuffers: delete its display or soft reset first"));
     }
     #endif
 }
@@ -281,8 +321,10 @@ static mp_obj_t esp_rgb_init(size_t n_args, const mp_obj_t *pos_args, mp_map_t *
             set_backlight(a[ARG_backlight].u_int);
             return mp_const_none;
         }
+        check_not_in_use();
         panel_stop();
     }
+    st.flush_errors = 0;
 
     #if MICROPY_HW_RGB_VELXIO
     vx_start(width, height, buffers, a[ARG_pclk_hz].u_int, a[ARG_backlight].u_int);
@@ -366,6 +408,7 @@ static void check_running(void) {
 }
 
 static mp_obj_t esp_rgb_deinit(void) {
+    check_not_in_use();
     panel_stop();
     set_backlight(0);
     return mp_const_none;
@@ -405,7 +448,8 @@ static mp_obj_t esp_rgb_wait_vsync(size_t n_args, const mp_obj_t *args) {
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(esp_rgb_wait_vsync_obj, 0, 1, esp_rgb_wait_vsync);
 
-static void show_buffer(int i) {
+// Show framebuffer i. No exception: LVGL's flush calls it.
+static esp_err_t show_buffer_err(int i) {
     #if MICROPY_HW_RGB_VELXIO
     // The whole buffer, from where it is: the emulator copies it when ENA is written.
     VX_REG(VX_UPDATE_FROM) = 0;
@@ -414,9 +458,17 @@ static void show_buffer(int i) {
     VX_REG(VX_UPDATE_STATUS) = 1;
     #else
     // The address of one of its own framebuffers: esp_lcd only switches to it.
-    check(esp_lcd_panel_draw_bitmap(st.panel, 0, 0, st.width, st.height, st.fb[i]));
+    esp_err_t err = esp_lcd_panel_draw_bitmap(st.panel, 0, 0, st.width, st.height, st.fb[i]);
+    if (err != ESP_OK) {
+        return err;
+    }
     #endif
     st.shown = i;
+    return ESP_OK;
+}
+
+static void show_buffer(int i) {
+    check(show_buffer_err(i));
 }
 
 static mp_obj_t esp_rgb_swap(size_t n_args, const mp_obj_t *args) {
@@ -457,6 +509,7 @@ static mp_obj_t esp_rgb_info(void) {
     dict_store(d, MP_QSTR_pclk, mp_obj_new_int_from_uint(st.pclk_hz));
     dict_store(d, MP_QSTR_backlight, MP_OBJ_NEW_SMALL_INT(st.backlight));
     dict_store(d, MP_QSTR_fb_addr, mp_obj_new_int_from_uint((uint32_t)st.fb[0]));
+    dict_store(d, MP_QSTR_flush_errors, mp_obj_new_int_from_uint(st.flush_errors));
     if (st.htotal != 0) {
         dict_store(d, MP_QSTR_fps_nominal, mp_obj_new_float((mp_float_t)st.pclk_hz / (st.htotal * st.vtotal)));
     }
@@ -480,11 +533,19 @@ static uint32_t flush_frame;
 
 // The new buffer is asked for here, and taken by the panel at the next frame. LVGL
 // waits for that only when it next needs the other buffer, in lv_flush_wait_cb.
+// The frames are counted from after the call: esp_lcd writes the cache back before it
+// changes buffer, and a frame that ended meanwhile started again on the old one. It must
+// not end the wait, or LVGL would draw in the buffer on the panel.
+// No exception from here, it would unwind through LVGL in the middle of a refresh: an
+// error is counted in info()["flush_errors"], and LVGL goes on.
 static void lv_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map) {
     if (st.buffers == 2 && lv_display_flush_is_last(disp)) {
+        esp_err_t err = show_buffer_err(px_map == st.fb[1]);
         flush_frame = st.frames;
-        show_buffer(px_map == st.fb[1]);
-        return;
+        if (err == ESP_OK) {
+            return;
+        }
+        st.flush_errors++;
     }
     lv_display_flush_ready(disp);
 }
@@ -524,6 +585,7 @@ static mp_obj_t esp_rgb_lv_display_create(void) {
     }
     lv_display_set_flush_cb(disp, lv_flush_cb);
     lv_display_set_flush_wait_cb(disp, lv_flush_wait_cb);
+    lv_display_set_driver_data(disp, &st);  // how lvgl_display_exists() knows it
     lv_display_set_default(disp);
     return mp_const_none;
 }
