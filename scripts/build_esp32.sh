@@ -43,7 +43,7 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 BOARD_DIR=$REPO/boards/esp32/$BOARD
 [[ -f $BOARD_DIR/mpconfigboard.cmake ]] || die "no board $BOARD_DIR"
 [[ -z $VARIANT || -f $BOARD_DIR/mpconfigvariant_$VARIANT.cmake ]] || die "no variant $VARIANT of $BOARD"
-# The JC1060P470's ESP32-P4 v3.2 needs ESP-IDF 5.5.3 or later (docs/jc1060p470.md).
+# The JC1060P470's ESP32-P4 v3.2 needs ESP-IDF 5.5.5 (docs/jc1060p470.md).
 if [[ -f $BOARD_DIR/idf_version ]]; then
     IDF_VER=$(tr -d '[:space:]' < "$BOARD_DIR/idf_version")
     [[ $IDF_VER =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "$BOARD_DIR/idf_version: not a version: $IDF_VER"
@@ -131,7 +131,13 @@ log "firmware $NAME"
 # MicroPython's makemanifest.py writes frozen_content.c again only when a frozen file is newer
 # than it: a build with the Link after one without it would keep the old list. Made anew each time.
 rm -f "$MPY/ports/esp32/build-$NAME/frozen_content.c"
+lock=$BOARD_DIR/dependencies.lock
+lock_before=$([[ ! -f $lock ]] || sha256sum < "$lock")
 make -C "$MPY/ports/esp32" "${MAKE_ARGS[@]}" -j"$JOBS"
+# The board's own lockfile (patches/micropython/0005): the component manager writes it again when
+# it resolves other components than the ones in it.
+[[ $lock_before == "$([[ ! -f $lock ]] || sha256sum < "$lock")" ]] ||
+    die "the build changed $lock: other components than the committed ones (git diff)"
 
 REV=$(git -C "$REPO" describe --always --dirty 2>/dev/null || echo unknown)
 out=$NAME-$REV.bin

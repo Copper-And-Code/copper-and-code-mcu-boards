@@ -58,6 +58,9 @@ void mp_lv_deinit_gc(void);
 #define MICROPY_HW_DSI_RST (-1)
 #endif
 
+// init()'s arguments that make the panel's mode: all of them but the backlight, which comes last.
+#define MODE_N 14
+
 static struct {
     esp_ldo_channel_handle_t phy_ldo;
     esp_lcd_dsi_bus_handle_t bus;
@@ -65,6 +68,7 @@ static struct {
     esp_lcd_panel_handle_t panel;
     int width, height, buffers, shown, backlight;
     uint32_t pclk_hz, lane_mbps, htotal, vtotal;
+    int mode[MODE_N];        // init()'s arguments of the running panel
     uint8_t panel_id[3];
     void *fb[2];
     volatile uint32_t frames;
@@ -109,6 +113,7 @@ static void panel_stop(void) {
     // one, and its framebuffers are freed.
     st.width = st.height = st.buffers = st.shown = 0;
     st.pclk_hz = st.lane_mbps = st.htotal = st.vtotal = 0;
+    memset(st.mode, 0, sizeof(st.mode));
     st.fb[0] = st.fb[1] = NULL;
 }
 
@@ -205,9 +210,14 @@ static mp_obj_t esp_dsi_init(size_t n_args, const mp_obj_t *pos_args, mp_map_t *
     if (pclk_hz % 1000000 != 0) {
         mp_raise_ValueError(MP_ERROR_TEXT("pclk_hz must be whole MHz"));
     }
+    MP_STATIC_ASSERT(ARG_backlight == MODE_N);
+    int mode[MODE_N];
+    for (int i = 0; i < MODE_N; i++) {
+        mode[i] = a[i].u_int;
+    }
     // Already running with these settings: the image stays, as after a soft reset.
     if (st.panel != NULL) {
-        if (st.width == width && st.height == height && st.buffers == buffers && st.pclk_hz == pclk_hz) {
+        if (memcmp(st.mode, mode, sizeof(mode)) == 0) {
             set_backlight(a[ARG_backlight].u_int);
             return mp_const_none;
         }
@@ -294,6 +304,7 @@ static mp_obj_t esp_dsi_init(size_t n_args, const mp_obj_t *pos_args, mp_map_t *
     if (buffers == 1) {
         st.fb[1] = NULL;
     }
+    memcpy(st.mode, mode, sizeof(mode));
     st.width = width;
     st.height = height;
     st.buffers = buffers;

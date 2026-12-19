@@ -83,6 +83,11 @@ typedef struct _camera_obj_t {
 
 static camera_obj_t *camera_active;
 
+// The ISP takes one pixel a clock and the sensor sends them in bursts, faster than 80 MHz on one
+// lane at 1920x1080 and faster than 160 MHz on two: then the ISP's FIFO overflows, with an error
+// interrupt each time, and the interrupt watchdog restarts the chip.
+#define ISP_HZ (240 * 1000 * 1000)
+
 static void check(esp_err_t err, const char *what) {
     if (err != ESP_OK) {
         mp_raise_msg_varg(&mp_type_OSError, MP_ERROR_TEXT("camera: %s: %s"), what, esp_err_to_name(err));
@@ -178,9 +183,14 @@ static void camera_close(camera_obj_t *self) {
     }
 }
 
-static void set_exposure(camera_obj_t *self) {
-    esp_cam_sensor_set_para_value(self->sensor, ESP_CAM_SENSOR_EXPOSURE_VAL, &self->exp, sizeof(self->exp));
-    esp_cam_sensor_set_para_value(self->sensor, ESP_CAM_SENSOR_GAIN, &self->gain, sizeof(self->gain));
+// What the user asks for raises when the sensor does not take it. The automatic adjustment does
+// not: the next snapshot() tries again.
+static esp_err_t set_exposure(camera_obj_t *self) {
+    esp_err_t err = esp_cam_sensor_set_para_value(self->sensor, ESP_CAM_SENSOR_EXPOSURE_VAL, &self->exp, sizeof(self->exp));
+    if (err == ESP_OK) {
+        err = esp_cam_sensor_set_para_value(self->sensor, ESP_CAM_SENSOR_GAIN, &self->gain, sizeof(self->gain));
+    }
+    return err;
 }
 
 static void set_wb(camera_obj_t *self) {
@@ -304,7 +314,8 @@ static mp_obj_t camera_make_new(const mp_obj_type_t *type, size_t n_args, size_t
             bayer = orders[fmt->isp_info->isp_v1_info.bayer_type];
         }
         esp_isp_processor_cfg_t isp_cfg = {
-            .clk_hz = 80 * 1000 * 1000,
+            .clk_src = ISP_CLK_SRC_PLL240,
+            .clk_hz = ISP_HZ,
             .input_data_source = ISP_INPUT_DATA_SOURCE_CSI,
             .input_data_color_type = ISP_COLOR_RAW10,
             .output_data_color_type = ISP_COLOR_RGB565,
@@ -524,7 +535,7 @@ static mp_obj_t camera_exposure(size_t n_args, const mp_obj_t *args) {
     mp_int_t e = mp_obj_get_int(args[1]);
     self->exp = e < (mp_int_t)self->exp_min ? self->exp_min : e > (mp_int_t)self->exp_max ? self->exp_max : (uint32_t)e;
     self->ae = false;
-    set_exposure(self);
+    check(set_exposure(self), "exposure");
     return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(camera_exposure_obj, 1, 2, camera_exposure);
@@ -538,7 +549,7 @@ static mp_obj_t camera_gain(size_t n_args, const mp_obj_t *args) {
     mp_int_t g = mp_obj_get_int(args[1]);
     self->gain = g < 0 ? 0 : g > (mp_int_t)self->gain_max ? self->gain_max : (uint32_t)g;
     self->ae = false;
-    set_exposure(self);
+    check(set_exposure(self), "gain");
     return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(camera_gain_obj, 1, 2, camera_gain);

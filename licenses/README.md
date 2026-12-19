@@ -3,14 +3,14 @@
 The texts of the licenses of the code of others that the firmware images hold. `scripts/licenses.py`
 puts those of one image in `dist/<image>-licenses.zip` after each build of a board that
 `licenses/<port>.md` covers (all the boards of the releases; not the STM32F769I-DISCO), with `LICENSES.md`
-made from `rp2.md`, `stm32.md` or `esp32.md`; see the comment at the top of the script.
+made from `rp2.md`, `stm32.md`, `esp32.md` or `esp32p4.md`; see the comment at the top of the script.
 
 - `common/`: in every image (MicroPython's file systems and libraries, LVGL's libraries and
   fonts, omnipython-lvgl);
 - `stm32/`, `esp32/`: in the images of that port.
 - `esp32p4/`: in the JC1060P470's image (ESP32-P4), over `esp32/`: a text of the same name here
-  replaces that of `esp32/`. The ESP32-P4 is built with ESP-IDF 5.5.5 (its chip v3.2 needs
-  5.5.3 or later), the ESP32-S3 with 5.5.2: the ESP-IDF texts are here again with their first
+  replaces that of `esp32/`. The ESP32-P4 is built with ESP-IDF 5.5.5 (its chip v3.2 does
+  not start on 5.5.2), the ESP32-S3 with 5.5.2: the ESP-IDF texts are here again with their first
   line for 5.5.5 (their sources are the same in both versions, checked 2026-12-17).
 
 The first line of each text names its source. Texts that the build reads from the pinned

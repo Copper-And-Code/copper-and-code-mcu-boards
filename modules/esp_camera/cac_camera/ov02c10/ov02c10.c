@@ -70,7 +70,6 @@ struct ov02c10_cam {
 #define portTICK_RATE_MS portTICK_PERIOD_MS
 #endif
 #define delay_ms(ms)  vTaskDelay((ms > portTICK_PERIOD_MS ? ms/ portTICK_PERIOD_MS : 1))
-#define OV02C10_SUPPORT_NUM CONFIG_CAMERA_OV02C10_MAX_SUPPORT
 
 static const uint32_t s_limited_gain = CONFIG_CAMERA_OV02C10_ABSOLUTE_GAIN_LIMIT;
 static size_t s_limited_gain_index;
@@ -516,8 +515,8 @@ static const esp_cam_sensor_isp_info_t ov02c10_isp_info_mipi[] = {
         .isp_v1_info = { //2
             .version = SENSOR_ISP_INFO_VERSION_DEFAULT,
             .pclk = 84000000,
-            .vts = 2328, //0x03e8
-            .hts = 1140,
+            .vts = 1164, // {0x380e, 0x380f} of the table
+            .hts = 2280, // {0x380c, 0x380d}
             .tline_ns = 26666,
             .gain_def = 0x01,
             .exp_def = 0x37e,
@@ -788,7 +787,7 @@ static esp_err_t ov02c10_query_para_desc(esp_cam_sensor_device_t *dev, esp_cam_s
         break;
     case ESP_CAM_SENSOR_GAIN:
         qdesc->type = ESP_CAM_SENSOR_PARAM_TYPE_ENUMERATION;
-        qdesc->enumeration.count = s_limited_gain_index;
+        qdesc->enumeration.count = s_limited_gain_index + 1;
         qdesc->enumeration.elements = ov02c10_total_gain_val_map;
         qdesc->default_value = dev->cur_format->isp_info->isp_v1_info.gain_def; // gain index
         break;
@@ -1102,7 +1101,7 @@ esp_cam_sensor_device_t *ov02c10_detect(esp_cam_sensor_config_t *config)
 {
     esp_cam_sensor_device_t *dev = NULL;
     struct ov02c10_cam *cam_ov02c10;
-    s_limited_gain_index = ARRAY_SIZE(ov02c10_total_gain_val_map);
+    s_limited_gain_index = ARRAY_SIZE(ov02c10_total_gain_val_map) - 1;
     if (config == NULL) {
         return NULL;
     }

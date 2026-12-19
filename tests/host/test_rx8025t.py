@@ -58,4 +58,38 @@ for bad in (1999, 2100):
     else:
         raise AssertionError("year %d accepted" % bad)
 
+# A field out of range is refused before anything is written.
+n = len(chip.writes)
+for bad in ((2027, 2, 29, 0, 0, 0, 0, 0), (2027, 4, 31, 0, 0, 0, 0, 0), (2027, 13, 1, 0, 0, 0, 0, 0),
+            (2027, 1, 0, 0, 0, 0, 0, 0), (2027, 1, 1, 7, 0, 0, 0, 0), (2027, 1, 1, 0, 24, 0, 0, 0),
+            (2027, 1, 1, 0, 0, 60, 0, 0), (2027, 1, 1, 0, 0, 0, 60, 0)):
+    try:
+        rtc.datetime(bad)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("%r accepted" % (bad,))
+assert len(chip.writes) == n
+rtc.datetime((2028, 2, 29, 1, 0, 0, 0, 0))  # a leap year
+
+
+# An I2C error while the time is written: it is raised, and the clock is not left stopped.
+class FailingRX8025T(FakeRX8025T):
+    def writeto_mem(self, addr, reg, data):
+        if reg == 0:
+            raise OSError(5)
+        super().writeto_mem(addr, reg, data)
+
+
+chip = FailingRX8025T()
+chip.regs[0x0E] = 0x02
+try:
+    rx8025t.RX8025T(chip).datetime((2027, 1, 1, 4, 0, 0, 0, 0))
+except OSError:
+    pass
+else:
+    raise AssertionError("the error was lost")
+assert chip.regs[0x0F] == 0x40, chip.regs[0x0F]
+assert chip.regs[0x0E] & 0x02  # still "lost": the time was not set
+
 print("rx8025t: ok")
