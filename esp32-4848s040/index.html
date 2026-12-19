@@ -16,14 +16,14 @@
         <link rel="prev" href="../stm32h743/">
       
       
-        <link rel="next" href="../flash-dfu/">
+        <link rel="next" href="../jc1060p470/">
       
       
         
       
       
       <link rel="icon" href="../images/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/site.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -567,6 +567,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jc1060p470/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JC1060P470C-I-W-Y (ESP32-P4)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1019,6 +1047,9 @@ successor of the archived lvgl-micropython (the STM32 and RP2350 boards followed
   negative, so the sequence ends with <code>0x20</code>.</li>
 <li>GT911 RST and INT are not wired; <code>gt911.GT911(rst=None)</code>. Coordinates are panel pixels,
   no rotation or mirroring (5 targets hit, 1-18 px off = finger size). <code>read()</code> 227 us.
+  Nothing resets the controller, a reset of the ESP32 included: a frame left by a program
+  that stopped reading with a finger down would be the first touch of the next one, so the
+  driver clears the status when it starts.
   The page we took the pins from says SCL is 20 in the text, 45 in its JSON: it is 45.</li>
 </ul>
 <h2 id="display-driver-modulesesp_rgb">Display driver (<code>modules/esp_rgb</code>)<a class="headerlink" href="#display-driver-modulesesp_rgb" title="Permanent link">&para;</a></h2>
@@ -1042,6 +1073,10 @@ drive changed by hand with the photo on the screen. The pixel clock at 10 MHz in
 data on the other clock edge, changed nothing. <code>esp_rgb.init()</code> sets the 16 data lines to
 <code>MICROPY_HW_RGB_DATA_DRIVE</code>, drive 0 since v0.1.10 (drive 1 in v0.1.9) unless the board says
 otherwise; the pixel clock keeps the default.</p>
+<p><strong><code>deinit()</code> and LVGL.</strong> <code>esp_rgb.deinit()</code>, and <code>init()</code> with other settings, free the
+framebuffers. While LVGL has its display on them both raise <code>RuntimeError</code>: delete the display,
+or soft reset, first. A memoryview from <code>framebuffer()</code> is not valid after them. LVGL's flush
+does not raise: <code>info()["flush_errors"]</code> counts what failed.</p>
 <p><strong>Soft reset</strong>: this port has no board hook after a soft reset, where the other drivers call
 <code>mp_lv_deinit_gc()</code>, and a later <code>lv.init()</code> panics (LoadProhibited). The board's <code>_boot.py</code>
 calls <code>esp_rgb.lvgl_guard()</code>, which leaves an object whose finaliser does it, run by
@@ -1316,6 +1351,13 @@ longer be read.</p>
 <code>import display_driver</code>: SCK and MOSI are shared with the panel's SPI, which only the start
 uses. Saving the settings of <code>examples/weather.py</code> tested by hand on a board with a card; no
 card on the bench board.</p>
+<p>The image of the JC1060P470's branch (2026-12-18, second board,
+<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/esp32-4848s040-2026-12-18.md">log</a>): panel 42.20 fps, LVGL 54.7 refreshes/s animating,
+WiFi with LVGL, a 900 s soak with 0 errors; the backlight comes back after <code>display_driver</code>
+and a soft reset; <code>esp_rgb.deinit()</code> is refused under LVGL's display. The sounds of
+<code>t07_audio</code> leave the I2S pins with the number of edges their samples have (LVGL animating),
+and were all heard in the last of two sessions (in the first, only one weak beep: not explained); touch on 5 targets of 5 within 13 px; colours and the bar of <code>t05_perf</code> right
+by eye.</p>
 <p>Not done: the relays (GPIO 40, 2, 1).</p>
 
 

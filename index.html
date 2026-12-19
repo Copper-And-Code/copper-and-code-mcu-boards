@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="images/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -47,7 +47,7 @@
     
       <link rel="stylesheet" href="stylesheets/site.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -502,6 +502,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="jc1060p470/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JC1060P470C-I-W-Y (ESP32-P4)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -841,30 +869,33 @@ the patches of <code>patches/</code> listed in the
 </div>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
 <p>The latest release is
-<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.15">v0.1.15</a>
-(2026-12-14). Its firmware is built from the same sources as v0.1.14, and no v0.1.15 image was
-tried on a board; what changed is the examples and the home: the games are renamed Bricks,
-Paddles and Repeat, and the home button is easier to reach. The three games ran on 2026-12-14 on the STM32H7_CORE V1.0 and V1.3, the ESP32-4848S040
-and the RP2350-Touch-LCD-4 at 480x480, on the v0.1.14 firmware (on the V1.3 a V13LINK build of it) (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/games-generic-names-2026-12-14.txt">log</a>).
+<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.16">v0.1.16</a>
+(2026-12-19): a new board, the JC1060P470C-I-W-Y with an ESP32-P4, and for every board the
+correction of a memory fault of MicroPython 1.29.0. The images of four boards ran before the
+tag, and came out the same byte for byte when built from it.
 What was tried on a board, from the logs:</p>
 <ul>
-<li><strong>STM32H7_CORE V1.3:</strong> the v0.1.14 image tried on 2026-12-11: board checks with the SD card,
-  soft resets, LVGL and the GC, the panel at 58.00 fps, the sound calls
-  (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-v0.1.14-2026-12-11.txt">log</a>). Touch, speed, flash writes and a 15 min soak ran the
-  same day on a build of main at 3c433cd, not on the release image
-  (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-3c433cd-2026-12-11.txt">log</a>).</li>
-<li><strong>STM32H7_CORE V1.0:</strong> the v0.1.14 image tried on 2026-12-11: board checks, soft resets, LVGL
-  and the GC, the panel at 57.98 fps, the sound calls with no amplifier
+<li><strong>JC1060P470C-I-W-Y:</strong> the v0.1.16 image: the panel at 60.8 fps, speed, camera, Ethernet, a
+  15 min soak, sound and microphone on their numbers (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/jc1060p470-2026-12-19-pr14-review.md">log</a>). Touch by
+  finger, sound and microphone heard on the build before it, the same day (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/jc1060p470-2026-12-18-power.md">log</a>).</li>
+<li><strong>ESP32-4848S040:</strong> the v0.1.16 image: the panel at 42.20 fps, speed, a 15 min soak
+  (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/jc1060p470-2026-12-19-pr14-review.md">log</a>). Touch by finger, Wi-Fi and the sound heard on a
+  build of 2026-12-18 (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/esp32-4848s040-2026-12-18.md">log</a>).</li>
+<li><strong>STM32H7_CORE V1.3:</strong> the v0.1.16 image: board checks with the SD card, soft resets, LVGL and
+  the GC, the panel at 58.00 fps, speed, touch, a 15 min soak
+  (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md">log</a>). The sound calls on v0.1.14
+  (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-v0.1.14-2026-12-11.txt">log</a>).</li>
+<li><strong>Waveshare RP2350-Touch-LCD-4:</strong> the v0.1.16 image, at 480x480: board checks, LVGL, the panel
+  at 57.80 fps, touch, a 15 min soak (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md">log</a>). At 240x240, the
+  board as Waveshare sells it, not tried since 2026-11-20, on LVGL 9.5
+  (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/rp2350-nopsram-b20bb72-2026-11-20.txt">log</a>).</li>
+<li><strong>STM32H7_CORE V1.0:</strong> v0.1.16 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
+  soft resets, LVGL and the GC, the panel at 57.98 fps, the sound calls with no amplifier
   (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v10-v0.1.14-2026-12-11.txt">log</a>). Touch, speed, flash writes and a 15 min soak on the
   build of main at 3c433cd (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v10-3c433cd-2026-12-11.txt">log</a>).</li>
-<li><strong>ESP32-4848S040:</strong> the v0.1.14 image tried on 2026-12-11: the panel at 42.20 fps, speed,
-  touch, sound, a 15 min soak (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/esp32-v0.1.14-2026-12-11.txt">log</a>).</li>
-<li><strong>Waveshare RP2350-Touch-LCD-4:</strong> the v0.1.14 image tried on 2026-12-11, at 480x480: board
-  checks, LVGL, the panel at 57.80 fps, speed, taps, a 15 min soak
-  (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/rp2350-v0.1.14-2026-12-11.txt">log</a>).</li>
-<li><strong>DEV190806042:</strong> v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+<li><strong>DEV190806042:</strong> v0.1.16 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt">log</a>).</li>
-<li><strong>FK743M5-XIH6:</strong> v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+<li><strong>FK743M5-XIH6:</strong> v0.1.16 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt">log</a>).</li>
 </ul>
 <h2 id="boards">Boards<a class="headerlink" href="#boards" title="Permanent link">&para;</a></h2>
@@ -882,31 +913,37 @@ What was tried on a board, from the logs:</p>
 <td><a href="boards/rp2350-touch-lcd-4/">Waveshare RP2350-Touch-LCD-4</a></td>
 <td>RP2350B</td>
 <td>4" 480x480 RGB, touch</td>
-<td>works. <strong>240x240</strong> as Waveshare ships it; <strong>480x480</strong> with an 8 MB PSRAM soldered on U9. 57.80 fps at 480x480 on v0.1.14</td>
+<td>works. <strong>240x240</strong> as Waveshare ships it; <strong>480x480</strong> with an 8 MB PSRAM soldered on U9. 57.80 fps at 480x480 on v0.1.16</td>
 </tr>
 <tr>
 <td><a href="stm32h743/">STM32H7_CORE V1.3 and V1.0</a></td>
 <td>STM32H743</td>
 <td>RGB panel on LTDC, 1024x600 tested, touch</td>
-<td>works, 58 fps on v0.1.14; sound from the DAC on PA5 (<a href="stm32h743/#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13">Sound</a>)</td>
+<td>works, 58 fps (V1.3 on v0.1.16, V1.0 on v0.1.14); sound from the DAC on PA5 (<a href="stm32h743/#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13">Sound</a>)</td>
 </tr>
 <tr>
 <td><a href="stm32h743/">DEV190806042</a></td>
 <td>STM32H743</td>
 <td>RGB panel on LTDC, 1024x600 tested, touch</td>
-<td>works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.14 not tried</td>
+<td>works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.16 not tried</td>
 </tr>
 <tr>
 <td><a href="stm32h743/">FK743M5-XIH6</a></td>
 <td>STM32H743</td>
 <td>RGB panel on LTDC, 1024x600 tested, touch</td>
-<td>works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.14 not tried</td>
+<td>works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.16 not tried</td>
 </tr>
 <tr>
 <td><a href="esp32-4848s040/">ESP32-4848S040</a></td>
 <td>ESP32-S3</td>
 <td>4" 480x480 RGB, touch</td>
-<td>works, 42 fps and audio on v0.1.14; SD card on v0.1.7</td>
+<td>works, 42 fps on v0.1.16; SD card on v0.1.7</td>
+</tr>
+<tr>
+<td><a href="jc1060p470/">JC1060P470C-I-W-Y</a></td>
+<td>ESP32-P4</td>
+<td>7" 1024x600 MIPI-DSI, touch</td>
+<td>works, since v0.1.16: 60.8 fps, touch, audio, microSD, Ethernet, Wi-Fi, camera</td>
 </tr>
 <tr>
 <td>STM32F769I-DISCO</td>
@@ -921,7 +958,8 @@ What was tried on a board, from the logs:</p>
 <li>Download the image for your board from the
    <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/latest">latest release</a>.</li>
 <li>Flash it: the RP2350 takes the <code>.uf2</code> on its USB drive; the STM32 boards <a href="flash-dfu/">with DFU</a>;
-   the ESP32-4848S040 <a href="esp32-4848s040/">with esptool</a>.</li>
+   the ESP32-4848S040 <a href="esp32-4848s040/">with esptool</a>, the JC1060P470C-I-W-Y with esptool too,
+   <a href="jc1060p470/#build-and-flash">at another address</a>.</li>
 <li>Run an <a href="examples/">example</a>:</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">display_driver</span>

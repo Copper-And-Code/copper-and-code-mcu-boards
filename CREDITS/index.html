@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../images/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/site.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -400,6 +400,34 @@
     
   
     ESP32-4848S040
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jc1060p470/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JC1060P470C-I-W-Y (ESP32-P4)
   
 
     
@@ -778,6 +806,11 @@
   ESP32-4848S040 panel (<code>modules/esp_rgb/st7701_init.h</code>, re-encoded as data, with a
   software reset added and the display not inverted); licence in
   <code>modules/esp_rgb/LICENSE-HomeDing.txt</code>. Board pinout from the HomeDing board page.</li>
+<li><strong>Espressif</strong> (Apache-2.0) — the JD9165 init sequence of the JC1060P470C-I-W-Y's panel
+  (<code>modules/esp_dsi/jd9165_init.h</code>, as data), from <code>esp32_p4_function_ev_board.c</code> of
+  Espressif's board support (esp-bsp), as the board's maker (JCZN/Guition) ships it in its
+  ESP-IDF 6.1 demos; the ES8311 set-up of <code>python/esp32/jc1060_audio.py</code> (as register writes)
+  follows Espressif's <code>esp_codec_dev</code> driver (Apache-2.0).</li>
 <li><strong>STMicroelectronics</strong> (BSD 3-Clause) — the OTM8009A panel driver of the
   STM32F769I-DISCO's MB1166 display, <code>modules/st_ltdc/otm8009a.c</code> and <code>.h</code> from
   <code>STMicroelectronics/stm32-otm8009a</code> v1.0.5 (licence in the files' headers; the weak
