@@ -92,10 +92,14 @@ void mp_lv_deinit_gc(void);
 #define MICROPY_HW_RGB_DATA_DRIVE (GPIO_DRIVE_CAP_0)
 #endif
 
+// init()'s arguments that make the panel's mode: all of them but the backlight, which comes last.
+#define MODE_N 11
+
 static struct {
     esp_lcd_panel_handle_t panel;
     int width, height, buffers, shown, backlight;
     uint32_t pclk_hz, htotal, vtotal;
+    int mode[MODE_N];        // init()'s arguments of the running panel
     void *fb[2];
     volatile uint32_t frames;
     uint32_t flush_errors;
@@ -183,6 +187,7 @@ static void panel_stop(void) {
     // Nothing of the stopped panel stays in info().
     st.width = st.height = st.buffers = st.shown = 0;
     st.pclk_hz = st.htotal = st.vtotal = 0;
+    memset(st.mode, 0, sizeof(st.mode));
     st.fb[0] = st.fb[1] = NULL;
 }
 
@@ -314,10 +319,14 @@ static mp_obj_t esp_rgb_init(size_t n_args, const mp_obj_t *pos_args, mp_map_t *
     if (buffers < 1 || buffers > 2) {
         mp_raise_ValueError(MP_ERROR_TEXT("buffers must be 1 or 2"));
     }
+    MP_STATIC_ASSERT(ARG_backlight == MODE_N);
+    int mode[MODE_N];
+    for (int i = 0; i < MODE_N; i++) {
+        mode[i] = a[i].u_int;
+    }
     // Already running with these settings: the image stays, as after a soft reset.
     if (st.panel != NULL) {
-        if (st.width == width && st.height == height && st.buffers == buffers
-            && st.pclk_hz == (uint32_t)a[ARG_pclk_hz].u_int) {
+        if (memcmp(st.mode, mode, sizeof(mode)) == 0) {
             set_backlight(a[ARG_backlight].u_int);
             return mp_const_none;
         }
@@ -328,6 +337,7 @@ static mp_obj_t esp_rgb_init(size_t n_args, const mp_obj_t *pos_args, mp_map_t *
 
     #if MICROPY_HW_RGB_VELXIO
     vx_start(width, height, buffers, a[ARG_pclk_hz].u_int, a[ARG_backlight].u_int);
+    memcpy(st.mode, mode, sizeof(mode));
     return mp_const_none;
     #else
     gpio_reset_pin(MICROPY_HW_RGB_BL);
@@ -388,6 +398,7 @@ static mp_obj_t esp_rgb_init(size_t n_args, const mp_obj_t *pos_args, mp_map_t *
         st.fb[1] = NULL;
     }
     st.panel = panel;
+    memcpy(st.mode, mode, sizeof(mode));
     st.width = width;
     st.height = height;
     st.buffers = buffers;
