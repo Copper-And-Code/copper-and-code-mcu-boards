@@ -202,7 +202,7 @@ sha256sum $files $(for f in $files; do echo "${f%.*}-licenses.zip"; done) > SHA2
 No image of a release holds code of the Copper and Code Link while its repository is not
 public (`docs/decisions.md`, 2026-12-08):
 
-- build the ESP32-4848S040 with `CCLINK_DIR=none scripts/build.sh esp32 ESP32_4848S040`; its
+- build the two ESP32 boards with `CCLINK_DIR=none`, e.g. `scripts/build.sh esp32 ESP32_4848S040`; its
   log says `built without Copper and Code Link: no BLE input (CCLINK_DIR=none)`, and the image
   froze nothing of the Link:
   `grep -c 'blehid/\|cclink/' .work/esp32/micropython/ports/esp32/build-ESP32_4848S040/frozen_content.c`

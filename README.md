@@ -1,34 +1,33 @@
 # copper-and-code-mcu-boards
 
 **Status:** the latest release is
-[v0.1.15](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.15)
-(2026-12-14). Its firmware is built from the same sources as v0.1.14, and no v0.1.15 image was
-tried on a board; what changed is the examples and the home: the games are renamed Bricks,
-Paddles and Repeat, and the home button is easier to reach. The three games ran on 2026-12-14 on the STM32H7_CORE V1.0 and V1.3, the ESP32-4848S040
-and the RP2350-Touch-LCD-4 at 480x480, on the v0.1.14 firmware (on the V1.3 a V13LINK build of it) ([log](docs/log/games-generic-names-2026-12-14.txt)).
+[v0.1.16](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.16)
+(2026-12-19): a new board, the JC1060P470C-I-W-Y with an ESP32-P4, and for every board the
+correction of a memory fault of MicroPython 1.29.0. The images of four boards ran before the
+tag, and came out the same byte for byte when built from it.
 What was tried on a board, from the logs:
 
-- **STM32H7_CORE V1.3:** the v0.1.14 image tried on 2026-12-11: board checks with the SD card,
-  soft resets, LVGL and the GC, the panel at 58.00 fps, the sound calls
-  ([log](docs/log/v13-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak
-  ran the same day on a build of main at 3c433cd, not on the release image
-  ([log](docs/log/v13-3c433cd-2026-12-11.txt)).
-- **STM32H7_CORE V1.0:** the v0.1.14 image tried on 2026-12-11: board checks, soft resets, LVGL
-  and the GC, the panel at 57.98 fps, the sound calls with no amplifier
-  ([log](docs/log/v10-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak on
-  the build of main at 3c433cd ([log](docs/log/v10-3c433cd-2026-12-11.txt)).
-- **ESP32-4848S040:** the v0.1.14 image tried on 2026-12-11: the panel at 42.20 fps, speed,
-  touch, sound, a 15 min soak ([log](docs/log/esp32-v0.1.14-2026-12-11.txt)).
-- **Waveshare RP2350-Touch-LCD-4:** the v0.1.14 image tried on 2026-12-11, at 480x480: board
-  checks, LVGL, the panel at 57.80 fps, speed, taps, a 15 min soak
-  ([log](docs/log/rp2350-v0.1.14-2026-12-11.txt)). At 240x240, the board as Waveshare sells it,
-  v0.1.14 not tried. Last tried at 240x240 on 2026-11-20, on LVGL 9.5: the v0.1.8 image started
-  ([log](docs/log/rp2350-flash-v0.1.8.txt)) and a development build (b20bb72) ran the panel at
-  57.80 fps and the Ctrl-C checks ([log](docs/log/rp2350-nopsram-b20bb72-2026-11-20.txt)); the
-  1 h soak at 240x240 is of 2026-11-10 ([log](docs/log/rp2350-soak-opl.txt)).
-- **DEV190806042:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+- **JC1060P470C-I-W-Y:** the v0.1.16 image: the panel at 60.8 fps, speed, camera, Ethernet, a
+  15 min soak, sound and microphone on their numbers ([log](docs/log/jc1060p470-2026-12-19-pr14-review.md)). Touch by
+  finger, sound and microphone heard on the build before it, the same day ([log](docs/log/jc1060p470-2026-12-18-power.md)).
+- **ESP32-4848S040:** the v0.1.16 image: the panel at 42.20 fps, speed, a 15 min soak
+  ([log](docs/log/jc1060p470-2026-12-19-pr14-review.md)). Touch by finger, Wi-Fi and the sound heard on a
+  build of 2026-12-18 ([log](docs/log/esp32-4848s040-2026-12-18.md)).
+- **STM32H7_CORE V1.3:** the v0.1.16 image: board checks with the SD card, soft resets, LVGL and
+  the GC, the panel at 58.00 fps, speed, touch, a 15 min soak
+  ([log](docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md)). The sound calls on v0.1.14
+  ([log](docs/log/v13-v0.1.14-2026-12-11.txt)).
+- **Waveshare RP2350-Touch-LCD-4:** the v0.1.16 image, at 480x480: board checks, LVGL, the panel
+  at 57.80 fps, touch, a 15 min soak ([log](docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md)). At 240x240, the
+  board as Waveshare sells it, not tried since 2026-11-20, on LVGL 9.5
+  ([log](docs/log/rp2350-nopsram-b20bb72-2026-11-20.txt)).
+- **STM32H7_CORE V1.0:** v0.1.16 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
+  soft resets, LVGL and the GC, the panel at 57.98 fps, the sound calls with no amplifier
+  ([log](docs/log/v10-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak on the
+  build of main at 3c433cd ([log](docs/log/v10-3c433cd-2026-12-11.txt)).
+- **DEV190806042:** v0.1.16 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt)).
-- **FK743M5-XIH6:** v0.1.14 not tried. Last tried on 2026-11-20 with a development build on
+- **FK743M5-XIH6:** v0.1.16 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt)).
 
 How this project was built, by whom and with which limits: [docs/how-it-was-built.md](docs/how-it-was-built.md).
@@ -81,15 +80,15 @@ same on every board: [docs/display-driver.md](docs/display-driver.md).
 
 Beyond the [examples](examples/README.md): a Linux-like [shell](examples/shell/) on the screen,
 with `vi` and `edit`, and a [home](examples/home/README.md) that starts the shell and a touch
-menu of apps (ESP32-4848S040, STM32H7_CORE).
+menu of apps (ESP32-4848S040, JC1060P470C-I-W-Y, STM32H7_CORE).
 
 | Board | MCU | Display | State |
 |---|---|---|---|
-| [Waveshare RP2350-Touch-LCD-4](boards/rp2/WAVESHARE_RP2350_TOUCH_LCD_4/README.md) | RP2350B | 4" 480x480 RGB (ST7701S), GT911 touch | works, tested on hardware. Two resolutions, chosen at boot: **240x240** (shown as 2x2 pixels) as Waveshare ships it; **480x480** with an 8 MB QSPI PSRAM (APS6404L) soldered on the empty U9 footprint (since v0.1.8). On v0.1.14 at 480x480: 57.80 fps, touch, 15 min soak. At 240x240: 57.73 fps and a 1 h soak on 2026-11-10, on omnipython-lvgl c34fbee (LVGL 9.5) |
-| [STM32H7_CORE V1.3](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58.00 fps and SD card on v0.1.14; touch and a 15 min soak on main at 3c433cd (2026-12-11) |
+| [Waveshare RP2350-Touch-LCD-4](boards/rp2/WAVESHARE_RP2350_TOUCH_LCD_4/README.md) | RP2350B | 4" 480x480 RGB (ST7701S), GT911 touch | works, tested on hardware. Two resolutions, chosen at boot: **240x240** (shown as 2x2 pixels) as Waveshare ships it; **480x480** with an 8 MB QSPI PSRAM (APS6404L) soldered on the empty U9 footprint (since v0.1.8). On v0.1.16 at 480x480: 57.80 fps, touch, 15 min soak. At 240x240: 57.73 fps and a 1 h soak on 2026-11-10, on omnipython-lvgl c34fbee (LVGL 9.5) |
+| [STM32H7_CORE V1.3](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58.00 fps, SD card, touch, a 15 min soak on v0.1.16 (2026-12-19) |
 | [STM32H7_CORE V1.0](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 57.98 fps on v0.1.14; touch and a 15 min soak on main at 3c433cd (2026-12-11) |
-| [ESP32-4848S040](docs/esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB (ST7701), GT911 touch | works, tested on hardware: 42.20 fps, touch, audio, 15 min soak on v0.1.14 (2026-12-11); SD card on v0.1.7 (2026-11-21) |
-| [JC1060P470C-I-W-Y](docs/jc1060p470.md) (Guition) | ESP32-P4 (rev. 3) | 7" 1024x600 MIPI-DSI (JD9165), GT911 touch | **in development, in no release yet**: tested on hardware on 2026-12-16: 60.8 fps, touch, audio (ES8311), microSD, a 15 min soak, Wi-Fi and BLE scans through the ESP32-C6 ([log](docs/log/jc1060p470-2026-12-16.txt)) |
+| [ESP32-4848S040](docs/esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB (ST7701), GT911 touch | works, tested on hardware: 42.20 fps, a 15 min soak on v0.1.16 (2026-12-19); touch and audio on a build of 2026-12-18; SD card on v0.1.7 (2026-11-21) |
+| [JC1060P470C-I-W-Y](docs/jc1060p470.md) (Guition) | ESP32-P4 (rev. 3) | 7" 1024x600 MIPI-DSI (JD9165), GT911 touch | works, tested on hardware, since v0.1.16: 60.8 fps, touch, audio and microphone (ES8311), microSD, Ethernet, Wi-Fi through the ESP32-C6, camera, a 15 min soak (2026-12-19). On the bench one board needed both USB cables at full backlight. Not tested: RS485, the BLE input |
 | [DEV190806042](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware before LVGL 9.6: 58.00 fps on v0.1.8-dirty (2026-11-20); touch and a 15 min soak on v0.1.5-dirty (2026-11-10) |
 | [FK743M5-XIH6](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware before LVGL 9.6: 58.00 fps and SD card on v0.1.8-dirty (2026-11-20); touch on v0.1.5-dirty (2026-11-10), a 15 min soak on v0.1.5-1-g3f8dc1d (2026-11-11) |
 | [STM32F769I-DISCO](boards/stm32/STM32F769_DISCO/) (MB1225B) | STM32F769NI | MB1166 A-02: 4" 800x480 MIPI-DSI (OTM8009A), FT6206 touch | **in development, in no release yet**: tested on hardware, ~60 fps, touch, SD card, Ethernet, audio, `machine` on the Arduino connector |
@@ -119,7 +118,7 @@ next to this repository, or from `CCLINK_DIR`:
   board): without it the image is built with no BLE input, and the build says so.
 
 While that repository is not public, no image of a release holds code of the Link: the
-ESP32-4848S040 images of the releases are built with `CCLINK_DIR=none`, and V13LINK is in no
+ESP32 images of the releases are built with `CCLINK_DIR=none`, and V13LINK is in no
 release ([docs/decisions.md](docs/decisions.md)).
 
 The ESP32 build also patches ESP-IDF's NimBLE in the ESP-IDF checkout, only with
@@ -136,7 +135,8 @@ since v0.1.5 is (`docs/stm32h743.md`, Bench).
 boards/<port>/<BOARD>/   board definitions (BOARD_DIR)
 modules/                 user C modules (rgbpanel: RGB panel scan-out with PIO + DMA;
                          st_ltdc: LTDC and DMA2D on the STM32H743, and MIPI-DSI on the F769;
-                         esp_rgb: RGB panel on the ESP32-S3; esp_dsi: MIPI-DSI on the ESP32-P4)
+                         esp_rgb: RGB panel on the ESP32-S3; esp_dsi: MIPI-DSI on the ESP32-P4;
+                         esp_camera: MIPI-CSI camera on the ESP32-P4)
 python/                  frozen drivers (display_driver.py, gt911.py, ui.py, buzzer.py)
 examples/                small LVGL examples to run with mpremote
 scripts/                 build scripts; UART flasher and script runner (STM32)
@@ -162,10 +162,12 @@ others, which keeps its own license; the MIT license of this repository does not
 - in every image: MicroPython (MIT, with the third-party parts its `LICENSE` lists, such as
   littlefs, FatFs and uzlib), LVGL (MIT, with the libraries and fonts it bundles) and
   omnipython-lvgl (MIT);
-- in the ESP32 image: ESP-IDF (Apache-2.0) and the third-party code it links (FreeRTOS, lwIP,
+- in the ESP32 images: ESP-IDF (Apache-2.0) and the third-party code it links (FreeRTOS, lwIP,
   Mbed TLS, wpa_supplicant, newlib, NimBLE and others, see ESP-IDF's `COPYRIGHT.rst`), and
-  Espressif's Wi-Fi, PHY and Bluetooth libraries (Apache-2.0); HomeDing's ST7701 init sequence
-  (BSD-3-Clause, [LICENSE-HomeDing.txt](modules/esp_rgb/LICENSE-HomeDing.txt));
+  Espressif's Wi-Fi, PHY and Bluetooth libraries (Apache-2.0); in the
+  ESP32-4848S040's, HomeDing's ST7701 init sequence (BSD-3-Clause,
+  [LICENSE-HomeDing.txt](modules/esp_rgb/LICENSE-HomeDing.txt)); in the JC1060P470's, the JD9165
+  init sequence and the OV02C10 camera driver, Espressif's code (Apache-2.0);
 - in the STM32 images: STMicroelectronics' HAL and CMSIS (BSD-3-Clause), Arm's CMSIS-Core
   (Apache-2.0), and STMicroelectronics' USB device library in MicroPython's `ports/stm32/usbdev`,
   under the MCD-ST Liberty SW License Agreement V2 (SLA0044), which lets it run only on
