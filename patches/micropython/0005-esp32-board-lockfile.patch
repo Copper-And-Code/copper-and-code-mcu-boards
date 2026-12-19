@@ -1,0 +1,39 @@
+esp32: a board may name its own component lockfile
+
+The JC1060P470 adds managed components (the camera's esp_cam_sensor and esp_sccb_intf):
+with the port's lockfiles/dependencies.lock.esp32p4 the component manager rewrites it, and the
+clone is no longer HEAD + patches. MICROPY_BOARD_LOCKFILE (set in mpconfigboard.cmake) points
+the component manager at the board's own lockfile, kept in this repository; the git check of
+the port's lockfile is skipped for it. Boards that do not set it are unchanged.
+
+Copper and Code (mcu-boards), local patch, not sent upstream.
+
+--- a/ports/esp32/CMakeLists.txt
++++ b/ports/esp32/CMakeLists.txt
+@@ -63,7 +63,12 @@ set(SDKCONFIG_DEFAULTS ${CMAKE_BINARY_DIR}/sdkconfig.combined)
+ include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+ 
+ # Generate individual dependencies.lock files based on chip target
+-set(LOCKFILE_PATH lockfiles/dependencies.lock.${IDF_TARGET})
++# (or the board's own, MICROPY_BOARD_LOCKFILE, for a board with more managed components)
++if(MICROPY_BOARD_LOCKFILE)
++    set(LOCKFILE_PATH ${MICROPY_BOARD_LOCKFILE})
++else()
++    set(LOCKFILE_PATH lockfiles/dependencies.lock.${IDF_TARGET})
++endif()
+ idf_build_set_property(DEPENDENCIES_LOCK ${LOCKFILE_PATH})
+ 
+ # Define the project.
+@@ -71,8 +76,12 @@ project(micropython)
+ 
+ # Check for lockfile changes and either warn or error depending on build type
+ message("Checking lockfile contents...")
++if(MICROPY_BOARD_LOCKFILE)
++    set(RES 0)
++else()
+ execute_process(COMMAND git diff --exit-code ${LOCKFILE_PATH} WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
+     RESULT_VARIABLE RES)
++endif()
+ if (RES)
+     # Maintainer builds (CI or autobuild runs) should fail if this has happened
+     if($ENV{MICROPY_MAINTAINER_BUILD})

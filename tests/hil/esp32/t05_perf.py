@@ -1,4 +1,4 @@
-# Phase 5 on the ESP32-4848S040: LVGL on the panel through display_driver.
+# Phase 5 on the ESP32 boards: LVGL on the panel through display_driver.
 #   scripts/uart_run.py tests/hil/esp32/t05_perf.py --dtr 0 --boot-wait 5 --timeout 60
 #   A. full refresh of 48 themed buttons, and a small label change (lv.refr_now());
 #   B. 10 s of animation: a full-height bar sweeping and a spinner, LVGL refreshes per
@@ -7,10 +7,10 @@
 import gc
 import time
 
-import esp_rgb
 import lvgl as lv
 
 import display_driver
+from display_driver import _panel as panel  # esp_rgb or esp_dsi
 
 W, H = display_driver.WIDTH, display_driver.HEIGHT
 disp = display_driver.disp
@@ -73,10 +73,10 @@ def on_refr(e):
 disp.add_event_cb(on_refr, lv.EVENT.REFR_READY, None)
 lv.screen_load(scr2)
 time.sleep_ms(500)
-r0, f0, t0 = refr[0], esp_rgb.frame_count(), time.ticks_ms()
+r0, f0, t0 = refr[0], panel.frame_count(), time.ticks_ms()
 time.sleep_ms(10000)
 dt = time.ticks_diff(time.ticks_ms(), t0)
-print("animation: LVGL %.1f refreshes/s, panel %.2f fps" % ((refr[0] - r0) * 1000 / dt, (esp_rgb.frame_count() - f0) * 1000 / dt))
+print("animation: LVGL %.1f refreshes/s, panel %.2f fps" % ((refr[0] - r0) * 1000 / dt, (panel.frame_count() - f0) * 1000 / dt))
 gc.collect()
 print("mem_free", gc.mem_free())
 print("RESULT: ok")

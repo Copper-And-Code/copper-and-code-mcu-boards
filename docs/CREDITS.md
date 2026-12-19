@@ -28,6 +28,11 @@
   ESP32-4848S040 panel (`modules/esp_rgb/st7701_init.h`, re-encoded as data, with a
   software reset added and the display not inverted); licence in
   `modules/esp_rgb/LICENSE-HomeDing.txt`. Board pinout from the HomeDing board page.
+- **Espressif** (Apache-2.0) — the JD9165 init sequence of the JC1060P470C-I-W-Y's panel
+  (`modules/esp_dsi/jd9165_init.h`, as data), from `esp32_p4_function_ev_board.c` of
+  Espressif's board support (esp-bsp), as the board's maker (JCZN/Guition) ships it in its
+  ESP-IDF 6.1 demos; the ES8311 set-up of `python/esp32/jc1060_audio.py` (as register writes)
+  follows Espressif's `esp_codec_dev` driver (Apache-2.0).
 - **STMicroelectronics** (BSD 3-Clause) — the OTM8009A panel driver of the
   STM32F769I-DISCO's MB1166 display, `modules/st_ltdc/otm8009a.c` and `.h` from
   `STMicroelectronics/stm32-otm8009a` v1.0.5 (licence in the files' headers; the weak

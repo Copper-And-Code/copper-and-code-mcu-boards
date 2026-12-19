@@ -9,7 +9,8 @@
 #
 # Environment:
 #   WORK_DIR   where the sources live (default: .work/esp32 in this repo)
-#   IDF_PATH   an ESP-IDF checkout at the pinned version, with its tools installed (required)
+#   IDF_PATH   an ESP-IDF checkout at the board's version (IDF_VER below, or the board's
+#              idf_version file), with its tools installed (required)
 #   PATCH_ESP_IDF  1 lets the build apply the patches of patches/esp-nimble/ to that checkout,
 #              in place; without it the build stops if they are not there yet, and says which
 #   CCLINK_DIR the copper-and-code-link repository, for blehid and the BLE pointer (default:
@@ -30,7 +31,7 @@ MPY_REF=v1.29.0
 MPY_SHA=0fd6c573ea815774668bbb16b8e197c8822368b2
 OPL_URL=https://github.com/Copper-And-Code/omnipython-lvgl.git  # the fork of PyDevices/omnipython-lvgl
 OPL_SHA=2e14f26b860c3f8660f2924a470fd683816837a5  # v9.6.3-cac.1: 9.6.3 (LVGL 9.6) with the fix of a NULL from a constructor
-IDF_VER=5.5.2
+IDF_VER=5.5.2  # the default; a board may need another: boards/esp32/<BOARD>/idf_version
 
 log() { printf '\n== %s\n' "$*"; }
 die() { printf 'error: %s\n' "$*" >&2; exit 1; }
@@ -42,6 +43,11 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 BOARD_DIR=$REPO/boards/esp32/$BOARD
 [[ -f $BOARD_DIR/mpconfigboard.cmake ]] || die "no board $BOARD_DIR"
 [[ -z $VARIANT || -f $BOARD_DIR/mpconfigvariant_$VARIANT.cmake ]] || die "no variant $VARIANT of $BOARD"
+# The JC1060P470's ESP32-P4 v3.2 needs ESP-IDF 5.5.3 or later (docs/jc1060p470.md).
+if [[ -f $BOARD_DIR/idf_version ]]; then
+    IDF_VER=$(tr -d '[:space:]' < "$BOARD_DIR/idf_version")
+    [[ $IDF_VER =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "$BOARD_DIR/idf_version: not a version: $IDF_VER"
+fi
 WORK_DIR=$(mkdir -p "${WORK_DIR:-$REPO/.work/esp32}" && cd "${WORK_DIR:-$REPO/.work/esp32}" && pwd)
 JOBS=${JOBS:-$(nproc)}
 # An index that does not answer makes every pip install of ESP-IDF crawl.

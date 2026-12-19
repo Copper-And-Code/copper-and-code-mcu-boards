@@ -62,6 +62,7 @@ nav:
       - Waveshare RP2350-Touch-LCD-4: boards/rp2350-touch-lcd-4.md
       - STM32H743 boards: stm32h743.md
       - ESP32-4848S040: esp32-4848s040.md
+      - JC1060P470C-I-W-Y (ESP32-P4): jc1060p470.md
   - Installing with DFU (STM32): flash-dfu.md
   - The display_driver contract: display-driver.md
   - Examples: examples.md

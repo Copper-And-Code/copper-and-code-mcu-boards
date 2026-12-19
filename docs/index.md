@@ -69,6 +69,7 @@ What was tried on a board, from the logs:
 | [DEV190806042](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.14 not tried |
 | [FK743M5-XIH6](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.14 not tried |
 | [ESP32-4848S040](esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB, touch | works, 42 fps and audio on v0.1.14; SD card on v0.1.7 |
+| [JC1060P470C-I-W-Y](jc1060p470.md) | ESP32-P4 | 7" 1024x600 MIPI-DSI, touch | in development, in no release yet: 60.8 fps, touch, audio, microSD tested |
 | STM32F769I-DISCO | STM32F769NI | 4" 800x480 MIPI-DSI, touch | in development, in no release yet |
 
 ## Start

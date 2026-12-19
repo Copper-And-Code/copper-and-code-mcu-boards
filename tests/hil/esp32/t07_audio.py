@@ -1,8 +1,9 @@
-# Speaker on the ESP32-4848S040: audio.py with LVGL animating.
+# Speaker on the ESP32 boards: audio.py with LVGL animating.
 #   scripts/uart_run.py tests/hil/esp32/t07_audio.py --dtr 0 --boot-wait 5 --timeout 40
 # Not on a board with the relays fitted: see audio.py.
 # Listen, in order: a short beep; 1 s low (mono file); 1 s an octave higher (stereo file);
 # 1 s low and quieter, cut after 0.5 s; three short beeps.
+# Watch: a white bar sweeping on a dark screen, all the time.
 import math
 import os
 import struct
@@ -34,8 +35,12 @@ def wav(path, channels, period, seconds):
 
 
 scr = lv.obj()
-bar = lv.obj(scr)
+scr.set_style_bg_color(lv.color_hex(0x101820), 0)
+bar = lv.obj(scr)  # as in t05_soak: with the theme's colours it is white on nearly white
 bar.set_size(16, H)
+bar.set_style_bg_color(lv.color_hex(0xFFFFFF), 0)
+bar.set_style_border_width(0, 0)
+bar.set_style_radius(0, 0)
 a = lv.anim_t()
 a.init()
 a.set_var(bar)

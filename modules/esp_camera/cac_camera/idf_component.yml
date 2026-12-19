@@ -1,0 +1,8 @@
+# The camera of the JC1060P470C-I-W-Y (an OmniVision OV02C10 on MIPI-CSI): Espressif's sensor
+# drivers (Apache-2.0, sources only). The CSI controller and the ISP are ESP-IDF's own drivers;
+# esp_video, esp_ipa and esp_h264 (with binary libraries) are not used.
+dependencies:
+  idf:
+    version: ">=5.5.2"
+  espressif/esp_cam_sensor: "2.7.0"
+  espressif/esp_sccb_intf: "1.1.0"

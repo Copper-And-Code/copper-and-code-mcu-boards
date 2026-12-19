@@ -1,4 +1,4 @@
-# Timings of the RGB panels used with the STM32H743 boards, for st_ltdc.init().
+# Timings of the panels, for st_ltdc.init() (STM32), esp_rgb.init() and esp_dsi.init() (ESP32).
 #
 #   import st_ltdc, panels
 #   st_ltdc.init(**panels.get("IPS1024x600"))
@@ -55,6 +55,27 @@ PANELS = {
         "vfp": 10,
         "polarity": 12,  # DE active high, data on the falling edge
         "pclk_hz": 12_000_000,
+    },
+    # 7" JD9165 1024x600 of the JC1060P470C-I-W-Y, on 2 MIPI-DSI lanes (esp_dsi): total
+    # 1241 x 635, 60.9 Hz at 48 MHz, the line (25.85 us) and frame of the maker's board support.
+    # The maker asks for 52 MHz and 750 Mbit/s with front porch 160 on ESP-IDF 6.1, which divides
+    # the clock with rounding and corrects the line length (48 MHz, front porch 57 in effect).
+    # ESP-IDF 5.5.2 does neither: 52 MHz became 240 / 4 = 60 and the DSI host's line, truncated,
+    # ended a lane clock early, so the image slid line by line (5.5.5, the board's version now,
+    # rounds like 6.1). Here every ratio is whole, the same timing on all: 48 MHz
+    # is 240 / 5, 768 Mbit/s is 40 MHz x 96 / 5, and 768 / 48 / 8 = 2 lane clocks per pixel.
+    "JD9165_JC1060P470": {
+        "width": 1024,
+        "height": 600,
+        "hsync": 24,
+        "hbp": 136,
+        "hfp": 57,
+        "vsync": 2,
+        "vbp": 21,
+        "vfp": 12,
+        "pclk_hz": 48_000_000,
+        "lanes": 2,
+        "lane_mbps": 768,
     },
     # 4.3" RGB043M2 800x480: total 884 x 510, 110.9 Hz at 50 MHz.
     "RGB043M2": {

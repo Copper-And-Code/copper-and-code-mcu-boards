@@ -31,7 +31,9 @@ import display_driver
 
 W, H = display_driver.WIDTH, display_driver.HEIGHT
 FILES = ("/sd/weather.json", "/weather.json")
-SD_PINS = {"slot": 2, "sck": 48, "miso": 41, "mosi": 47, "cs": 42, "freq": 10_000_000}
+SD_PINS = {"slot": 2, "sck": 48, "miso": 41, "mosi": 47, "cs": 42, "freq": 10_000_000}  # ESP32-4848S040
+if "ESP32-P4" in os.uname().machine:  # JC1060P470C-I-W-Y: SDMMC slot 0
+    SD_PINS = {"slot": 0, "width": 4}
 RETRY_S = 60  # after a failed update
 MIN_BRIGHT = 35  # percent: below this, the panel can no longer be read
 

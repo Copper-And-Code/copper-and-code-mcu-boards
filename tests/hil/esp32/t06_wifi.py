@@ -1,4 +1,4 @@
-# WiFi on the ESP32-4848S040 with LVGL animating: does the network cost frames?
+# WiFi on the ESP32 boards with LVGL animating: does the network cost frames?
 #   scripts/uart_run.py wifi_cfg.py tests/hil/esp32/t06_wifi.py --dtr 0 --boot-wait 5 \
 #       --timeout 180 | tests/hil/tcp_source.py
 # The board listens and the PC connects when it prints LISTEN: a firewall on the PC lets
@@ -16,11 +16,11 @@ import socket
 import time
 
 import esp32
-import esp_rgb
 import lvgl as lv
 import network
 
 import display_driver
+from display_driver import _panel as panel  # esp_rgb or esp_dsi
 
 PORT = 5201
 SECONDS = 10
@@ -70,7 +70,7 @@ def phase(name, work=None):
     gc.collect()
     time.sleep_ms(200)
     stats[2] = 0
-    r0, f0, t0 = stats[0], esp_rgb.frame_count(), time.ticks_ms()
+    r0, f0, t0 = stats[0], panel.frame_count(), time.ticks_ms()
     extra = work() if work else time.sleep_ms(SECONDS * 1000)
     dt = time.ticks_diff(time.ticks_ms(), t0)
     print(
@@ -78,7 +78,7 @@ def phase(name, work=None):
         % (
             name,
             (stats[0] - r0) * 1000 / dt,
-            (esp_rgb.frame_count() - f0) * 1000 / dt,
+            (panel.frame_count() - f0) * 1000 / dt,
             stats[2],
             heap() // 1024,
             extra or "",

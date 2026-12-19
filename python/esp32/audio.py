@@ -1,4 +1,4 @@
-# Speaker of the ESP32-4848S040: beeps and WAV files, in the background.
+# Speaker of the ESP32 boards: beeps and WAV files, in the background.
 #
 #   import audio
 #   audio.beep()                     # 880 Hz, 100 ms
@@ -8,10 +8,15 @@
 #   audio.playing()
 #   audio.finish()                   # stop feeding: what is buffered still plays
 #   audio.stop()                     # silence now
+#   audio.record("/rec.wav", 3000)   # JC1060P470C-I-W-Y: 3 s from the microphone, 16 kHz mono
 #
-# NS4168 on I2S: BCLK GPIO 1, LRCLK GPIO 2, DIN GPIO 40. These are also the relay pins: do not
-# use this module on a board with the relays fitted. The amplifier plays one channel, so a
-# stereo file loses the other one; mono goes to both.
+# ESP32-4848S040: NS4168 on I2S: BCLK GPIO 1, LRCLK GPIO 2, DIN GPIO 40. These are also the
+# relay pins: do not use this module on a board with the relays fitted. The amplifier plays one
+# channel, so a stereo file loses the other one; mono goes to both.
+#
+# JC1060P470C-I-W-Y: an ES8311 codec, and a microphone on it. Their code is jc1060_audio.py,
+# frozen only in that board's firmware: where it is, the sound goes through the codec and
+# record() works.
 #
 # A sound comes out about 150 ms after the call, the time to cross the buffers.
 #
@@ -22,7 +27,13 @@ import struct
 
 from machine import I2S, Pin
 
-SCK, WS, SD = 1, 2, 40
+try:
+    import jc1060_audio as _codec  # the codec and the microphone of the JC1060P470C-I-W-Y
+
+    SCK, WS, SD = _codec.SCK, _codec.WS, _codec.SD
+except ImportError:
+    _codec = None
+    SCK, WS, SD = 1, 2, 40
 RATE = 22050
 BLOCK = 4096
 IBUF = 8192
@@ -38,11 +49,14 @@ _left = 0
 _atten = 0
 _tail = 0
 
+
 def _start(rate, channels, atten):
     global _i2s, _buf, _view, _atten, _tail
     stop()
     fmt = I2S.MONO if channels == 1 else I2S.STEREO
     _i2s = I2S(0, sck=Pin(SCK), ws=Pin(WS), sd=Pin(SD), mode=I2S.TX, bits=16, format=fmt, rate=rate, ibuf=IBUF)
+    if _codec:
+        _codec.setup(rate)  # once BCLK runs: it is the codec's clock
     _buf = bytearray(BLOCK)
     _view = memoryview(_buf)
     _atten = atten
@@ -77,6 +91,8 @@ def stop():
     global _i2s, _file, _buf, _view
     i2s, f = _i2s, _file
     _i2s = _file = _buf = _view = None
+    if _codec:
+        _codec.mute()
     if i2s:
         i2s.deinit()
     if f:
@@ -150,3 +166,13 @@ def play(path, atten=0):
         raise
     _file, _left = f, size
     _feed()
+
+
+def record(path, ms, rate=16000):
+    """JC1060P470C-I-W-Y: record ms milliseconds from the microphone into a WAV file (16 bit,
+    mono) and return the number of bytes of samples. Blocks while it records; a sound that is
+    playing stops."""
+    if not _codec:
+        raise OSError("no microphone on this board")
+    stop()
+    return _codec.record(path, ms, rate)

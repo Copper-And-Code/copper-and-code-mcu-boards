@@ -45,6 +45,11 @@ class GT911:
         # Command 0 = report coordinates. On this board the register reads 0xFF
         # after reset and the controller reports no touches until it is written.
         self.i2c.writeto_mem(self.addr, REG_COMMAND, b"\x00", addrsize=16)
+        # A frame left by the program before, which stopped reading with a finger down: the
+        # controller holds it until it is cleared, and where nothing resets the controller
+        # (RST not wired) the first read() would give it as a touch that nobody made. A finger
+        # that is down now is reported again in the next frame.
+        self.i2c.writeto_mem(self.addr, REG_STATUS, self._zero, addrsize=16)
 
     def reset(self):
         # INT low while RST rises: address 0x5D. Then release INT (input).

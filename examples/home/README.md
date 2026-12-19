@@ -89,11 +89,18 @@ the home and the games of `examples/` speak English or Italian with it. An app g
 
 ## How it starts an app
 
-The app's path goes to `/home.next` in the flash, then `machine.reset()`; at the next start
-`home.py` finds it, deletes it and runs the app. `machine.soft_reset()` cannot be used: it works only
-from the program's top level, and the tap arrives in an LVGL callback while the shell waits for a
-key. A reset also gives every app a clean heap: the Studio's apps share module names (`ui`,
-`app_events`) and could not run one after the other in the same session.
+The app's path goes to `/home.next` in the flash, then the board resets; at the next start
+`home.py` finds it, deletes it and runs the app. A reset gives every app a clean heap: the Studio's
+apps share module names (`ui`, `app_events`) and could not run one after the other in the same
+session.
+
+The reset is a soft one when it can be. After an app or the menu is up, `main.py` waits in
+`home.wait()`; a tap only asks for the next program, and `wait()` calls `machine.soft_reset()`. That
+works only from the program's top level, not from the LVGL callback where the tap arrives. A soft
+reset keeps the network connected: on the JC1060P470C-I-W-Y a switch takes about 3 s instead of
+about 19, the time ESP-Hosted takes to reset the ESP32-C6 and the WiFi to connect again. Where
+nothing waits, under the shell, in an app with a loop of its own or after a Ctrl-C, the tap calls
+`machine.reset()`.
 
 Thonny, `mpremote` and the Studio take the board as usual: two Ctrl-C on an empty line leave the
 shell, and after a soft reset from the raw REPL `main.py` does not run.
