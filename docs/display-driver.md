@@ -60,16 +60,25 @@ as the contract says, and the code below costs nothing on them.
 
 - **A jump inside the `try` of `_task`, the service.** A Ctrl-C raised there lands in the
   driver's `except`.
-- **No jump where that `except` no longer holds** (STM32 and RP2350, periodic timers). The
+- **No jump where that `except` no longer holds.** The
   end of a `try` is a jump, and so is the comparison of an `except` with a name: a Ctrl-C
   pending there is raised outside, printed and lost. So `_task` and `_resume` leave their
   `try` with `return`, which is not a jump, and `_tick`, the timer callback, has none at all: a
   Ctrl-C pending in it stays pending and reaches the program by itself. Up to v0.1.16 `_tick`
   lost it when the schedule queue was full (`except RuntimeError`), as after a long wait
-  without jumps, such as compiling a program.
+  without jumps, such as compiling a program. On the ESP32 the `finally` of `_task` arms the one
+  shot timer again and has no `if`: up to v0.1.16 it had one, and a Ctrl-C in that instant would
+  also have stopped the screen (shown on the PC only, by a Ctrl-C after each instruction).
 - **The `KeyboardInterrupt` goes back to the program.** The driver schedules it again
   with `micropython.schedule(micropython.kbd_intr, None)`, which is documented MicroPython
   and needs `MICROPY_SCHEDULER_STATIC_NODES`, on in all three ports.
+- **A watch on the ESP32's one shot timer.** `machine.Timer` drops its callback when MicroPython's
+  schedule queue (8 places) is full, and the one shot timer is armed again only by that callback: up to
+  v0.1.16 the screen then stopped until `stop()` and `start()`, with no Ctrl-C needed (during a
+  compilation of 0.2 s: with three timers of 1 ms of the application 7 times in 10, with one just after
+  a Ctrl-C 10 in 10, with one alone never). A second timer, virtual and periodic
+  (`WATCH_MS`, 500 ms), arms it again: the screen stops for 1 s at most. The hardware timers stay free,
+  the frame rate is the same.
 - **Then a pause of `HOLD_MS` (30 ms).** Any service run scheduled right behind would get
   the exception again, so the driver waits before serving LVGL again:
   - on the ESP32, the next one shot run is armed after `HOLD_MS`;
@@ -133,11 +142,15 @@ on the screen.
 - `tests/host/test_driver_ctrlc.py` runs the real RP2350 driver on the unix port, with
   `rgbpanel`, `machine.Timer`, the touch and `micropython.schedule` stubbed. It checks the
   hand-on and the pause, the resume, `stop()` and `start()` during the pause, a Ctrl-C
-  while resuming, and the schedule queue full in `_tick`. The STM32 driver has the same code. The ESP32 one is
-  checked only on the board.
-- `tests/host/test_driver_pending.py` puts a pending Ctrl-C at the end of each callback. It
+  while resuming, and the schedule queue full in `_tick`. The STM32 driver has the same code.
+  The ESP32 one is not in this test.
+- `tests/host/test_driver_pending.py` puts a pending Ctrl-C at the end of each callback, of the RP2350
+  driver and of the ESP32 one, whose timer has to be armed again too. It
   needs a unix port built with `MICROPY_SCHEDULER_STATIC_NODES`, and says so otherwise.
 - `tests/hil/t11_ctrlc_queue_full.py` makes the case of the full queue on a board, by itself: 0 of
   100 reach the program on the RP2350 with the firmware of 2026-12-19, 100 of 100 with the change
   (`docs/log/driver-ctrlc-2026-12-22.md`).
+- `tests/hil/t12_ctrlc_task_end.py` puts one at the end of `_task` on a board, by itself, and on the
+  ESP32 checks that the timer is armed again.
+- `tests/hil/t13_queue_full_screen.py` fills the queue on a board and checks that the screen goes on.
 - `tests/hil/t10_ctrlc_probe.py` is the regression test for the Ctrl-C behaviour above.

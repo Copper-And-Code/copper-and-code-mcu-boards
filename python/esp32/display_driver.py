@@ -33,6 +33,7 @@ PERIOD_MS = 5
 # After a Ctrl-C handed on to the program, the next service run waits this long, so
 # that the scheduler run that raises it has no service run queued behind it.
 HOLD_MS = 30
+WATCH_MS = 500  # how often _watch looks whether the service still runs
 # LVGL's display refresh period. The binding's lv_conf.h has 33 ms (30 Hz at
 # most); the panels run at about 58 Hz, and the flush no longer blocks for the
 # vertical blanking, so animations can follow the panel.
@@ -108,6 +109,8 @@ except Exception as e:  # never stops the display
     print("display_driver: no mouse:", repr(e))
 
 _timer = None
+_watcher = None
+_served = True  # _task ran since the last _watch
 _backlight = PWM(Pin(BACKLIGHT_PIN), freq=BACKLIGHT_HZ, duty_u16=0)
 _percent = 0
 
@@ -121,19 +124,39 @@ _percent = 0
 # it again. A Ctrl-C that lands in the touch read callback is kept by gt911 and handed
 # on here in the same way. One that lands in a Python callback of the application is
 # printed by LVGL and lost (measured: docs/log/ctrlc-probe-*).
+# After that `if` there must be no jump: a Ctrl-C raised there is lost, and in the finally
+# the timer is not armed either: the screen stops. The end of a try is a jump, `return` is
+# none; so is an `if`, and the finally picks its function by index instead.
 def _task(_):
+    global _served
+    _served = True
     delay = PERIOD_MS
     try:
         lv.timer_handler()
         if touch is not None and touch.interrupted:
             touch.interrupted = False
             raise KeyboardInterrupt
+        return
     except KeyboardInterrupt:
         micropython.schedule(micropython.kbd_intr, None)
         delay = HOLD_MS
+        return
     finally:
-        if _timer is not None:
-            _arm(delay)
+        (_arm, _stopped)[_timer is None](delay)
+
+
+def _stopped(period):
+    return  # stop() came, or nothing to do: the timer is not armed
+
+
+# machine.Timer drops its callback when MicroPython's schedule queue is full, and a one shot timer
+# armed only by that callback never fires again: the screen stopped (during a compilation, with
+# three timers of 1 ms of the application, or with one just after a Ctrl-C). This periodic one
+# arms it again, after WATCH_MS to twice that. No jump in here either, for a pending Ctrl-C.
+def _watch(_):
+    global _served
+    late, _served = not _served, False
+    (_stopped, _arm)[late & (_timer is not None)](PERIOD_MS)
 
 
 # One shot, armed again when the work is done, not a periodic timer: with a periodic one, each
@@ -157,16 +180,20 @@ def backlight(percent=None):
 
 def start():
     """Serve LVGL in the background every PERIOD_MS. Does nothing if it already does."""
-    global _timer
+    global _timer, _watcher
     if _timer is None:
         _timer = Timer(TIMER_ID)
         _arm()
+        # A virtual timer (-1): the hardware ones stay for the applications.
+        _watcher = Timer(-1, period=WATCH_MS, mode=Timer.PERIODIC, callback=_watch)
 
 
 def stop():
     """Stop serving LVGL; the screen keeps the last image. Does nothing if stopped."""
-    global _timer
+    global _timer, _watcher
     if _timer is not None:
+        _watcher.deinit()
+        _watcher = None
         _timer.deinit()
         _timer = None
 
