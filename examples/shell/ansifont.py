@@ -1,4 +1,6 @@
-# The 8x16 font of ansiterm.py: ASCII 32-126, 16 bytes a glyph, top row first, high bit left.
+# The 8x16 font of ansiterm.py: ASCII 32-126, a blank glyph for 127, then the frame characters
+# of EXTRA, 16 bytes a glyph, top row first, high bit left: the glyph of cell code c is at
+# (c - 32) * 16, and character i of EXTRA has the code 128 + i.
 #
 # Copyright (C) 2020 Dimitar Toshkov Zhekov,
 # with Reserved Font Name "Terminus Font".
@@ -6,8 +8,12 @@
 # This Font Software is licensed under the SIL Open Font License, Version 1.1: see OFL.txt
 # next to this file. This file, and only this one, is not under the MIT license of the repo.
 #
-# Modified Version: the ASCII part of Lat15-Terminus16 from console-setup, as Python data.
+# Modified Version: the ASCII part of Lat15-Terminus16 from console-setup and the characters
+# of EXTRA from ter-u16n.bdf of Terminus 4.48 (Copyright (C) 2019 Dimitar Toshkov Zhekov, same
+# license), as Python data. Written by scripts/make_ansifont.py.
 import binascii
+
+EXTRA = "─│┌┐└┘├┤┬┴┼═║╔╗╚╝╠╣╦╩╬╟╢╤╧█▀▄▌▐░▒▓▲▼◀▶↑↓·✓■•"
 
 FONT = binascii.a2b_base64(
     "AAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEAAQEAAAAAAAJCQkAAAAAAAAAAAAAAAAAAAkJCR+"
@@ -38,5 +44,18 @@ FONT = binascii.a2b_base64(
     "EBAQEBAOAAAAAAAAAAAAQkJCQkJCPgAAAAAAAAAAAEJCQiQkGBgAAAAAAAAAAACCgpKSkpJ8"
     "AAAAAAAAAAAAQkIkGCRCQgAAAAAAAAAAAEJCQkJCQj4CAjwAAAAAAAB+BAgQIEB+AAAAAAAA"
     "DBAQECAQEBAQDAAAAAAAABAQEBAQEBAQEBAAAAAAAAAwCAgIBAgICAgwAAAAAAAAAAAAAGKS"
-    "jAAAAAAAAAA="
+    "jAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAABAQEBAQEBAQEBAQEBAQ"
+    "EBAAAAAAAAAAHxAQEBAQEBAQAAAAAAAAAPAQEBAQEBAQEBAQEBAQEBAfAAAAAAAAAAAQEBAQ"
+    "EBAQ8AAAAAAAAAAAEBAQEBAQEB8QEBAQEBAQEBAQEBAQEBDwEBAQEBAQEBAAAAAAAAAA/xAQ"
+    "EBAQEBAQEBAQEBAQEP8AAAAAAAAAABAQEBAQEBD/EBAQEBAQEBAAAAAAAAD/AP8AAAAAAAAA"
+    "KCgoKCgoKCgoKCgoKCgoKAAAAAAAAD8gLygoKCgoKCgAAAAAAAD4COgoKCgoKCgoKCgoKCgo"
+    "LyA/AAAAAAAAACgoKCgoKOgI+AAAAAAAAAAoKCgoKCgvIC8oKCgoKCgoKCgoKCgo6AjoKCgo"
+    "KCgoKAAAAAAAAP8A7ygoKCgoKCgoKCgoKCjvAP8AAAAAAAAAKCgoKCgo7wDvKCgoKCgoKCgo"
+    "KCgoKCgvKCgoKCgoKCgoKCgoKCgo6CgoKCgoKCgoAAAAAAAA/wD/EBAQEBAQEBAQEBAQEP8A"
+    "/wAAAAAAAAD///////////////////////////////8AAAAAAAAAAAAAAAAAAAAA////////"
+    "///w8PDw8PDw8PDw8PDw8PDwDw8PDw8PDw8PDw8PDw8PD4giiCKIIogiiCKIIogiiCKqVapV"
+    "qlWqVapVqlWqVapV7rvuu+677rvuu+677rvuuwAAAAAQEDg4fHz+/gAAAAAAAAAA/v58fDg4"
+    "EBAAAAAAAAAAAAMPP/8/DwMAAAAAAAAAAADA8Pz//PDAAAAAAAAAABA4VBAQEBAQEBAAAAAA"
+    "AAAQEBAQEBAQVDgQAAAAAAAAAAAAAAAQEAAAAAAAAAAAAAICBASIiFBQICAAAAAAAAAAAAA8"
+    "PDw8PDwAAAAAAAAAAAAAABg8PBgAAAAAAAA="
 )

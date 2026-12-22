@@ -20,11 +20,15 @@
 #
 # `help` lists the commands. Files are for real: `rm -r` asks nothing, as on Linux.
 #
-# Other programs: a word that is not a command runs <word>.py from /bin or /sd/bin, or
-# the file itself if it is a path or ends in .py, with `__name__ == "__main__"` and the
-# arguments in sys.argv:
+# Other programs: a word that is not a command runs <word>.py or <word>.mpy from /bin or
+# /sd/bin (the .py first, in each folder, as MicroPython's import does), or the file itself
+# if it is a path or ends in .py or .mpy. A .py runs with `__name__ == "__main__"` and the arguments in sys.argv:
 #
 #   edit notes.txt      runs /bin/edit.py with sys.argv == ["/bin/edit.py", "notes.txt"]
+#
+# A .mpy (compiled with mpy-cross: it loads with no compiling on the board, and in less
+# memory) is imported, then its cli(args) is called with the arguments, sys.argv set as for a
+# .py; it is removed from sys.modules afterwards. A .mpy without cli() runs at its import.
 #
 # A program can read single keys with sys.stdin.read(1) and take Ctrl-C as a key with
 # micropython.kbd_intr(-1); sys.exit() or the end of the file returns to the shell, which
@@ -643,13 +647,14 @@ def cmd_clear(args):
 
 
 def find_program(name):
-    if "/" in name or name.endswith(".py"):
+    if "/" in name or name.endswith(".py") or name.endswith(".mpy"):
         path = clean(name)
         return path if stat(path) and not is_dir(path) else None
     for d in PATH:
-        path = "%s/%s.py" % (d, name)
-        if stat(path):
-            return path
+        for ext in (".py", ".mpy"):  # import too takes the .py first
+            path = "%s/%s%s" % (d, name, ext)
+            if stat(path):
+                return path
     return None
 
 
@@ -657,7 +662,10 @@ def programs():
     names = []
     for d in PATH:
         try:
-            names += [n[:-3] for n in os.listdir(d) if n.endswith(".py")]
+            for n in os.listdir(d):
+                n = n[:-4] if n.endswith(".mpy") else n[:-3] if n.endswith(".py") else None
+                if n and n not in names:
+                    names.append(n)
         except OSError:
             pass
     return names
@@ -669,13 +677,40 @@ def checked_print(*args, **kw):
         term.check()  # or a loop of print() would keep every Ctrl-C in the terminal
 
 
+def run_compiled(path, args):
+    """A .mpy: imported from its folder, then cli(args); out of sys.modules afterwards. A
+    module of the same name already imported (edit, by the REPL) is put back. A .py of the
+    same name beside it would be imported instead: MicroPython looks for it first."""
+    folder, name = split(path)
+    name = name[:-4]
+    before = sys.modules.pop(name, None)
+    sys.path.insert(0, folder.rstrip("/") or "/")
+    try:
+        module = __import__(name)
+        if hasattr(module, "cli"):
+            module.print = checked_print
+            module.cli(args)
+    finally:
+        sys.path.pop(0)
+        sys.modules.pop(name, None)
+        if before is not None:
+            sys.modules[name] = before
+
+
 def run_program(path, args):
-    with open(path) as f:
-        code = f.read()
+    code = None  # a missing file is the shell's error, as for any command, not a traceback
+    if path.endswith(".mpy"):
+        os.stat(path)
+    else:
+        with open(path) as f:
+            code = f.read()
     saved = sys.argv[:]
     sys.argv[:] = [path] + args
     try:
-        exec(code, {"__name__": "__main__", "__file__": path, "print": checked_print})
+        if code is None:
+            run_compiled(path, args)
+        else:
+            exec(code, {"__name__": "__main__", "__file__": path, "print": checked_print})
     except SystemExit:
         pass
     except Exception as e:
@@ -687,7 +722,7 @@ def run_program(path, args):
 
 def cmd_python(args):
     if not args:
-        raise Usage("usage: python file.py [arguments] (Ctrl-C stops it)")
+        raise Usage("usage: python file.py|file.mpy [arguments] (Ctrl-C stops it)")
     run_program(clean(args[0]), args[1:])
 
 

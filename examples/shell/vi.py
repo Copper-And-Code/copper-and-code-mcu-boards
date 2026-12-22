@@ -983,5 +983,10 @@ def main(path=None):
         micropython.kbd_intr(3)
 
 
+def cli(args):
+    """The shell's entry point, for vi.mpy: vi [file]."""
+    main(args[0] if args else None)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    cli(sys.argv[1:])

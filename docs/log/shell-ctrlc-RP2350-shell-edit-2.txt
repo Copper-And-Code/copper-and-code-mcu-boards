@@ -1,0 +1,10 @@
+# 2026-12-22 10:59:20 port=/dev/ttyACM2 file=/qlib/shell.py repeat=30 start=None
+# boot:  | [K[1;32mmpy@rp2[0m:[1;34m/qlib[0m$ 
+long    30 Ctrl-C, prompt back in 0.09 s on average, 0.10 s at most, tracebacks 0
+  output 4 traceback: b'Traceback (most recent call last):\r\n  File "display_driver.py", line 122, in _tick\r\nKeyboardInterrupt: \r\n#   >>> shell.main()\r\n#\r\n# Copy shell.py, ansiterm.py and ansifont.py to the board first (in Thonny: Save as >\r\n# MicroPython device), then use a real terminal: PuTTY on Windows, picocom or minicom on Linux. Thonny\'s\r\n# Shell runs it too with `Run`, but it sends whole lines, so arrows, Tab and history are not\r\n# available. Without ansiterm.py it works on the serial port only.\r\n#\r\n#   Keys: left/right, Home/End, Del, up/down (history), Tab (complete), Ctrl-A/E/U/W/L,\r\n#         Ctrl-C (drop the line, or stop a command), Ctrl-D (exit on an empty line)\r\n#         Ctrl-C on an empty line leaves too, so that Thonny and mpremote can take over\r\n#         when the shell starts by itself: once i'
+  FAIL output 4: no prompt after Ctrl-C (b'UNK = 512\r\nPATH = ("/bin", "/sd/bin")  # where the Python programs are\r\nLEAVE_MS = 3000  # two Ctrl-C on an empty line within this time leave the shell\r\nERRORS = {\r\n    1: "Operation not permitted",\r\n')
+  FAIL output: shell did not answer (b'ts.pop()\r\n        elif p and p != ".":\r\n            parts.append(p)\r\n    return "/" + "/".join(parts)\r\n\r\n\r\ndef join(a, b):\r\n    return b if a == "" else (a + b if a.endswith("/") else a + "/" + b)\r\n\r\n')
+output   5 Ctrl-C, prompt back in 1.46 s on average, 5.03 s at most, tracebacks 1
+line    30 Ctrl-C, prompt back in 0.13 s on average, 1.01 s at most, tracebacks 0
+edge    30 Ctrl-C, prompt back in 0.11 s on average, 0.15 s at most, tracebacks 0
+RESULT: FAILED (2 failures)

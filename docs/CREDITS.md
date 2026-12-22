@@ -46,7 +46,9 @@
 ## Font of the terminal
 
 `examples/shell/ansifont.py` is the ASCII part of `Lat15-Terminus16` from Debian's
-console-setup, from [Terminus Font](https://terminus-font.sourceforge.net/), copyright
+console-setup and the frame characters of its `EXTRA` (lines, corners, blocks, arrows) from
+`ter-u16n.bdf` of Terminus 4.48, written by `scripts/make_ansifont.py` with no glyph drawn by
+hand, from [Terminus Font](https://terminus-font.sourceforge.net/), copyright
 Dimitar Toshkov Zhekov, under the SIL Open Font License 1.1 ([OFL.txt](../examples/shell/OFL.txt)):
 that file only, the rest of the repo is MIT. "Terminus Font" is a Reserved Font Name, and
 this is a Modified Version, so `ansifont.py` does not go by that name.

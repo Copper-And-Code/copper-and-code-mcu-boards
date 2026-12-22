@@ -1,0 +1,4 @@
+# 2026-12-22 13:29:49 port=/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 reps=15
+# startup Ctrl-C: a key in the editor 4, stopped the command 26
+# done per case: {'vi-normal': 15, 'vi-insert': 15, 'edit-copy': 15, 'vi-startup': 15, 'edit-startup': 15}
+RESULT: OK
