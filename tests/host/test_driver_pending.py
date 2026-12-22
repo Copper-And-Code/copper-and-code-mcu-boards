@@ -108,4 +108,68 @@ case("_task, at the end of lv.timer_handler()", dd._task)
 dd._resumer, dd.start = Timer(), ctrl_c_and_a_jump
 case("_resume, at the end of start()", dd._resume)
 
+# The ESP32 driver: one shot timer, armed again by _task whatever happens.
+del sys.modules["display_driver"]
+
+
+class OneShot(Timer):
+    armed = 0
+
+    def init(self, period=0, mode=1, callback=None):
+        OneShot.armed += 1
+
+
+machine.Timer = OneShot
+machine.Pin = machine.PWM = machine.SoftI2C = lambda *args, **kw: Any()
+panels = Module()
+panels.get = lambda name: {"width": 480, "height": 480}
+os = Module()
+os.uname = lambda: machine
+machine.machine = "ESP32"
+sys.modules.update({"esp_rgb": Any(), "panels": panels, "os": os})
+sys.path.insert(0, "../../python/esp32")
+import display_driver as dd  # noqa: E402
+
+
+class Touch:
+    @property
+    def interrupted(self):  # the last thing _task looks at
+        real.schedule(real.kbd_intr, None)
+        return False
+
+
+def armed_after(name, callback, expected):
+    OneShot.armed = 0
+    case(name, callback)
+    if OneShot.armed != expected:
+        print("FAIL", name, "timer armed", OneShot.armed)
+        failed.append(name)
+
+
+handed.clear()
+dd.lv = Module()
+dd.lv.timer_handler = ctrl_c
+dd.touch = None
+armed_after("ESP32 _task, at the end of lv.timer_handler()", dd._task, 1)
+dd.lv.timer_handler = lambda: None
+dd.touch = Touch()
+armed_after("ESP32 _task, after the last if", dd._task, 1)
+dd.lv.timer_handler = dd.stop
+armed_after("ESP32 _task, stop() while LVGL is served", dd._task, 0)
+
+# _watch: the callback of the one shot timer was dropped, the schedule queue was full.
+dd.start()
+
+
+def watch(_):
+    ctrl_c()
+    dd._watch(None)
+
+
+dd._served = True
+armed_after("ESP32 _watch, the service runs", watch, 0)
+armed_after("ESP32 _watch, it did not run since the last time", watch, 1)
+dd.stop()
+armed_after("ESP32 _watch, after stop()", watch, 0)
+
 print("RESULT:", "FAILED " + ", ".join(failed) if failed else "OK")
