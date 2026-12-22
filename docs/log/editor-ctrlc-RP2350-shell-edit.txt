@@ -1,0 +1,5 @@
+# 2026-12-22 09:54:29 port=/dev/ttyACM1 reps=15
+  FAIL vi-startup 12 (key): b'Traceback (most recent call last):\r\n  File "display_driver.py", line 122, in _tick\r\nKeyboardInterrupt: \r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/qlib\x1b[0m$ '
+# startup Ctrl-C: a key in the editor 6, stopped the command 24
+# done per case: {'vi-normal': 15, 'vi-insert': 15, 'edit-copy': 15, 'vi-startup': 15, 'edit-startup': 15}
+RESULT: FAILED (1)

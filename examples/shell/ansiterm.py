@@ -13,7 +13,10 @@
 # Sequences: cursor (A B C D E F G H d f s u, ESC 7/8), erase (J K X), insert and delete
 # (L M @ P), scroll region (r, S, T, ESC D/E/M), colours (m: 16 colours, 256 with 38;5 and
 # 48;5, bold, reverse), ?25 cursor, ?7 wrap, ?1049 alternate screen, 5n/6n/c reports.
-# Text is ASCII: anything else is drawn as a "?".
+#
+# Text is ASCII, and the frame characters of ansifont.EXTRA (lines, corners, blocks, arrows)
+# in UTF-8, or with the VT100 line drawing set (ESC ( 0 on, ESC ( B off). Any other
+# character is drawn as one "?". A cell holds one byte: ASCII, or 128 + the index in EXTRA.
 #
 # The font is in ansifont.py, under its own license.
 import io
@@ -25,8 +28,30 @@ import lvgl as lv
 import display_driver
 from ansifont import FONT
 
+try:
+    from ansifont import EXTRA
+except ImportError:  # an ansifont.py from before the frame characters
+    EXTRA = ""
+
 CELL_W, CELL_H = 8, 16
 FG, BG = 7, 0  # default colours, palette indexes
+QUESTION = 63  # what is drawn for a character the font does not have
+
+# The cell code of each frame character: from UTF-8, and from the VT100 line drawing set.
+UNICODE = {ord(ch): 128 + i for i, ch in enumerate(EXTRA)}
+
+
+def _line_drawing():
+    table = bytearray(range(128))
+    table[0x5F] = 32  # blank
+    for c in range(0x60, 0x7F):
+        table[c] = QUESTION  # symbols this font does not have
+    for c, ch in zip("ajklmnqtuvwx~", "▒┘┐┌└┼─├┤┴┬│·"):
+        table[ord(c)] = UNICODE.get(ord(ch), QUESTION)
+    return bytes(table)
+
+
+LINE_DRAWING = _line_drawing()
 
 
 def palette():
@@ -172,6 +197,9 @@ class Terminal(io.IOBase):
         self.alt = None
         self.state = 0
         self.params = ""
+        self.charset = None  # LINE_DRAWING after ESC ( 0
+        self.code = self.need = 0  # the UTF-8 character being read
+        self.designate = 0  # ESC ( or ESC ): which set the next byte names
         self.d0, self.d1 = self.rows, -1
         self.erase(0, self.cols * self.rows)
         self.show_cursor()
@@ -256,7 +284,7 @@ class Terminal(io.IOBase):
         p = self.p
         p[0] = y * CELL_H * self.w + x * CELL_W
         p[1] = self.w
-        p[2] = (c - 32) * CELL_H
+        p[2] = (c - 32) * CELL_H  # 32-126 ASCII, 127 blank, 128 on EXTRA
         p[3] = self.pal[fg]
         p[4] = self.pal[bg]
         _paint(self.fb, FONT, p)
@@ -351,20 +379,39 @@ class Terminal(io.IOBase):
 
     def feed(self, buf):
         self.hide_cursor()
+        charset = self.charset  # a local: this loop runs for every byte
         for c in buf:
             if self.state == 0:
                 if 32 <= c < 127:
-                    self.put(c)
+                    self.put(c if charset is None else charset[c])
                 elif c == 27:
                     self.state = 1
                 elif c >= 0xC0:  # the first byte of a UTF-8 character
-                    self.put(63)
+                    self.state = 5
+                    if c < 0xE0:
+                        self.code, self.need = c & 0x1F, 1
+                    elif c < 0xF0:
+                        self.code, self.need = c & 0x0F, 2
+                    else:
+                        self.code, self.need = c & 0x07, 3
                 elif c < 32:
                     self.control(c)
+            elif self.state == 5:  # the next bytes of a UTF-8 character
+                if c & 0xC0 == 0x80:
+                    self.code = self.code << 6 | c & 0x3F
+                    self.need -= 1
+                    if not self.need:
+                        self.state = 0
+                        self.put(UNICODE.get(self.code, QUESTION))
+                else:  # cut short: one "?", and this byte is read again
+                    self.state = 0
+                    self.put(QUESTION)
+                    self.feed(bytes((c,)))
             elif c == 24 or c == 26:  # CAN, SUB
                 self.state = 0
             elif self.state == 1:
                 self.escape(c)
+                charset = self.charset  # ESC c resets it
             elif self.state == 2:
                 if 0x40 <= c <= 0x7E:
                     self.state = 0
@@ -376,8 +423,10 @@ class Terminal(io.IOBase):
                     self.state = 0
                 elif c == 27:
                     self.state = 1
-            else:  # the character set after ESC ( or ESC )
+            else:  # the character set after ESC ( or ESC ): only G0 is used
                 self.state = 0
+                if self.designate == 0x28:
+                    self.charset = charset = LINE_DRAWING if c == 0x30 else None
 
     def control(self, c):
         self.pending_wrap, wrapping = False, self.pending_wrap
@@ -401,6 +450,7 @@ class Terminal(io.IOBase):
             self.state = 3
         elif c == 0x28 or c == 0x29:  # ( )
             self.state = 4
+            self.designate = c
         elif c == 0x37:  # 7
             self.save()
         elif c == 0x38:  # 8

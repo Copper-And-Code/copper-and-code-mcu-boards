@@ -20,11 +20,34 @@ import sys
 import micropython
 import os
 
+# The keys of the escape sequences, without ESC [ or ESC O: xterm, PuTTY, the Linux console.
 SPECIAL = {
     "A": "up", "B": "down", "C": "right", "D": "left",
-    "H": "home", "F": "end", "1~": "home", "4~": "end",
-    "3~": "del", "5~": "pgup", "6~": "pgdn",
+    "H": "home", "F": "end", "1~": "home", "4~": "end", "7~": "home", "8~": "end",
+    "2~": "ins", "3~": "del", "5~": "pgup", "6~": "pgdn",
+    "P": "f1", "Q": "f2", "R": "f3", "S": "f4",  # ESC O P..S
+    "11~": "f1", "12~": "f2", "13~": "f3", "14~": "f4", "15~": "f5",
+    "17~": "f6", "18~": "f7", "19~": "f8", "20~": "f9", "21~": "f10", "23~": "f11", "24~": "f12",
+    "[A": "f1", "[B": "f2", "[C": "f3", "[D": "f4", "[E": "f5",  # the Linux console
+    # PuTTY sends Shift+F3..F10 as F13..F20 (Shift+F1 and F2 are F11 and F12 there)
+    "25~": "shift-f3", "26~": "shift-f4", "28~": "shift-f5", "29~": "shift-f6",
+    "31~": "shift-f7", "32~": "shift-f8", "33~": "shift-f9", "34~": "shift-f10",
 }
+MODIFIERS = {"2": "shift-", "3": "alt-", "4": "shift-alt-", "5": "ctrl-", "6": "shift-ctrl-",
+             "7": "ctrl-alt-", "8": "shift-ctrl-alt-"}
+
+
+def special(seq):
+    """The name of the key an escape sequence stands for, "" if none. xterm adds the
+    modifiers as a second number: ESC [ 15 ; 2 ~ is Shift+F5, ESC [ 1 ; 5 A is Ctrl+up."""
+    if ";" in seq:
+        parts = seq[:-1].split(";")
+        mod = MODIFIERS.get(parts[-1])
+        if mod is None or len(parts) != 2:
+            return ""
+        name = SPECIAL.get((parts[0] if parts[0] != "1" else "") + seq[-1], "")
+        return mod + name if name else ""
+    return SPECIAL.get(seq, "")
 HELP = (
     (("^S", "Save"), ("^Q", "Quit"), ("^F", "Find"), ("^N", "Next"), ("^R", "Replace")),
     (("^X", "Cut"), ("^C", "Copy"), ("^V", "Paste"), ("^Z", "Undo"), ("^G", "Go to")),
@@ -61,7 +84,12 @@ class Editor:
         self.term = term
         self.cols = term.cols if term else 80
         self.rows = term.rows if term else 24
-        self.height = self.rows - ROWS_AROUND_TEXT
+        # The text area: a rectangle of the screen, rows and columns from 1. edit's own is
+        # under the bar and as wide as the screen; place() moves it (a window of a full-screen program).
+        self.text_top, self.text_left = 2, 1
+        self.width, self.height = self.cols, self.rows - ROWS_AROUND_TEXT
+        self.text_style = ""  # SGR before the text, "" for the terminal's own colours
+        self.scroll_rows = True  # the terminal scrolls the area: it must span every column it has
         self.poll = select.poll()
         self.poll.register(sys.stdin, select.POLLIN)
         self.pushed = ""
@@ -88,6 +116,13 @@ class Editor:
         else:
             sys.stdout.write(text)
 
+    def place(self, top, left, width, height, style="", scroll_rows=False):
+        """Moves the text area to rows top.. and columns left.. (from 1); the screen around
+        it is the caller's, who then draws it and overrides draw_around()."""
+        self.text_top, self.text_left, self.width, self.height = top, left, width, height
+        self.text_style, self.scroll_rows = style, scroll_rows
+        self.forget_screen()
+
     def forget_screen(self):
         self.shown = [None] * self.height
         self.shown_bar = self.shown_message = None
@@ -105,7 +140,7 @@ class Editor:
             self.top = self.y
         elif self.y >= self.top + self.height:
             self.top = self.y - self.height + 1
-        width = self.cols - self.gutter() - 1
+        width = self.width - self.gutter() - 1
         c = self.column(self.lines[self.y], self.x)
         if c < self.left:
             self.left = max(0, c - width // 2)
@@ -113,73 +148,110 @@ class Editor:
             self.left = c - width // 2
 
     def scroll_screen(self, out):
-        if self.shown_top is None or self.shown_left != self.left:
+        if not self.scroll_rows or self.shown_top is None or self.shown_left != self.left:
             return
         d = self.top - self.shown_top
         if d == 0 or abs(d) >= self.height // 2:
             return
-        out.append("\x1b[2;%dr\x1b[%d%s\x1b[r" % (self.height + 1, abs(d), "S" if d > 0 else "T"))
+        top = self.text_top
+        out.append("\x1b[%d;%dr\x1b[%d%s\x1b[r" % (top, top + self.height - 1, abs(d), "S" if d > 0 else "T"))
         if d > 0:
             self.shown = self.shown[d:] + [None] * d
         else:
             self.shown = [None] * -d + self.shown[:d]
 
+    def to_edge(self):
+        """True if the text area reaches the right edge: \x1b[K then clears the rest of a row."""
+        return self.text_left - 1 + self.width >= self.cols
+
+    def blank(self, n):
+        return "\x1b[K" if self.to_edge() else " " * n
+
     def row_text(self, i, line):
-        head = "%s%5d%s " % (BLUE, i + 1, RESET) if self.numbers else ""
-        width = self.cols - self.gutter()
+        style = self.text_style
+        head = "%s%5d%s%s " % (BLUE, i + 1, RESET, style) if self.numbers else ""
+        width = self.width - self.gutter()
         text = printable(expand(line)[self.left : self.left + width])
-        return head + text + ("\x1b[K" if len(text) < width else "")
+        return style + head + text + (self.blank(width - len(text)) if len(text) < width else "")
 
     def bar_text(self):
         name = self.path or "New file"
         left = " " + name + (" (modified)" if self.dirty else "")
         right = "Line %d/%d  Col %d " % (self.y + 1, len(self.lines), self.x + 1)
         room = self.cols - len(right)
-        if len(left) > room:
-            left = left[-room:]
+        if len(left) > room - 1:
+            left = left[len(left) - room + 1 :] if room > 1 else ""  # its end, a space before the line
         return left + " " * (room - len(left)) + right
 
     def keys_text(self, row):
-        width = self.cols // len(HELP[row])
+        keys = HELP[row]
+        width = self.cols // len(keys)
         out = ""
-        for key, name in HELP[row]:
-            out += "%s%s%s %-*s" % (REVERSE, key, RESET, width - 3, name)
+        longest = max(len(name) for keys_row in HELP for _, name in keys_row)
+        if width - 3 > longest:  # in columns, a space after each name, the same for both rows
+            for key, name in keys:
+                out += "%s%s%s %-*s" % (REVERSE, key, RESET, width - 3, name)
+            return out
+        used = 0  # a narrow terminal: the keys that fit, a space apart, the last column free
+        for key, name in keys:
+            n = len(key) + 1 + len(name)
+            if used + n > self.cols - 1:
+                break
+            out += "%s%s%s %s " % (REVERSE, key, RESET, name)
+            used += n + 1
         return out
 
-    def refresh(self):
-        self.follow_cursor()
-        out = []
-        if not self.keys_drawn:
-            self.keys_drawn = True
-            for i in range(2):
-                out.append("\x1b[%d;1H%s\x1b[K" % (self.height + 3 + i, self.keys_text(i)))
+    def draw_text(self, out):
+        """The rows of the text area that changed."""
+        if self.shown_left is not None and self.shown_left != self.left:
+            self.shown = [None] * self.height  # scrolled sideways: every row changes
         self.scroll_screen(out)
         self.shown_top, self.shown_left = self.top, self.left
-        bar = self.bar_text()
-        if bar != self.shown_bar:
-            self.shown_bar = bar
-            out.append("\x1b[1;1H%s%s%s" % (REVERSE, printable(bar), RESET))
         numbers = self.numbers
+        top, left = self.text_top, self.text_left
         for r in range(self.height):
             i = self.top + r
             if i < len(self.lines):
                 key = (self.lines[i], i) if numbers else self.lines[i]
                 if self.shown[r] != key:
                     self.shown[r] = key
-                    out.append("\x1b[%d;1H%s" % (r + 2, self.row_text(i, self.lines[i])))
+                    out.append("\x1b[%d;%dH%s" % (top + r, left, self.row_text(i, self.lines[i])))
             elif self.shown[r] != 0:
                 self.shown[r] = 0
-                out.append("\x1b[%d;1H\x1b[K" % (r + 2))
+                out.append("\x1b[%d;%dH%s%s" % (top + r, left, self.text_style, self.blank(self.width)))
+        if self.text_style:
+            out.append(RESET)
+
+    def draw_around(self, out):
+        """edit's screen around the text: the bar, the message line, two rows of keys.
+        Returns where the cursor goes while a question is asked, or None."""
+        if not self.keys_drawn:
+            self.keys_drawn = True
+            for i in range(2):
+                out.append("\x1b[%d;1H%s\x1b[K" % (self.height + 3 + i, self.keys_text(i)))
+        bar = self.bar_text()
+        if bar != self.shown_bar:
+            self.shown_bar = bar
+            out.append("\x1b[1;1H%s%s%s" % (REVERSE, printable(bar), RESET))
         text = self.prompt if self.prompt is not None else self.message
         text = printable(text)[-(self.cols - 1) :]
         if text != self.shown_message:
             self.shown_message = text
             out.append("\x1b[%d;1H%s\x1b[K" % (self.height + 2, text))
         if self.prompt is not None:
-            where = (self.height + 2, len(text) + 1)
-        else:
-            c = self.column(self.lines[self.y], self.x) - self.left + self.gutter()
-            where = (self.y - self.top + 2, c + 1)
+            return self.height + 2, len(text) + 1
+        return None
+
+    def cursor_place(self):
+        """Row and column of the cursor on the screen, from 1."""
+        c = self.column(self.lines[self.y], self.x) - self.left + self.gutter()
+        return self.y - self.top + self.text_top, c + self.text_left
+
+    def refresh(self):
+        self.follow_cursor()
+        out = []
+        self.draw_text(out)
+        where = self.draw_around(out) or self.cursor_place()
         out.append("\x1b[%d;%dH" % where)
         self.send("".join(out))
 
@@ -197,6 +269,8 @@ class Editor:
             return c
         c = sys.stdin.read(1)
         if c != "[" and c != "O":
+            if c.isalpha() or c.isdigit():  # Esc and a letter at once: Alt and the letter
+                return "alt-" + c
             self.pushed = c
             return ESC
         seq = ""
@@ -204,7 +278,7 @@ class Editor:
             c = sys.stdin.read(1)
             seq += c
             if c.isalpha() or c == "~":
-                return SPECIAL.get(seq, "")
+                return special(seq)
 
     def key(self):
         while True:
@@ -589,5 +663,10 @@ def main(path=None):
         micropython.kbd_intr(3)
 
 
+def cli(args):
+    """The shell's entry point, for edit.mpy: edit [file]."""
+    main(args[0] if args else None)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    cli(sys.argv[1:])
