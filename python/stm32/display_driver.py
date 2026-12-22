@@ -91,6 +91,9 @@ _resumer = None  # one shot timer that ends the pause after a Ctrl-C
 # runs, in C, or in _tick. The VM raises it at the next jump; without one inside the try
 # that is after it, where the scheduler prints and drops it. The `if`s inside the try
 # blocks below are those jumps (the busy guard is inside too: it is a jump as well).
+# The end of a try is a jump too, taken when its `except` no longer holds: they are left
+# with `return`, which is none. An `except` with a name also is one, outside its own try:
+# _tick has neither, and a Ctrl-C pending there stays pending, for the program.
 # The KeyboardInterrupt caught here is scheduled again for the program, and the service
 # pauses HOLD_MS: a service run queued behind it would get it again. A Ctrl-C that lands
 # in the touch read callback is kept by gt911 and handed on here in the same way. One
@@ -110,6 +113,7 @@ def _resume(_):
     try:
         if _resumer is not None:  # else stop() or start() came first
             start()
+        return
     except KeyboardInterrupt:
         _hand_on(True)  # a Ctrl-C while resuming: pause again, then resume
 
@@ -127,6 +131,7 @@ def _task(_):
                 raise KeyboardInterrupt
         finally:
             _busy = False
+        return
     except KeyboardInterrupt:
         _hand_on()
 
@@ -134,12 +139,9 @@ def _task(_):
 def _tick(_):
     try:
         micropython.schedule(_task, None)
-        if _busy:
-            pass
-    except RuntimeError:
-        pass  # schedule queue full: the next tick will catch up
-    except KeyboardInterrupt:
-        _hand_on()
+        return
+    except:  # noqa: E722  RuntimeError, the queue is full: the next tick will catch up.
+        return  # Not by name: after a long wait the queue is full and a Ctrl-C often pending.
 
 
 def backlight(percent=None):

@@ -1,0 +1,7 @@
+# 2026-12-22 17:31:02 port=/dev/ttyACM0 reps=15
+  vi-normal 13: vi NOT UP YET when the Ctrl-C goes, after 1.066 s
+  FAIL vi-normal 13: Ctrl-C left the editor b'^C\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/qlib\x1b[0m$ \r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/qlib\x1b[0m$ j^C\r\n'
+# startup Ctrl-C: a key in the editor 1, stopped the command 29
+# done per case: {'vi-normal': 14, 'vi-insert': 15, 'edit-copy': 15, 'vi-startup': 15, 'edit-startup': 15}
+# vi up after 0.686 to 1.111 s, median 1.075; not up in time 1 of 30
+RESULT: FAILED (1)

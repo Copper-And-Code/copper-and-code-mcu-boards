@@ -1,0 +1,4 @@
+# 2026-12-22 20:30:23 port=/dev/ttyACM0 reps=15
+# startup Ctrl-C: a key in the editor 19, stopped the command 11
+# done per case: {'vi-normal': 15, 'vi-insert': 15, 'edit-copy': 15, 'vi-startup': 15, 'edit-startup': 15}
+RESULT: OK

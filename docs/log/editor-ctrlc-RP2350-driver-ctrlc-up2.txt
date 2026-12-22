@@ -1,0 +1,6 @@
+# 2026-12-22 17:54:01 port=/dev/ttyACM0 reps=15
+  vi-insert 13: vi NOT UP YET when the Ctrl-C goes, after 1.020 s
+# startup Ctrl-C: a key in the editor 1, stopped the command 29
+# done per case: {'vi-normal': 15, 'vi-insert': 15, 'edit-copy': 15, 'vi-startup': 15, 'edit-startup': 15}
+# vi up after 0.946 to 1.126 s, median 1.072; not up in time 1 of 30
+RESULT: OK
