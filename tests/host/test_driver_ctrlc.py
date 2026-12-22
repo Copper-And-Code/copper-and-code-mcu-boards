@@ -117,10 +117,15 @@ periodic()[0].fire()
 check("_tick schedules _task", sched.calls == [dd._task])
 
 # a KeyboardInterrupt inside lv.timer_handler(): handed on, pause, resume
-t = lv.timer_create(lambda t: (_ for _ in ()).throw(KeyboardInterrupt), 0, None)
+class Interrupted:
+    def timer_handler(self):
+        raise KeyboardInterrupt
+
+
+dd.lv = Interrupted()  # (LVGL itself prints what its Python callbacks raise, and goes on)
 sched.calls.clear()
 dd._task(None)
-t.delete()
+dd.lv = lv
 check("Ctrl-C in the service: kbd_intr scheduled", sched.calls == [sched.kbd_intr])
 check("paused: no periodic timer, one one-shot of HOLD_MS",
       not periodic() and len(one_shot()) == 1 and one_shot()[0].period == dd.HOLD_MS)
@@ -170,26 +175,26 @@ check("Ctrl-C while resuming: handed on and paused again",
 one_shot()[0].fire()
 check("then resumed", len(periodic()) == 1)
 
-# _tick: a Ctrl-C raised during its schedule() call (once, as a real one is)
+# _tick with the schedule queue full: nothing raised, nothing paused, the next tick tries again
+# (a Ctrl-C pending there: test_driver_pending.py)
 keep = sched.schedule
 
 
-def raising(f, a):
-    sched.schedule = keep
-    raise KeyboardInterrupt
+def full(f, a):
+    raise RuntimeError("schedule queue full")
 
 
-sched.schedule = raising
+sched.schedule = full
 sched.calls.clear()
 try:
     periodic()[0].fire()
-    check("Ctrl-C in _tick: caught", True)
-except KeyboardInterrupt:
-    check("Ctrl-C in _tick: caught", False)
+    check("queue full in _tick: nothing raised", True)
+except RuntimeError:
+    check("queue full in _tick: nothing raised", False)
 sched.schedule = keep
-check("Ctrl-C in _tick: handed on and paused",
-      sched.calls == [sched.kbd_intr] and len(one_shot()) == 1 and not periodic())
-one_shot()[0].fire()
+check("queue full in _tick: no pause", len(periodic()) == 1 and not one_shot())
+periodic()[0].fire()
+check("the next tick schedules _task", sched.calls == [dd._task])
 
 dd.stop()
 dd.stop()

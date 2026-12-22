@@ -1,0 +1,5 @@
+# 2026-12-22 17:05:57 port=/dev/ttyACM0 reps=15
+  FAIL vi-normal 13: Ctrl-C left the editor b'^C\r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/qlib\x1b[0m$ \r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/qlib\x1b[0m$ j^C\r\n'
+# startup Ctrl-C: a key in the editor 0, stopped the command 30
+# done per case: {'vi-normal': 14, 'vi-insert': 15, 'edit-copy': 15, 'vi-startup': 15, 'edit-startup': 15}
+RESULT: FAILED (1)

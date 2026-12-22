@@ -1,0 +1,6 @@
+# 2026-12-22 17:48:12 port=/dev/ttyACM2 reps=15
+  FAIL edit-startup 13 (key): b'Traceback (most recent call last):\r\n  File "<string>", line 38, in _tick\r\nKeyboardInterrupt: \r\n\r\x1b[K\x1b[1;32mmpy@rp2\x1b[0m:\x1b[1;34m/qlib\x1b[0m$ '
+# startup Ctrl-C: a key in the editor 5, stopped the command 25
+# done per case: {'vi-normal': 15, 'vi-insert': 15, 'edit-copy': 15, 'vi-startup': 15, 'edit-startup': 15}
+# vi up after 0.942 to 1.079 s, median 0.990; not up in time 0 of 30
+RESULT: FAILED (1)

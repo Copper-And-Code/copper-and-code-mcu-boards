@@ -58,9 +58,15 @@ as the contract says, and the code below costs nothing on them.
 
 ### What the driver does
 
-- **A jump inside the `try` of each service callback.** This covers `_task` everywhere, and
-  `_tick`, the timer callback, on the periodic timers of STM32 and RP2350. A Ctrl-C raised
-  there lands in the driver's `except`.
+- **A jump inside the `try` of `_task`, the service.** A Ctrl-C raised there lands in the
+  driver's `except`.
+- **No jump where that `except` no longer holds** (STM32 and RP2350, periodic timers). The
+  end of a `try` is a jump, and so is the comparison of an `except` with a name: a Ctrl-C
+  pending there is raised outside, printed and lost. So `_task` and `_resume` leave their
+  `try` with `return`, which is not a jump, and `_tick`, the timer callback, has none at all: a
+  Ctrl-C pending in it stays pending and reaches the program by itself. Up to v0.1.16 `_tick`
+  lost it when the schedule queue was full (`except RuntimeError`), as after a long wait
+  without jumps, such as compiling a program.
 - **The `KeyboardInterrupt` goes back to the program.** The driver schedules it again
   with `micropython.schedule(micropython.kbd_intr, None)`, which is documented MicroPython
   and needs `MICROPY_SCHEDULER_STATIC_NODES`, on in all three ports.
@@ -126,7 +132,12 @@ on the screen.
 - The same test also runs on a board, against the real driver.
 - `tests/host/test_driver_ctrlc.py` runs the real RP2350 driver on the unix port, with
   `rgbpanel`, `machine.Timer`, the touch and `micropython.schedule` stubbed. It checks the
-  hand-on and the pause, the resume, `stop()` and `start()` during the pause, and a Ctrl-C
-  while resuming or inside `_tick`. The STM32 driver has the same code. The ESP32 one is
+  hand-on and the pause, the resume, `stop()` and `start()` during the pause, a Ctrl-C
+  while resuming, and the schedule queue full in `_tick`. The STM32 driver has the same code. The ESP32 one is
   checked only on the board.
+- `tests/host/test_driver_pending.py` puts a pending Ctrl-C at the end of each callback. It
+  needs a unix port built with `MICROPY_SCHEDULER_STATIC_NODES`, and says so otherwise.
+- `tests/hil/t11_ctrlc_queue_full.py` makes the case of the full queue on a board, by itself: 0 of
+  100 reach the program on the RP2350 with the firmware of 2026-12-19, 100 of 100 with the change
+  (`docs/log/driver-ctrlc-2026-12-22.md`).
 - `tests/hil/t10_ctrlc_probe.py` is the regression test for the Ctrl-C behaviour above.
