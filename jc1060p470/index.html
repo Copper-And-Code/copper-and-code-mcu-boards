@@ -1157,7 +1157,8 @@ cam.frames, cam.info(), cam.exposure(), cam.gain(), cam.auto(True), cam.close()
   1/2.2) and PPA (scale, mirror). Not Espressif's <code>esp_video</code> and <code>esp_ipa</code>: their licence is
   not an open one and they come as binary libraries.</li>
 <li>The sensor's driver comes from the maker's demo (Espressif's code, Apache-2.0): the published
-  <code>esp_cam_sensor</code> (2.7.0) has no OV02C10. Copied into <code>modules/esp_camera/cac_camera/ov02c10</code>.</li>
+  <code>esp_cam_sensor</code> (2.7.0) has no OV02C10. Copied into <code>modules/esp_camera/cac_camera/ov02c10</code>,
+  with the changes listed in its README.</li>
 <li>Three frames in PSRAM; <code>snapshot()</code> takes the latest one whole and has the PPA scale it into
   one output buffer, valid until the next <code>snapshot()</code> or <code>close()</code>.</li>
 <li>While it is open the camera keeps its sensor as a device on the I2C bus: <code>I2C(0, ...)</code>
