@@ -1,11 +1,14 @@
 # copper-and-code-mcu-boards
 
 **Status:** the latest release is
+[v0.1.18](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.18)
+(2026-12-23): the OV02C10 camera driver of the JC1060P470C-I-W-Y says it is changed here, as
+Apache-2.0 asks. Its code is that of
 [v0.1.17](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.17)
-(2026-12-23): the display driver no longer loses a Ctrl-C, and on the ESP32 boards the screen no
-longer stops when MicroPython's schedule queue is full. The images of four boards ran before the
-tag; those built from it differ only in the date of the build and the checksums.
-What was tried on a board, from the logs:
+(the same day: the display driver no longer loses a Ctrl-C, and on the ESP32 boards the screen no
+longer stops when MicroPython's schedule queue is full): built in the same place, six images are
+byte-identical to v0.1.17's, and the JC1060P470C-I-W-Y's differs only in line numbers of the
+driver's error messages and in its checksums. What was tried on a board, from the logs:
 
 - **JC1060P470C-I-W-Y:** the v0.1.17 image: a 15 min soak at 60.92 fps, the Ctrl-C and the full
   queue, the start from power off ([log](docs/log/esp32-ctrlc-2026-12-22.md)). On v0.1.16 speed, camera,
@@ -25,13 +28,13 @@ What was tried on a board, from the logs:
   ([log](docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md)). At 240x240, the
   board as Waveshare sells it, not tried since 2026-11-20, on LVGL 9.5
   ([log](docs/log/rp2350-nopsram-b20bb72-2026-11-20.txt)).
-- **STM32H7_CORE V1.0:** v0.1.17 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
+- **STM32H7_CORE V1.0:** v0.1.17 and v0.1.18 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
   soft resets, LVGL and the GC, the panel at 57.98 fps, the sound calls with no amplifier
   ([log](docs/log/v10-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak on the
   build of main at 3c433cd ([log](docs/log/v10-3c433cd-2026-12-11.txt)).
-- **DEV190806042:** v0.1.17 not tried. Last tried on 2026-11-20 with a development build on
+- **DEV190806042:** v0.1.17 and v0.1.18 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt)).
-- **FK743M5-XIH6:** v0.1.17 not tried. Last tried on 2026-11-20 with a development build on
+- **FK743M5-XIH6:** v0.1.17 and v0.1.18 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt)).
 
 How this project was built, by whom and with which limits: [docs/how-it-was-built.md](docs/how-it-was-built.md).
