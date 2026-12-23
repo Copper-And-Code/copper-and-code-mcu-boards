@@ -1,0 +1,18 @@
+# STM32H7_CORE V1.3 with STM32H743 3.4.0; MicroPython v1.29.0-patched on 2026-12-22 started 2026-12-23 05:11:29
+t=    0s lvgl_rps=4.2 panel_fps=83.33 underruns=0 mem_free=26541808 min_free=26537248 allocs=40 errors=0 touch_errors=0
+t=   60s lvgl_rps=34.9 panel_fps=58.30 underruns=0 mem_free=26517424 min_free=26503760 allocs=7720 errors=0 touch_errors=0
+t=  120s lvgl_rps=34.7 panel_fps=58.31 underruns=0 mem_free=26513424 min_free=26503760 allocs=15400 errors=0 touch_errors=0
+t=  180s lvgl_rps=34.7 panel_fps=58.32 underruns=0 mem_free=26507424 min_free=26503760 allocs=23120 errors=0 touch_errors=0
+t=  240s lvgl_rps=35.0 panel_fps=58.31 underruns=0 mem_free=26503424 min_free=26503760 allocs=30800 errors=0 touch_errors=0
+t=  300s lvgl_rps=34.8 panel_fps=58.31 underruns=0 mem_free=26519424 min_free=26503760 allocs=38480 errors=0 touch_errors=0
+t=  360s lvgl_rps=35.1 panel_fps=58.32 underruns=0 mem_free=26513424 min_free=26503760 allocs=46200 errors=0 touch_errors=0
+t=  420s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26509424 min_free=26503760 allocs=53880 errors=0 touch_errors=0
+t=  480s lvgl_rps=35.1 panel_fps=58.30 underruns=0 mem_free=26503424 min_free=26503760 allocs=61600 errors=0 touch_errors=0
+t=  540s lvgl_rps=34.8 panel_fps=58.31 underruns=0 mem_free=26519424 min_free=26503760 allocs=69280 errors=0 touch_errors=0
+t=  600s lvgl_rps=35.1 panel_fps=58.32 underruns=0 mem_free=26513424 min_free=26503760 allocs=77000 errors=0 touch_errors=0
+t=  660s lvgl_rps=34.8 panel_fps=58.32 underruns=0 mem_free=26507424 min_free=26503760 allocs=84720 errors=0 touch_errors=0
+t=  720s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26503424 min_free=26503760 allocs=92400 errors=0 touch_errors=0
+t=  780s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26519424 min_free=26503760 allocs=100080 errors=0 touch_errors=0
+t=  840s lvgl_rps=35.1 panel_fps=58.31 underruns=0 mem_free=26515424 min_free=26503760 allocs=107760 errors=0 touch_errors=0
+SOAK DONE t=900s lvgl_rps=34.9 panel_fps=58.32 underruns=0 min_free=26503760 allocs=115440 errors=0 touch_errors=0
+RESULT: ok
