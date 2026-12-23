@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../images/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/site.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1029,12 +1029,27 @@ scheduled callback there: it waits for the program. So the STM32 drivers already
 as the contract says, and the code below costs nothing on them.</p>
 <h3 id="what-the-driver-does">What the driver does<a class="headerlink" href="#what-the-driver-does" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>A jump inside the <code>try</code> of each service callback.</strong> This covers <code>_task</code> everywhere, and
-  <code>_tick</code>, the timer callback, on the periodic timers of STM32 and RP2350. A Ctrl-C raised
-  there lands in the driver's <code>except</code>.</li>
+<li><strong>A jump inside the <code>try</code> of <code>_task</code>, the service.</strong> A Ctrl-C raised there lands in the
+  driver's <code>except</code>.</li>
+<li><strong>No jump where that <code>except</code> no longer holds.</strong> The
+  end of a <code>try</code> is a jump, and so is the comparison of an <code>except</code> with a name: a Ctrl-C
+  pending there is raised outside, printed and lost. So <code>_task</code> and <code>_resume</code> leave their
+  <code>try</code> with <code>return</code>, which is not a jump, and <code>_tick</code>, the timer callback, has none at all: a
+  Ctrl-C pending in it stays pending and reaches the program by itself. Up to v0.1.16 <code>_tick</code>
+  lost it when the schedule queue was full (<code>except RuntimeError</code>), as after a long wait
+  without jumps, such as compiling a program. On the ESP32 the <code>finally</code> of <code>_task</code> arms the one
+  shot timer again and has no <code>if</code>: up to v0.1.16 it had one, and a Ctrl-C in that instant would
+  also have stopped the screen (shown on the PC only, by a Ctrl-C after each instruction).</li>
 <li><strong>The <code>KeyboardInterrupt</code> goes back to the program.</strong> The driver schedules it again
   with <code>micropython.schedule(micropython.kbd_intr, None)</code>, which is documented MicroPython
   and needs <code>MICROPY_SCHEDULER_STATIC_NODES</code>, on in all three ports.</li>
+<li><strong>A watch on the ESP32's one shot timer.</strong> <code>machine.Timer</code> drops its callback when MicroPython's
+  schedule queue (8 places) is full, and the one shot timer is armed again only by that callback: up to
+  v0.1.16 the screen then stopped until <code>stop()</code> and <code>start()</code>, with no Ctrl-C needed (during a
+  compilation of 0.2 s: with three timers of 1 ms of the application 7 times in 10, with one just after
+  a Ctrl-C 10 in 10, with one alone never). A second timer, virtual and periodic
+  (<code>WATCH_MS</code>, 500 ms), arms it again: the screen stops for 1 s at most. The hardware timers stay free,
+  the frame rate is the same.</li>
 <li><strong>Then a pause of <code>HOLD_MS</code> (30 ms).</strong> Any service run scheduled right behind would get
   the exception again, so the driver waits before serving LVGL again:</li>
 <li>on the ESP32, the next one shot run is armed after <code>HOLD_MS</code>;</li>
@@ -1092,9 +1107,18 @@ on the screen.
 <li>The same test also runs on a board, against the real driver.</li>
 <li><code>tests/host/test_driver_ctrlc.py</code> runs the real RP2350 driver on the unix port, with
   <code>rgbpanel</code>, <code>machine.Timer</code>, the touch and <code>micropython.schedule</code> stubbed. It checks the
-  hand-on and the pause, the resume, <code>stop()</code> and <code>start()</code> during the pause, and a Ctrl-C
-  while resuming or inside <code>_tick</code>. The STM32 driver has the same code. The ESP32 one is
-  checked only on the board.</li>
+  hand-on and the pause, the resume, <code>stop()</code> and <code>start()</code> during the pause, a Ctrl-C
+  while resuming, and the schedule queue full in <code>_tick</code>. The STM32 driver has the same code.
+  The ESP32 one is not in this test.</li>
+<li><code>tests/host/test_driver_pending.py</code> puts a pending Ctrl-C at the end of each callback, of the RP2350
+  driver and of the ESP32 one, whose timer has to be armed again too. It
+  needs a unix port built with <code>MICROPY_SCHEDULER_STATIC_NODES</code>, and says so otherwise.</li>
+<li><code>tests/hil/t11_ctrlc_queue_full.py</code> makes the case of the full queue on a board, by itself: 0 of
+  100 reach the program on the RP2350 with the firmware of 2026-12-19, 100 of 100 with the change
+  (<code>docs/log/driver-ctrlc-2026-12-22.md</code>).</li>
+<li><code>tests/hil/t12_ctrlc_task_end.py</code> puts one at the end of <code>_task</code> on a board, by itself, and on the
+  ESP32 checks that the timer is armed again.</li>
+<li><code>tests/hil/t13_queue_full_screen.py</code> fills the queue on a board and checks that the screen goes on.</li>
 <li><code>tests/hil/t10_ctrlc_probe.py</code> is the regression test for the Ctrl-C behaviour above.</li>
 </ul>
 
