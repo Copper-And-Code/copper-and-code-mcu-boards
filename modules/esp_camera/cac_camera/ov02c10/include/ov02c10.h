@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
+ * Modified by Nunzio Raciti, 2026: see README.md in this folder.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
