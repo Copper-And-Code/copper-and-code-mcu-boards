@@ -51,7 +51,7 @@ if hasattr(dd, "_tick"):
     got = 0
     for _ in range(TIMES):
         got += attempt()
-        time.sleep_ms(5)
+        time.sleep_ms(30)  # the queue empties more slowly on the STM32
     dd.start()
     print("Ctrl-C with the queue full: %d of %d reached the program" % (got, TIMES))
     print("RESULT:", "OK" if got == TIMES else "FAILED")

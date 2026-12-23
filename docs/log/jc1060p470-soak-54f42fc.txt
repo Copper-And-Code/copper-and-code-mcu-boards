@@ -1,0 +1,19 @@
+# JC1060P470C-I-W-Y with ESP32-P4 3.4.0; MicroPython v1.29.0-patched on 2026-12-22 started 2026-12-23 05:58:38, after a soft reset; hil/esp32/t05_soak.py
+t=    0s lvgl_rps=26.3 panel_fps=70.18 mem_free=25632384 min_free=25632560 allocs=40 errors=0 touch_errors=0
+t=   60s lvgl_rps=53.4 panel_fps=60.91 mem_free=25600304 min_free=25594480 allocs=11080 errors=0 touch_errors=0
+t=  120s lvgl_rps=53.5 panel_fps=60.90 mem_free=25610304 min_free=25594480 allocs=22080 errors=0 touch_errors=0
+t=  180s lvgl_rps=53.4 panel_fps=60.92 mem_free=25600304 min_free=25594480 allocs=33080 errors=0 touch_errors=0
+t=  240s lvgl_rps=53.4 panel_fps=60.91 mem_free=25610304 min_free=25594480 allocs=44080 errors=0 touch_errors=0
+t=  300s lvgl_rps=53.6 panel_fps=60.91 mem_free=25600304 min_free=25594480 allocs=55080 errors=0 touch_errors=0
+t=  360s lvgl_rps=53.4 panel_fps=60.91 mem_free=25608304 min_free=25594480 allocs=66120 errors=0 touch_errors=0
+t=  420s lvgl_rps=53.4 panel_fps=60.90 mem_free=25598304 min_free=25594480 allocs=77120 errors=0 touch_errors=0
+t=  480s lvgl_rps=53.6 panel_fps=60.92 mem_free=25608304 min_free=25594480 allocs=88120 errors=0 touch_errors=0
+t=  540s lvgl_rps=53.5 panel_fps=60.92 mem_free=25598304 min_free=25594480 allocs=99120 errors=0 touch_errors=0
+t=  600s lvgl_rps=53.4 panel_fps=60.90 mem_free=25608304 min_free=25594480 allocs=110120 errors=0 touch_errors=0
+t=  660s lvgl_rps=53.4 panel_fps=60.92 mem_free=25598304 min_free=25594480 allocs=121120 errors=0 touch_errors=0
+t=  720s lvgl_rps=53.5 panel_fps=60.90 mem_free=25608304 min_free=25594480 allocs=132120 errors=0 touch_errors=0
+t=  780s lvgl_rps=53.5 panel_fps=60.92 mem_free=25596304 min_free=25594480 allocs=143160 errors=0 touch_errors=0
+t=  840s lvgl_rps=53.5 panel_fps=60.92 mem_free=25606304 min_free=25594480 allocs=154160 errors=0 touch_errors=0
+SOAK DONE t=900s lvgl_rps=53.5 panel_fps=60.92 min_free=25594480 allocs=165120 errors=0 touch_errors=0
+flush_errors=0
+RESULT: ok

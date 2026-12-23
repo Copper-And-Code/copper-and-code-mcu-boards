@@ -1,0 +1,17 @@
+# Waveshare RP2350-Touch-LCD-4 with RP2350 3.4.0; MicroPython v1.29.0-patched on 2026-12-22 started 2026-12-23 05:38:41, after a soft reset; hil/t06_soak.py
+t=    0s frames=     16 fps=16.00 underruns=0 mem_free=8168096 min_free=8161760 allocs=40 errors=0
+t=   60s frames=   3489 fps=58.15 underruns=0 mem_free=8148016 min_free=8131984 allocs=8040 errors=0
+t=  120s frames=   6941 fps=57.84 underruns=0 mem_free=8129968 min_free=8129984 allocs=16000 errors=0
+t=  180s frames=  10409 fps=57.83 underruns=0 mem_free=8129968 min_free=8129984 allocs=24000 errors=0
+t=  240s frames=  13866 fps=57.78 underruns=0 mem_free=8129968 min_free=8129984 allocs=32000 errors=0
+t=  300s frames=  17329 fps=57.76 underruns=0 mem_free=8129968 min_free=8129984 allocs=40000 errors=0
+t=  360s frames=  20792 fps=57.76 underruns=0 mem_free=8129968 min_free=8129984 allocs=48000 errors=0
+t=  420s frames=  24260 fps=57.76 underruns=0 mem_free=8129968 min_free=8129984 allocs=56000 errors=0
+t=  480s frames=  27734 fps=57.78 underruns=0 mem_free=8129968 min_free=8129984 allocs=64000 errors=0
+t=  540s frames=  31186 fps=57.75 underruns=0 mem_free=8131968 min_free=8129984 allocs=71960 errors=0
+t=  600s frames=  34654 fps=57.76 underruns=0 mem_free=8131968 min_free=8129984 allocs=79960 errors=0
+t=  660s frames=  38122 fps=57.76 underruns=0 mem_free=8131968 min_free=8129984 allocs=87960 errors=0
+t=  720s frames=  41580 fps=57.75 underruns=0 mem_free=8131968 min_free=8129984 allocs=95960 errors=0
+t=  780s frames=  45043 fps=57.75 underruns=0 mem_free=8131968 min_free=8129984 allocs=103960 errors=0
+t=  840s frames=  48506 fps=57.75 underruns=0 mem_free=8131968 min_free=8129984 allocs=111960 errors=0
+SOAK DONE t=900s frames=51969 fps=57.74 underruns=0 min_free=8129984 allocs=119920 errors=0

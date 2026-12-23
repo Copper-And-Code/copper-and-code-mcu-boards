@@ -1,0 +1,19 @@
+# ESP32-4848S040 with ESP32-S3 3.4.0; MicroPython v1.29.0-patched on 2026-12-22 started 2026-12-23 05:38:43, after a soft reset; hil/esp32/t05_soak.py
+t=    0s lvgl_rps=17.5 panel_fps=52.63 mem_free=2466560 min_free=2466736 allocs=40 errors=0 touch_errors=0
+t=   60s lvgl_rps=48.9 panel_fps=42.26 mem_free=2438480 min_free=2436656 allocs=9800 errors=0 touch_errors=0
+t=  120s lvgl_rps=48.9 panel_fps=42.27 mem_free=2430480 min_free=2428656 allocs=19560 errors=0 touch_errors=0
+t=  180s lvgl_rps=49.0 panel_fps=42.29 mem_free=2442480 min_free=2428656 allocs=29320 errors=0 touch_errors=0
+t=  240s lvgl_rps=48.9 panel_fps=42.26 mem_free=2434480 min_free=2428656 allocs=39080 errors=0 touch_errors=0
+t=  300s lvgl_rps=48.9 panel_fps=42.28 mem_free=2428480 min_free=2428656 allocs=48800 errors=0 touch_errors=0
+t=  360s lvgl_rps=48.9 panel_fps=42.27 mem_free=2440480 min_free=2428656 allocs=58560 errors=0 touch_errors=0
+t=  420s lvgl_rps=48.9 panel_fps=42.28 mem_free=2432480 min_free=2428656 allocs=68320 errors=0 touch_errors=0
+t=  480s lvgl_rps=49.0 panel_fps=42.26 mem_free=2444480 min_free=2428656 allocs=78080 errors=0 touch_errors=0
+t=  540s lvgl_rps=48.9 panel_fps=42.28 mem_free=2436480 min_free=2428656 allocs=87840 errors=0 touch_errors=0
+t=  600s lvgl_rps=48.9 panel_fps=42.27 mem_free=2430480 min_free=2428656 allocs=97560 errors=0 touch_errors=0
+t=  660s lvgl_rps=48.9 panel_fps=42.28 mem_free=2442480 min_free=2428656 allocs=107320 errors=0 touch_errors=0
+t=  720s lvgl_rps=48.9 panel_fps=42.26 mem_free=2434480 min_free=2428656 allocs=117080 errors=0 touch_errors=0
+t=  780s lvgl_rps=49.0 panel_fps=42.28 mem_free=2446528 min_free=2428656 allocs=126840 errors=0 touch_errors=0
+t=  840s lvgl_rps=48.8 panel_fps=42.28 mem_free=2438480 min_free=2428656 allocs=136600 errors=0 touch_errors=0
+SOAK DONE t=900s lvgl_rps=48.9 panel_fps=42.28 min_free=2428656 allocs=146320 errors=0 touch_errors=0
+flush_errors=0
+RESULT: ok
