@@ -202,7 +202,8 @@ def main():
             texts[name] = text(f"espressif/{comp} {ver}, {where}"
                                f" ({lock_name}), LICENSE ({lic})", path)
         texts["OV02C10.txt"] = text("copper-and-code-mcu-boards, modules/esp_camera/cac_camera/ov02c10/LICENSE"
-                                    " (Apache-2.0): the OV02C10 driver, Espressif's, from the board maker's demo",
+                                    " (Apache-2.0): the OV02C10 driver, Espressif's, from the board maker's demo;"
+                                    " changed here: see README.md in that folder",
                                     REPO / "modules/esp_camera/cac_camera/ov02c10/LICENSE")
     elif a.port == "esp32":
         texts["HomeDing.txt"] = text("copper-and-code-mcu-boards, modules/esp_rgb/LICENSE-HomeDing.txt"
