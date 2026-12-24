@@ -144,7 +144,8 @@ def screen(ed):
     Editor or a Terminal."""
     t = getattr(ed, "term", ed)
     c = t.cols
-    return [bytes(t.chars[r * c : (r + 1) * c]).decode().rstrip() for r in range(t.rows)]
+    return ["".join(chr(b) if b < 128 else ansiterm.EXTRA[b - 128] for b in t.chars[r * c : (r + 1) * c]).rstrip()
+            for r in range(t.rows)]
 
 
 def cursor(ed):

@@ -1,0 +1,7 @@
+# 2026-12-23 07:01:43 port=/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_80:F1:B2:D8:28:D0-if00 file=/qlib/shell.py repeat=30 start=None
+# boot:  | [K[1;32mmpy@esp32[0m:[1;34m/qlib[0m$ 
+long    30 Ctrl-C, prompt back in 0.05 s on average, 0.05 s at most, tracebacks 0
+output  30 Ctrl-C, prompt back in 0.34 s on average, 0.60 s at most, tracebacks 0
+line    30 Ctrl-C, prompt back in 0.05 s on average, 0.05 s at most, tracebacks 0
+edge    30 Ctrl-C, prompt back in 0.10 s on average, 0.15 s at most, tracebacks 0
+RESULT: OK

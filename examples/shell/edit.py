@@ -24,7 +24,7 @@ import os
 SPECIAL = {
     "A": "up", "B": "down", "C": "right", "D": "left",
     "H": "home", "F": "end", "1~": "home", "4~": "end", "7~": "home", "8~": "end",
-    "2~": "ins", "3~": "del", "5~": "pgup", "6~": "pgdn",
+    "2~": "ins", "3~": "del", "5~": "pgup", "6~": "pgdn", "Z": "shift-tab",
     "P": "f1", "Q": "f2", "R": "f3", "S": "f4",  # ESC O P..S
     "11~": "f1", "12~": "f2", "13~": "f3", "14~": "f4", "15~": "f5",
     "17~": "f6", "18~": "f7", "19~": "f8", "20~": "f9", "21~": "f10", "23~": "f11", "24~": "f12",
@@ -147,14 +147,18 @@ class Editor:
         elif c >= self.left + width:
             self.left = c - width // 2
 
+    def scroll_area(self, out, d):
+        """The rows of the text area up by d, or down if d < 0, by the terminal."""
+        top = self.text_top
+        out.append("\x1b[%d;%dr\x1b[%d%s\x1b[r" % (top, top + self.height - 1, abs(d), "S" if d > 0 else "T"))
+
     def scroll_screen(self, out):
         if not self.scroll_rows or self.shown_top is None or self.shown_left != self.left:
             return
         d = self.top - self.shown_top
         if d == 0 or abs(d) >= self.height // 2:
             return
-        top = self.text_top
-        out.append("\x1b[%d;%dr\x1b[%d%s\x1b[r" % (top, top + self.height - 1, abs(d), "S" if d > 0 else "T"))
+        self.scroll_area(out, d)
         if d > 0:
             self.shown = self.shown[d:] + [None] * d
         else:
@@ -201,6 +205,11 @@ class Editor:
             used += n + 1
         return out
 
+    def draw_row(self, out, r, i):
+        """Line i of the text in row r of the area; None: a row after the end."""
+        row = self.text_style + self.blank(self.width) if i is None else self.row_text(i, self.lines[i])
+        out.append("\x1b[%d;%dH%s" % (self.text_top + r, self.text_left, row))
+
     def draw_text(self, out):
         """The rows of the text area that changed."""
         if self.shown_left is not None and self.shown_left != self.left:
@@ -208,17 +217,16 @@ class Editor:
         self.scroll_screen(out)
         self.shown_top, self.shown_left = self.top, self.left
         numbers = self.numbers
-        top, left = self.text_top, self.text_left
         for r in range(self.height):
             i = self.top + r
             if i < len(self.lines):
                 key = (self.lines[i], i) if numbers else self.lines[i]
                 if self.shown[r] != key:
                     self.shown[r] = key
-                    out.append("\x1b[%d;%dH%s" % (top + r, left, self.row_text(i, self.lines[i])))
+                    self.draw_row(out, r, i)
             elif self.shown[r] != 0:
                 self.shown[r] = 0
-                out.append("\x1b[%d;%dH%s%s" % (top + r, left, self.text_style, self.blank(self.width)))
+                self.draw_row(out, r, None)
         if self.text_style:
             out.append(RESET)
 

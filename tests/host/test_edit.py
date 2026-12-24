@@ -230,11 +230,11 @@ try:
         ("\x1b[34~", "shift-f10"), ("\x1b[15;5~", "ctrl-f5"), ("\x1b[1;5A", "ctrl-up"),
         ("\x1b[1;3D", "alt-left"), ("\x1b[2~", "ins"), ("\x1b[7~", "home"), ("\x1b[8~", "end"),
         ("\x1bOA", "up"), ("\x1b[A", "up"), ("\x1b[H", "home"), ("\x1b[3~", "del"),
-        ("\x1bf", "alt-f"), ("\x1bF", "alt-F"), ("\x1b5", "alt-5"),
+        ("\x1b[Z", "shift-tab"), ("\x1bf", "alt-f"), ("\x1bF", "alt-F"), ("\x1b5", "alt-5"),
     ):
         got = keys_of(raw)
         assert got == [name], (raw, got)
-    for raw in ("\x1b[15;9~", "\x1b[1;2;3A", "\x1b[99~", "\x1b[<0;10;5M", "\x1b[Z", "\x1bO2P"):
+    for raw in ("\x1b[15;9~", "\x1b[1;2;3A", "\x1b[99~", "\x1b[<0;10;5M", "\x1bO2P"):
         assert keys_of(raw) == [""], (raw, keys_of(raw))  # dropped, as before
     assert keys_of("\x1b") == [ESC]  # Esc alone
     assert keys_of("\x1b", "f") == [ESC, "f"]  # Esc, then a letter later: not Alt

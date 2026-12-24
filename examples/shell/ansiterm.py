@@ -100,6 +100,42 @@ def _paint(fb: ptr16, font: ptr8, p: ptr32):
 
 
 @micropython.viper
+def _text(fb: ptr16, font: ptr8, p: ptr32, s: ptr8) -> int:
+    # A run of ASCII in one go: p = [first pixel, stride, most characters, fg, bg, first byte
+    # of s]. It ends at the first byte that is not a character; gives how many were drawn.
+    o = int(p[0])
+    stride = int(p[1])
+    most = int(p[2])
+    fg = int(p[3])
+    bg = int(p[4])
+    at = int(p[5])
+    n = 0
+    while n < most:
+        c = int(s[at + n])
+        if c < 32 or c > 126:
+            break
+        g = (c - 32) << 4
+        end = g + 16
+        row = o
+        while g < end:
+            bits = int(font[g])
+            i = row
+            last = row + 8
+            while i < last:
+                if bits & 0x80:
+                    fb[i] = fg
+                else:
+                    fb[i] = bg
+                bits <<= 1
+                i += 1
+            row += stride
+            g += 1
+        o += 8
+        n += 1
+    return n
+
+
+@micropython.viper
 def _fill(fb: ptr16, p: ptr32):
     # A rectangle: p = [first pixel, stride, width, height, colour].
     o = int(p[0])
@@ -141,6 +177,16 @@ except SyntaxError:  # no native code here: the same drawing with framebuf, in C
         _palette.pixel(1, 0, p[3])
         _screen(fb, stride).blit(glyph, p[0] % stride, p[0] // stride, -1, _palette)
 
+    def _text(fb, font, p, s):
+        first, stride, most, fg, bg, at = p
+        n = 0
+        q = [0, stride, 0, fg, bg]
+        while n < most and 32 <= s[at + n] < 127:
+            q[0], q[2] = first + n * 8, (s[at + n] - 32) * 16
+            _paint(fb, font, q)
+            n += 1
+        return n
+
     def _fill(fb, p):
         stride = p[1]
         _screen(fb, stride).fill_rect(p[0] % stride, p[0] // stride, p[2], p[3], p[4])
@@ -157,7 +203,8 @@ class Terminal(io.IOBase):
         self.fgs = bytearray(bytes((FG,)) * (self.cols * self.rows))
         self.bgs = bytearray(bytes((BG,)) * (self.cols * self.rows))
         self.pal = palette()
-        self.p = array("I", [0] * 5)
+        self.p = array("I", [0] * 6)
+        self.colours = {}  # what the sequences of colours that begin with a reset come to
         self.build()
         self.ox = (display_driver.WIDTH - self.w) // 2
         self.oy = (display_driver.HEIGHT - self.h) // 2
@@ -165,6 +212,7 @@ class Terminal(io.IOBase):
         self.replies = bytearray()  # answers to the reports, read by MicroPython as keys
         self.busy = False
         self.interrupted = False  # a Ctrl-C landed in write(), see there
+        self.wants_keys = False  # a program waits for a key with another screen shown (quick.py)
         self.reset()
 
     def build(self):
@@ -377,16 +425,63 @@ class Terminal(io.IOBase):
 
     # ---- Parser ----
 
+    def put_run(self, buf, i):
+        """The run of ASCII that begins at buf[i], as far as the edge of the screen: the same
+        as put() for each character, in one call. Gives where the run ends."""
+        if self.pending_wrap:
+            self.pending_wrap = False
+            self.x = 0
+            self.line_feed()
+        p = self.p
+        x, y, cols = self.x, self.y, self.cols
+        p[0] = y * CELL_H * self.w + x * CELL_W
+        p[1] = self.w
+        p[2] = min(cols - x, len(buf) - i)
+        p[3] = self.pal[self.fg]
+        p[4] = self.pal[self.bg]
+        p[5] = i
+        n = _text(self.fb, FONT, p, buf)
+        k = y * cols + x
+        self.chars[k : k + n] = buf[i : i + n]
+        self.fgs[k : k + n] = bytes((self.fg,)) * n
+        self.bgs[k : k + n] = bytes((self.bg,)) * n
+        self.touch(y, y)
+        if x + n < cols:
+            self.x = x + n
+        else:
+            self.x = cols - 1
+            self.pending_wrap = self.wrap
+        return i + n
+
     def feed(self, buf):
+        # Runs of text, whole sequences and whole characters are taken in one go; what is cut
+        # by the end of the buffer goes byte by byte, through self.state.
         self.hide_cursor()
-        charset = self.charset  # a local: this loop runs for every byte
-        for c in buf:
+        i, n = 0, len(buf)
+        while i < n:
+            c = buf[i]
             if self.state == 0:
                 if 32 <= c < 127:
-                    self.put(c if charset is None else charset[c])
+                    if self.charset is None:
+                        i = self.put_run(buf, i)
+                        continue
+                    self.put(self.charset[c])
                 elif c == 27:
+                    j = i + 2
+                    if j < n and buf[i + 1] == 0x5B:  # ESC [ ... to its last byte
+                        while j < n and 0x20 <= buf[j] < 0x40:
+                            j += 1
+                        if j < n and 0x40 <= buf[j] <= 0x7E:
+                            self.params = bytes(buf[i + 2 : j]).decode()
+                            self.csi(buf[j])
+                            i = j + 1
+                            continue
                     self.state = 1
                 elif c >= 0xC0:  # the first byte of a UTF-8 character
+                    if 0xE0 <= c < 0xF0 and i + 2 < n and buf[i + 1] & 0xC0 == 0x80 == buf[i + 2] & 0xC0:
+                        self.put(UNICODE.get((c & 0x0F) << 12 | (buf[i + 1] & 0x3F) << 6 | buf[i + 2] & 0x3F, QUESTION))
+                        i += 3
+                        continue
                     self.state = 5
                     if c < 0xE0:
                         self.code, self.need = c & 0x1F, 1
@@ -397,21 +492,19 @@ class Terminal(io.IOBase):
                 elif c < 32:
                     self.control(c)
             elif self.state == 5:  # the next bytes of a UTF-8 character
-                if c & 0xC0 == 0x80:
-                    self.code = self.code << 6 | c & 0x3F
-                    self.need -= 1
-                    if not self.need:
-                        self.state = 0
-                        self.put(UNICODE.get(self.code, QUESTION))
-                else:  # cut short: one "?", and this byte is read again
+                if c & 0xC0 != 0x80:  # cut short: one "?", and this byte is read again
                     self.state = 0
                     self.put(QUESTION)
-                    self.feed(bytes((c,)))
+                    continue
+                self.code = self.code << 6 | c & 0x3F
+                self.need -= 1
+                if not self.need:
+                    self.state = 0
+                    self.put(UNICODE.get(self.code, QUESTION))
             elif c == 24 or c == 26:  # CAN, SUB
                 self.state = 0
             elif self.state == 1:
                 self.escape(c)
-                charset = self.charset  # ESC c resets it
             elif self.state == 2:
                 if 0x40 <= c <= 0x7E:
                     self.state = 0
@@ -426,7 +519,8 @@ class Terminal(io.IOBase):
             else:  # the character set after ESC ( or ESC ): only G0 is used
                 self.state = 0
                 if self.designate == 0x28:
-                    self.charset = charset = LINE_DRAWING if c == 0x30 else None
+                    self.charset = LINE_DRAWING if c == 0x30 else None
+            i += 1
 
     def control(self, c):
         self.pending_wrap, wrapping = False, self.pending_wrap
@@ -479,6 +573,11 @@ class Terminal(io.IOBase):
         self.pending_wrap = False
 
     def csi(self, final):
+        if final == 0x6D:  # m: a program uses the same few colours all the time
+            known = self.colours.get(self.params)
+            if known:
+                self.bold, self.reverse, self.base_fg, self.base_bg, self.fg, self.bg = known
+                return
         private = self.params.startswith("?")
         text = self.params[1:] if private else self.params
         args = []
@@ -527,6 +626,10 @@ class Terminal(io.IOBase):
             self.erase(pos, min(pos + count, self.y * cols + cols))
         elif f == "m":
             self.sgr(args)
+            if self.params.startswith("0;"):  # it begins by a reset: always the same result
+                if len(self.colours) >= 32:
+                    self.colours = {}
+                self.colours[self.params] = (self.bold, self.reverse, self.base_fg, self.base_bg, self.fg, self.bg)
         elif f == "L" or f == "M":
             if self.top <= self.y <= self.bottom:
                 self.scroll(-count if f == "L" else count, self.y)
@@ -621,14 +724,22 @@ class Terminal(io.IOBase):
 
     def alternate(self, on):
         if on and self.alt is None:
-            self.alt = (bytes(self.chars), bytes(self.fgs), bytes(self.bgs), bytes(self.fb),
-                        self.x, self.y)
+            try:
+                pixels = bytes(self.fb)
+            except MemoryError:  # a large screen, or a full heap: drawn again from the grid
+                pixels = None
+            self.alt = (bytes(self.chars), bytes(self.fgs), bytes(self.bgs), pixels, self.x, self.y)
             self.erase(0, self.cols * self.rows)
             self.goto(0, 0)
         elif not on and self.alt is not None:
             chars, fgs, bgs, pixels, x, y = self.alt
             self.alt = None
-            self.chars[:], self.fgs[:], self.bgs[:], self.mv[:] = chars, fgs, bgs, pixels
+            self.chars[:], self.fgs[:], self.bgs[:] = chars, fgs, bgs
+            if pixels:
+                self.mv[:] = pixels
+            else:
+                for i in range(self.cols * self.rows):
+                    self.paint(i % self.cols, i // self.cols, chars[i], fgs[i], bgs[i])
             self.touch(0, self.rows - 1)
             self.goto(x, y)
 

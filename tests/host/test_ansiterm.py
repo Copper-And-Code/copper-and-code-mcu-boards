@@ -103,4 +103,50 @@ show("╔═╗")
 t.text(b"\x1b[?1049hX\x1b[?1049l")
 assert row()[:3] == [L[ord("╔")], L[ord("═")], L[ord("╗")]]
 
+# no memory for a copy of the pixels: the main screen is drawn again from its cells
+show("\x1b[33;44m┌─┐\x1b[0m plain \x1b[7mreverse\x1b[0m")
+before = bytes(t.fb)
+
+
+def no_room(x):
+    if x is t.fb:
+        raise MemoryError
+    return bytes(x)
+
+
+ansiterm.bytes = no_room
+t.text(b"\x1b[?1049hsomething else")
+assert bytes(t.fb) != before
+t.text(b"\x1b[?1049l")
+del ansiterm.bytes
+assert bytes(t.fb) == before, "not the same picture"
+
+# Whole writes take runs of text and sequences in one go, single bytes go through the states
+# of the parser: the same pixels, cells, colours and cursor, whatever comes.
+import random  # noqa: E402
+
+one, other = t, ansiterm.Terminal()
+PIECES = [b"hello", b"a line that goes past the edge", b" ", b"\r\n", b"\n", b"\t", b"\x08", b"\x7f", b"\x80",
+          "─│┌".encode(), "█é€😀".encode(), b"\xe2\x94", b"\xc3", b"\xf0\x9f", b"\xe2A\x80", b"\x1b", b"\x1b[", b"\x1b[3",
+          b"\x1b[?", b"\x1b[\x18", b"\x1b[1\x0a2H", b"\x1b(0", b"\x1b(B", b"\x1b)0", b"\x1b7", b"\x1b8", b"\x1bM", b"\x1bc",
+          b"\x1b]0;t\x07", b"\x1b[?7l", b"\x1b[?7h", b"\x1b[?25l", b"\x1b[?25h", b"\x1b[?1049h", b"\x1b[?1049l", b"\x1b[r",
+          b"\x1b[7m", b"\x1b[0;1;38;5;3;48;5;4m", b"\x1b[0;7;38;5;9;48;5;2m", b"\x1b[33m", b"\x1b[2;3r", b"\x1b[2;7H",
+          b"\x1b[K", b"\x1b[1J", b"\x1b[3X", b"\x1b[2P", b"\x1b[2@", b"\x1b[L", b"\x1b[M", b"\x1b[S", b"\x1b[T", b"\x1b[9C"]
+
+
+def everything(x):
+    return (bytes(x.fb), bytes(x.chars), bytes(x.fgs), bytes(x.bgs), x.x, x.y, x.pending_wrap, x.fg, x.bg,
+            x.bold, x.reverse, x.top, x.bottom)
+
+
+random.seed(1)
+one.write(b"\x1b(B\x1bc")
+other.write(b"\x1b(B\x1bc")
+for _ in range(300):
+    data = b"".join([PIECES[random.randint(0, len(PIECES) - 1)] for _ in range(random.randint(1, 10))])
+    one.write(data)
+    for k in range(len(data)):
+        other.write(data[k : k + 1])
+    assert everything(one) == everything(other), data
+
 print("test_ansiterm: OK")
