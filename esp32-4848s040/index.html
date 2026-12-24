@@ -979,7 +979,7 @@ successor of the archived lvgl-micropython (the STM32 and RP2350 boards followed
   1.29 supports the 5.x series only, not ESP-IDF 6. <code>IDF_PATH</code> must name the ESP-IDF
   checkout.</li>
 <li>The BLE input (<code>blehid</code> and the pointer of <code>display_driver.mouse</code>) comes from the
-  copper-and-code-link repository, <strong>not published yet</strong>: next to this repository, or
+  <a href="https://github.com/Copper-And-Code/copper-and-code-link">copper-and-code-link</a> repository: next to this one, or
   <code>CCLINK_DIR</code>. Without it the image has no BLE input, and the build prints
   <code>built without Copper and Code Link: no BLE input</code>.</li>
 <li>The patches of <code>patches/micropython/</code> apply here too (the same pinned MicroPython as the
@@ -1000,7 +1000,7 @@ successor of the archived lvgl-micropython (the STM32 and RP2350 boards followed
   short time costs in proportion (500 ms every 2 s: 14 %). Measured on 2026-12-04 on an
   ESP32-4848S040, RSSI -61 dBm, a download of 14 s per case with BLE off before and after it,
   by <code>tests/scancost_esp32.py</code> and <code>tests/blecost_esp32.py</code> of the copper-and-code-link
-  repository (not published yet). The figures: <code>docs/log/2026-12-04-esp32-ble-wifi.md</code>.</li>
+  repository. The figures: <code>docs/log/2026-12-04-esp32-ble-wifi.md</code>.</li>
 <li>With a device bonded (<code>/blehid_bonds.json</code>), <code>import display_driver</code> turns BLE on: <code>blehid</code>
   looks for the device (300 ms of scan every 2 s, a direct attempt every 60 s). A program that
   uses <code>bluetooth</code> itself shares the radio with it, and its <code>gap_scan()</code> raises <code>OSError(16)</code>

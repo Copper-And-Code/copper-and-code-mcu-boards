@@ -1117,21 +1117,25 @@ over all of them. <code>dist/</code> keeps the files of earlier builds too, so n
 and check that every image has its zip:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>dist
 <span class="nv">REV</span><span class="o">=</span>v0.1.13<span class="w">                     </span><span class="c1"># the tag of the release</span>
-<span class="nv">files</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.uf2<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.dfu<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.hex<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.bin<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>--<span class="w"> </span>-V13LINK-<span class="k">)</span>
+<span class="nv">files</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.uf2<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.dfu<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.hex<span class="w"> </span>*-<span class="s2">"</span><span class="nv">$REV</span><span class="s2">"</span>.bin<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span>
 <span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nv">$files</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">f</span><span class="p">%.*</span><span class="si">}</span><span class="s2">-licenses.zip"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"no zip for </span><span class="nv">$f</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
 sha256sum<span class="w"> </span><span class="nv">$files</span><span class="w"> </span><span class="k">$(for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="nv">$files</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">f</span><span class="p">%.*</span><span class="si">}</span><span class="s2">-licenses.zip"</span><span class="p">;</span><span class="w"> </span><span class="k">done)</span><span class="w"> </span>&gt;<span class="w"> </span>SHA256SUMS
 </code></pre></div>
-<p>No image of a release holds code of the Copper and Code Link while its repository is not
-public (<code>docs/decisions.md</code>, 2026-12-08):</p>
+<p>The Copper and Code Link in a release (<code>docs/decisions.md</code>, 2026-12-24):</p>
 <ul>
-<li>build the two ESP32 boards with <code>CCLINK_DIR=none</code>, e.g. <code>scripts/build.sh esp32 ESP32_4848S040</code>; its
+<li><code>V13LINK</code> is built from the Link's release that <code>CCLINK_REF</code> of <code>scripts/build.sh</code> names:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--branch<span class="w"> </span>v0.7.0<span class="w"> </span>https://github.com/Copper-And-Code/copper-and-code-link.git<span class="w"> </span>../copper-and-code-link
+scripts/build.sh<span class="w"> </span>stm32<span class="w"> </span>STM32H7_CORE<span class="w"> </span>V13LINK
+</code></pre></div>
+<p>The build prints <code>Copper and Code Link v0.7.0</code>; a line <code>note: the releases are built with ...</code> means
+  that it is not the one. In the text of the release: "<code>STM32H7_CORE-V13LINK</code>: experimental, for a
+  V1.3 with a Pico W companion; tried on one V1.3 with one Pico W";
+- build the two ESP32 boards with <code>CCLINK_DIR=none</code>, e.g. <code>scripts/build.sh esp32 ESP32_4848S040</code>; its
   log says <code>built without Copper and Code Link: no BLE input (CCLINK_DIR=none)</code>, and the image
   froze nothing of the Link:
   <code>grep -c 'blehid/\|cclink/' .work/esp32/micropython/ports/esp32/build-ESP32_4848S040/frozen_content.c</code>
-  prints <code>0</code>;</li>
-<li>leave out <code>V13LINK</code> (<code>STM32H7_CORE-V13LINK-*</code>): the STM32H7_CORE's images of a release are
-  <code>V10</code> and <code>V13</code>.</li>
-</ul>
+  prints <code>0</code>.</p>
 <p>The zip is made by <code>scripts/licenses.py</code> from <code>licenses/</code> and the pinned sources: see the
 comment at its top. A board it has no list for (the STM32F769I-DISCO, for now) gets no zip,
 and must not go in a release without one.</p>

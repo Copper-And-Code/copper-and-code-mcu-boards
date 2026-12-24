@@ -923,8 +923,9 @@ Copper-And-Code fork (see <code>docs/target.md</code>); before that the archived
   <code>BOARD_VARIANT=V10|V13</code> (required). <code>scripts/build.sh stm32 &lt;BOARD&gt; [VARIANT]</code>.</li>
 <li><code>V13LINK</code>: the V1.3 with a Copper and Code Link companion on USART2 (<code>manifest_link.py</code>,
   taken by the variant itself). It freezes the Link's host modules from the
-  copper-and-code-link repository, <strong>not published yet</strong>: next to this repository, or
-  <code>CCLINK_DIR</code>; without it the build stops. <code>V10SAFE</code>: a diagnostic V1.0 that runs neither
+  <a href="https://github.com/Copper-And-Code/copper-and-code-link">copper-and-code-link</a> repository, at the
+  release that <code>CCLINK_REF</code> of <code>scripts/build.sh</code> names: next to this repository, or <code>CCLINK_DIR</code>;
+  without it the build stops. <strong>Experimental</strong>: tried on one V1.3 with one Pico W. <code>V10SAFE</code>: a diagnostic V1.0 that runs neither
   <code>boot.py</code> nor <code>main.py</code>.</li>
 <li><strong>Binding:</strong> <code>scripts/build.sh</code> clones omnipython-lvgl at a pinned commit (<code>OPL_SHA</code>)
   into <code>$WORK_DIR/omnipython-lvgl</code> and passes <code>LVMP_DIR=.../ports/micropython</code>, with
@@ -1286,6 +1287,11 @@ the sound plays in the background either way.</p>
 <p>On the V1.0 VREF+ is wired on the board: <code>machine.ADC</code> reads VDDA 3.37 V and the chip at
 34.5 °C. PA5 is free there too: it follows the internal pull-up and pull-down. Wire the
 amplifier the same way.</p>
+<p>With an LM386 module, use it at a gain of 20: without the capacitor between its pins 1 and 8
+(10 uF on the module tried, gain 200). At 200 a V1.3 gave a loud noise that followed what the
+board did, not the DAC's value (the same at 0, 2048 and 4095): louder with a picture on the
+screen than with a black one, a hum with LVGL's 5 ms service and a crackle with the refresh of
+the panel. Taking out the capacitor, gain 20, removed it.</p>
 <ul>
 <li><code>pyb.DAC.write_timed</code> in circular mode: TIM6 at the sample rate (22050 Hz for tones,
   the file's rate for a WAV), DMA1 stream 6 from a ring of 8192 samples in the GC heap.</li>

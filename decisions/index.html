@@ -719,6 +719,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#2026-12-24-v13link-goes-in-the-releases-as-experimental" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-24: V13LINK goes in the releases, as experimental
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -799,6 +810,22 @@ drop <code>patches/omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch</code>, 
 (<code>scripts/licenses.py</code>), run the hardware tests, and tell Studio and the Linux boards. Until then
 the fork is the source of the binding; after it, the fork stays only as the place for a future fix
 of ours that PyDevices has not taken yet.</p>
+<h2 id="2026-12-24-v13link-goes-in-the-releases-as-experimental">2026-12-24: V13LINK goes in the releases, as experimental<a class="headerlink" href="#2026-12-24-v13link-goes-in-the-releases-as-experimental" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/Copper-And-Code/copper-and-code-link">copper-and-code-link</a> is public, under
+the MIT license, so an image can freeze its host modules and say where their source is. This entry
+replaces the one of 2026-12-08 about it. Decided:</p>
+<ul>
+<li>a release carries <code>STM32H7_CORE-V13LINK-&lt;version&gt;</code> next to <code>V10</code> and <code>V13</code>, marked <strong>experimental</strong>:
+  tried on one V1.3 with one Pico W. Who has no companion wants <code>V13</code>;</li>
+<li>the release of the Link is pinned, <code>CCLINK_REF</code> in <code>scripts/build.sh</code>, and built from its tag. The
+  build prints the version it found and says when it is another one;</li>
+<li>the image's <code>licenses.zip</code> names the Link and holds its license. The companion's own firmware (the
+  Pico W's) is not in our releases: its radio stack is under other terms, and it is a matter of the
+  Link's repository;</li>
+<li>the STM32H7_CORE V1.0 gets no such image: it has never been tried with a companion;</li>
+<li>the ESP32 images of the releases stay without BLE input (<code>CCLINK_DIR=none</code>): the reason of
+  2026-12-08 is gone, but a release image with it has not been through the tests. To decide apart.</li>
+</ul>
 
 
 
