@@ -1,14 +1,15 @@
 # copper-and-code-mcu-boards
 
 **Status:** the latest release is
-[v0.1.18](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.18)
-(2026-12-23): the OV02C10 camera driver of the JC1060P470C-I-W-Y says it is changed here, as
-Apache-2.0 asks. Its code is that of
+[v0.1.19](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.19)
+(2026-12-24): a new image, **V13LINK**, experimental: the STM32H7_CORE V1.3 with WiFi and Bluetooth
+through a Raspberry Pi Pico W, the [Copper and Code Link](https://github.com/Copper-And-Code/copper-and-code-link).
+The code of the other images is that of
 [v0.1.17](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.17)
-(the same day: the display driver no longer loses a Ctrl-C, and on the ESP32 boards the screen no
-longer stops when MicroPython's schedule queue is full): built in the same place, six images are
-byte-identical to v0.1.17's, and the JC1060P470C-I-W-Y's differs only in line numbers of the
-driver's error messages and in its checksums. What was tried on a board, from the logs:
+(2026-12-23: the display driver no longer loses a Ctrl-C, and on the ESP32 boards the screen no
+longer stops when MicroPython's schedule queue is full): built in the same place on the same day, six
+are byte-identical to v0.1.17's, and the JC1060P470C-I-W-Y's differs only in line numbers of the
+camera driver's error messages and in its checksums. What was tried on a board, from the logs:
 
 - **JC1060P470C-I-W-Y:** the v0.1.17 image: a 15 min soak at 60.92 fps, the Ctrl-C and the full
   queue, the start from power off ([log](docs/log/esp32-ctrlc-2026-12-22.md)). On v0.1.16 speed, camera,
@@ -22,19 +23,22 @@ driver's error messages and in its checksums. What was tried on a board, from th
   ([log](docs/log/driver-fixes-V13-2026-12-22.md)). On v0.1.16 board checks with the SD card, soft resets, LVGL
   and the GC, speed, touch ([log](docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md)). The sound calls on v0.1.14
   ([log](docs/log/v13-v0.1.14-2026-12-11.txt)).
+- **STM32H7_CORE V1.3 with a Pico W (V13LINK, experimental):** one V1.3 with one Pico W, on 2026-12-23,
+  an image from the same firmware sources with the Link 0.7.0: the Link's tests, 4 hours unattended
+  with no error, a Bluetooth keyboard and a mouse ([results](https://github.com/Copper-And-Code/copper-and-code-link/blob/v0.7.0/docs/gates.md)).
 - **Waveshare RP2350-Touch-LCD-4:** the v0.1.17 image, at 480x480: a 15 min soak at 57.74 fps
   ([log](docs/log/soak-rp2350-4848S040-2026-12-23.md)), the Ctrl-C, also in the shell and the editors
   ([log](docs/log/driver-ctrlc-2026-12-22.md)). On v0.1.16 board checks, LVGL, touch
   ([log](docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md)). At 240x240, the
   board as Waveshare sells it, not tried since 2026-11-20, on LVGL 9.5
   ([log](docs/log/rp2350-nopsram-b20bb72-2026-11-20.txt)).
-- **STM32H7_CORE V1.0:** v0.1.17 and v0.1.18 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
+- **STM32H7_CORE V1.0:** v0.1.17 to v0.1.19 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
   soft resets, LVGL and the GC, the panel at 57.98 fps, the sound calls with no amplifier
   ([log](docs/log/v10-v0.1.14-2026-12-11.txt)). Touch, speed, flash writes and a 15 min soak on the
   build of main at 3c433cd ([log](docs/log/v10-3c433cd-2026-12-11.txt)).
-- **DEV190806042:** v0.1.17 and v0.1.18 not tried. Last tried on 2026-11-20 with a development build on
+- **DEV190806042:** v0.1.17 to v0.1.19 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt)).
-- **FK743M5-XIH6:** v0.1.17 and v0.1.18 not tried. Last tried on 2026-11-20 with a development build on
+- **FK743M5-XIH6:** v0.1.17 to v0.1.19 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) ([log](docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt)).
 
 How this project was built, by whom and with which limits: [docs/how-it-was-built.md](docs/how-it-was-built.md).
@@ -92,7 +96,7 @@ menu of apps (ESP32-4848S040, JC1060P470C-I-W-Y, STM32H7_CORE).
 | Board | MCU | Display | State |
 |---|---|---|---|
 | [Waveshare RP2350-Touch-LCD-4](boards/rp2/WAVESHARE_RP2350_TOUCH_LCD_4/README.md) | RP2350B | 4" 480x480 RGB (ST7701S), GT911 touch | works, tested on hardware. Two resolutions, chosen at boot: **240x240** (shown as 2x2 pixels) as Waveshare ships it; **480x480** with an 8 MB QSPI PSRAM (APS6404L) soldered on the empty U9 footprint (since v0.1.8). At 480x480: 57.80 fps and touch on v0.1.16, a 15 min soak on v0.1.17. At 240x240: 57.73 fps and a 1 h soak on 2026-11-10, on omnipython-lvgl c34fbee (LVGL 9.5) |
-| [STM32H7_CORE V1.3](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58.00 fps, SD card and touch on v0.1.16 (2026-12-19); a 15 min soak on v0.1.17 (2026-12-23) |
+| [STM32H7_CORE V1.3](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 58.00 fps, SD card and touch on v0.1.16 (2026-12-19); a 15 min soak on v0.1.17 (2026-12-23). WiFi and Bluetooth with a Pico W: `V13LINK`, experimental, since v0.1.19 |
 | [STM32H7_CORE V1.0](docs/stm32h743.md) | STM32H743 | RGB panel on LTDC (1024x600 tested), GT911 touch | works, tested on hardware: 57.98 fps on v0.1.14; touch and a 15 min soak on main at 3c433cd (2026-12-11) |
 | [ESP32-4848S040](docs/esp32-4848s040.md) | ESP32-S3 | 4" 480x480 RGB (ST7701), GT911 touch | works, tested on hardware: 42.28 fps, a 15 min soak on v0.1.17 (2026-12-23); touch and audio on a build of 2026-12-18; SD card on v0.1.7 (2026-11-21) |
 | [JC1060P470C-I-W-Y](docs/jc1060p470.md) (Guition) | ESP32-P4 (rev. 3) | 7" 1024x600 MIPI-DSI (JD9165), GT911 touch | works, tested on hardware, since v0.1.16: 60.8 fps, touch, audio and microphone (ES8311), microSD, Ethernet, Wi-Fi through the ESP32-C6, camera; a 15 min soak on v0.1.17 (2026-12-23). On the bench one board needed both USB cables at full backlight. Not tested: RS485, the BLE input |

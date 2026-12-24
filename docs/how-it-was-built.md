@@ -74,10 +74,11 @@ These are three of the errors found so far, each found in a different way.
 - **Independent tests.** The tests on the boards were written by the same kind of agent that
   wrote the code, so a wrong assumption can sit in both. They run only on the author's boards,
   not in the continuous integration.
-- **v0.1.18 on every board.** The STM32H7_CORE V1.0, the DEV190806042 and the FK743M5-XIH6 were
-  not tried on v0.1.17 or v0.1.18. The V1.0 was last tried on 2026-12-11 (v0.1.14), the other two on
+- **v0.1.19 on every board.** The STM32H7_CORE V1.0, the DEV190806042 and the FK743M5-XIH6 were
+  not tried on v0.1.17 to v0.1.19. The V1.0 was last tried on 2026-12-11 (v0.1.14), the other two on
   2026-11-20, on a development build with LVGL 9.5. The RP2350-Touch-LCD-4 at 240x240, as
-  Waveshare sells it, was not tried on either of them.
+  Waveshare sells it, was not tried on them either. V13LINK, the V1.3's image with the
+  Copper and Code Link, was tried on one V1.3 with one Pico W.
 - **Other users.** The repository records no test by anyone but the author: no issue has been
   opened, and every pull request is his. How many people have tried the firmware is not known.
 
@@ -87,8 +88,8 @@ Work started on 2026-10-29 with the Waveshare RP2350-Touch-LCD-4, in a repositor
 mpy-lvgl-boards. The STM32H743 boards came on 2026-11-02, the ESP32-4848S040 on 2026-11-05.
 
 The repository was published on GitHub on 2026-11-05, with its history from the first commit,
-on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. By 2026-12-23 there
-had been 19 releases, v0.1.0 to v0.1.18 (2026-12-23).
+on the day of the first release, v0.1.0. On 2026-11-21 it took its current name. By 2026-12-24 there
+had been 20 releases, v0.1.0 to v0.1.19 (2026-12-24).
 
 Up to 2026-12-08 the commits went to `main` directly. Since then each change is a pull request
 merged with "Squash and merge", so one commit of `main` can stand for several commits of its
