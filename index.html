@@ -869,14 +869,15 @@ the patches of <code>patches/</code> listed in the
 </div>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
 <p>The latest release is
-<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.18">v0.1.18</a>
-(2026-12-23): the OV02C10 camera driver of the JC1060P470C-I-W-Y says it is changed here, as
-Apache-2.0 asks. Its code is that of
+<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.19">v0.1.19</a>
+(2026-12-24): a new image, <strong>V13LINK</strong>, experimental: the STM32H7_CORE V1.3 with WiFi and Bluetooth
+through a Raspberry Pi Pico W, the <a href="https://github.com/Copper-And-Code/copper-and-code-link">Copper and Code Link</a>.
+The code of the other images is that of
 <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/releases/tag/v0.1.17">v0.1.17</a>
-(the same day: the display driver no longer loses a Ctrl-C, and on the ESP32 boards the screen no
-longer stops when MicroPython's schedule queue is full): built in the same place, six images are
-byte-identical to v0.1.17's, and the JC1060P470C-I-W-Y's differs only in line numbers of the
-driver's error messages and in its checksums. What was tried on a board, from the logs:</p>
+(2026-12-23: the display driver no longer loses a Ctrl-C, and on the ESP32 boards the screen no
+longer stops when MicroPython's schedule queue is full): built in the same place on the same day, six
+are byte-identical to v0.1.17's, and the JC1060P470C-I-W-Y's differs only in line numbers of the
+camera driver's error messages and in its checksums. What was tried on a board, from the logs:</p>
 <ul>
 <li><strong>JC1060P470C-I-W-Y:</strong> the v0.1.17 image: a 15 min soak at 60.92 fps, the Ctrl-C and the full
   queue, the start from power off (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/esp32-ctrlc-2026-12-22.md">log</a>). On v0.1.16 speed, camera,
@@ -890,19 +891,22 @@ driver's error messages and in its checksums. What was tried on a board, from th
   (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/driver-fixes-V13-2026-12-22.md">log</a>). On v0.1.16 board checks with the SD card, soft resets, LVGL
   and the GC, speed, touch (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md">log</a>). The sound calls on v0.1.14
   (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-v0.1.14-2026-12-11.txt">log</a>).</li>
+<li><strong>STM32H7_CORE V1.3 with a Pico W (V13LINK, experimental):</strong> one V1.3 with one Pico W, on 2026-12-23,
+  an image from the same firmware sources with the Link 0.7.0: the Link's tests, 4 hours unattended
+  with no error, a Bluetooth keyboard and a mouse (<a href="https://github.com/Copper-And-Code/copper-and-code-link/blob/v0.7.0/docs/gates.md">results</a>).</li>
 <li><strong>Waveshare RP2350-Touch-LCD-4:</strong> the v0.1.17 image, at 480x480: a 15 min soak at 57.74 fps
   (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/soak-rp2350-4848S040-2026-12-23.md">log</a>), the Ctrl-C, also in the shell and the editors
   (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/driver-ctrlc-2026-12-22.md">log</a>). On v0.1.16 board checks, LVGL, touch
   (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v13-rp2350-before-v0.1.16-2026-12-19.md">log</a>). At 240x240, the
   board as Waveshare sells it, not tried since 2026-11-20, on LVGL 9.5
   (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/rp2350-nopsram-b20bb72-2026-11-20.txt">log</a>).</li>
-<li><strong>STM32H7_CORE V1.0:</strong> v0.1.17 and v0.1.18 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
+<li><strong>STM32H7_CORE V1.0:</strong> v0.1.17 to v0.1.19 not tried. The v0.1.14 image tried on 2026-12-11: board checks,
   soft resets, LVGL and the GC, the panel at 57.98 fps, the sound calls with no amplifier
   (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v10-v0.1.14-2026-12-11.txt">log</a>). Touch, speed, flash writes and a 15 min soak on the
   build of main at 3c433cd (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/v10-3c433cd-2026-12-11.txt">log</a>).</li>
-<li><strong>DEV190806042:</strong> v0.1.17 and v0.1.18 not tried. Last tried on 2026-11-20 with a development build on
+<li><strong>DEV190806042:</strong> v0.1.17 to v0.1.19 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/dev-flash-v0.1.8-dirty-2026-11-20.txt">log</a>).</li>
-<li><strong>FK743M5-XIH6:</strong> v0.1.17 and v0.1.18 not tried. Last tried on 2026-11-20 with a development build on
+<li><strong>FK743M5-XIH6:</strong> v0.1.17 to v0.1.19 not tried. Last tried on 2026-11-20 with a development build on
   LVGL 9.5 (v0.1.8-dirty) (<a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/docs/log/fk-flash-v0.1.8-dirty-2026-11-20.txt">log</a>).</li>
 </ul>
 <h2 id="boards">Boards<a class="headerlink" href="#boards" title="Permanent link">&para;</a></h2>
@@ -926,19 +930,19 @@ driver's error messages and in its checksums. What was tried on a board, from th
 <td><a href="stm32h743/">STM32H7_CORE V1.3 and V1.0</a></td>
 <td>STM32H743</td>
 <td>RGB panel on LTDC, 1024x600 tested, touch</td>
-<td>works, 58 fps (V1.3 on v0.1.17, V1.0 on v0.1.14); sound from the DAC on PA5 (<a href="stm32h743/#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13">Sound</a>)</td>
+<td>works, 58 fps (V1.3 on v0.1.17, V1.0 on v0.1.14); sound from the DAC on PA5 (<a href="stm32h743/#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13">Sound</a>); on the V1.3 WiFi and Bluetooth with a Pico W, experimental (<a href="https://github.com/Copper-And-Code/copper-and-code-link">Copper and Code Link</a>)</td>
 </tr>
 <tr>
 <td><a href="stm32h743/">DEV190806042</a></td>
 <td>STM32H743</td>
 <td>RGB panel on LTDC, 1024x600 tested, touch</td>
-<td>works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.17 and v0.1.18 not tried</td>
+<td>works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.17 to v0.1.19 not tried</td>
 </tr>
 <tr>
 <td><a href="stm32h743/">FK743M5-XIH6</a></td>
 <td>STM32H743</td>
 <td>RGB panel on LTDC, 1024x600 tested, touch</td>
-<td>works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.17 and v0.1.18 not tried</td>
+<td>works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.17 to v0.1.19 not tried</td>
 </tr>
 <tr>
 <td><a href="esp32-4848s040/">ESP32-4848S040</a></td>
