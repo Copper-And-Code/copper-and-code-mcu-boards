@@ -21,6 +21,7 @@ jobs:
         include:
           - { board: STM32H7_CORE, variant: V10 }
           - { board: STM32H7_CORE, variant: V13 }
+          - { board: STM32H7_CORE, variant: V13LINK }   # experimental: with the Copper and Code Link
           - { board: DEV190806042, variant: "" }
           - { board: FK743M5-XIH6, variant: "" }
     steps:
@@ -33,6 +34,12 @@ jobs:
         with:
           path: .work/tools
           key: xpack-arm-none-eabi-gcc-${{ hashFiles('scripts/build.sh') }}
+
+      - name: Copper and Code Link, at the release that scripts/build.sh names
+        if: matrix.variant == 'V13LINK'
+        run: |
+          ref=$(sed -n 's/^CCLINK_REF=//p' scripts/build.sh)
+          git clone -q --depth 1 --branch "$ref" https://github.com/Copper-And-Code/copper-and-code-link.git ../copper-and-code-link
 
       - name: Build
         run: scripts/build.sh stm32 ${{ matrix.board }} ${{ matrix.variant }}

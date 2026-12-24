@@ -194,21 +194,28 @@ and check that every image has its zip:
 ```bash
 cd dist
 REV=v0.1.13                     # the tag of the release
-files=$(ls *-"$REV".uf2 *-"$REV".dfu *-"$REV".hex *-"$REV".bin 2>/dev/null | grep -v -- -V13LINK-)
+files=$(ls *-"$REV".uf2 *-"$REV".dfu *-"$REV".hex *-"$REV".bin 2>/dev/null)
 for f in $files; do [ -f "${f%.*}-licenses.zip" ] || echo "no zip for $f"; done
 sha256sum $files $(for f in $files; do echo "${f%.*}-licenses.zip"; done) > SHA256SUMS
 ```
 
-No image of a release holds code of the Copper and Code Link while its repository is not
-public (`docs/decisions.md`, 2026-12-08):
+The Copper and Code Link in a release (`docs/decisions.md`, 2026-12-24):
 
+- `V13LINK` is built from the Link's release that `CCLINK_REF` of `scripts/build.sh` names:
+
+  ```bash
+  git clone --depth 1 --branch v0.7.0 https://github.com/Copper-And-Code/copper-and-code-link.git ../copper-and-code-link
+  scripts/build.sh stm32 STM32H7_CORE V13LINK
+  ```
+
+  The build prints `Copper and Code Link v0.7.0`; a line `note: the releases are built with ...` means
+  that it is not the one. In the text of the release: "`STM32H7_CORE-V13LINK`: experimental, for a
+  V1.3 with a Pico W companion; tried on one V1.3 with one Pico W";
 - build the two ESP32 boards with `CCLINK_DIR=none`, e.g. `scripts/build.sh esp32 ESP32_4848S040`; its
   log says `built without Copper and Code Link: no BLE input (CCLINK_DIR=none)`, and the image
   froze nothing of the Link:
   `grep -c 'blehid/\|cclink/' .work/esp32/micropython/ports/esp32/build-ESP32_4848S040/frozen_content.c`
-  prints `0`;
-- leave out `V13LINK` (`STM32H7_CORE-V13LINK-*`): the STM32H7_CORE's images of a release are
-  `V10` and `V13`.
+  prints `0`.
 
 The zip is made by `scripts/licenses.py` from `licenses/` and the pinned sources: see the
 comment at its top. A board it has no list for (the STM32F769I-DISCO, for now) gets no zip,

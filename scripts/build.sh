@@ -44,6 +44,8 @@ MPY_SHA=0fd6c573ea815774668bbb16b8e197c8822368b2
 # omnipython-lvgl, the successor of lvgl-micropython, at the commit of build_esp32.sh.
 OPL_URL=https://github.com/Copper-And-Code/omnipython-lvgl.git  # the fork of PyDevices/omnipython-lvgl
 OPL_SHA=2e14f26b860c3f8660f2924a470fd683816837a5  # v9.6.3-cac.1: 9.6.3 (LVGL 9.6) with the fix of a NULL from a constructor
+# Copper and Code Link, whose host modules V13LINK freezes: the release that ours are built with.
+CCLINK_REF=v0.7.0
 XPACK_VER=15.2.1-1.1
 XPACK_SHA256=da6a49ad4003944b823c6c93702a8787c922ab34bd7e918ec0eaf6933a9b1ff6   # linux-x64
 
@@ -195,6 +197,19 @@ if compgen -G "$REPO/patches/micropython/*.patch" >/dev/null; then
     export MICROPY_GIT_HASH
 fi
 
+# V13LINK: the repository that manifest_link.py takes the Link's modules from, and its version.
+LINK_ARGS=()
+if [[ $BOARD-$VARIANT == STM32H7_CORE-V13LINK ]]; then
+    dir=${CCLINK_DIR:-$REPO/../copper-and-code-link}
+    [[ -f $dir/host/boot/cclink_boot.py ]] || die "V13LINK needs the copper-and-code-link repository, not found in $dir: put it next to this repository or set CCLINK_DIR"
+    CCLINK_DIR=$(cd "$dir" && pwd)
+    export CCLINK_DIR
+    link_ver=$(git -C "$CCLINK_DIR" describe --tags --always --dirty 2>/dev/null || echo unknown)
+    log "Copper and Code Link $link_ver in $CCLINK_DIR"
+    [[ $link_ver == "$CCLINK_REF" ]] || echo "note: the releases are built with $CCLINK_REF"
+    LINK_ARGS=(--link "$CCLINK_DIR" --link-ver "$link_ver")
+fi
+
 log "submodules"
 make -C "$MPY/ports/$PORT" "${MAKE_ARGS[@]}" submodules >/dev/null
 log "mpy-cross"
@@ -223,7 +238,7 @@ case $PORT in
 esac
 lic=$NAME-$REV-licenses.zip
 python3 "$REPO/scripts/licenses.py" "$PORT" "$BOARD" "$MAP" "$REPO/dist/$lic" \
-    --mpy "$MPY" --opl "$OPL_DIR" --mpy-ref "$MPY_REF" --opl-sha "$OPL_SHA"
+    --mpy "$MPY" --opl "$OPL_DIR" --mpy-ref "$MPY_REF" --opl-sha "$OPL_SHA" "${LINK_ARGS[@]}"
 [[ ! -f $REPO/dist/$lic ]] || (cd "$REPO/dist" && sha256sum "$lic" > "$lic.sha256")
 echo "  micropython $MPY_REF, omnipython-lvgl ${OPL_SHA:0:7}"
 arm-none-eabi-size "$MPY/ports/$PORT/$BUILD/firmware.elf"

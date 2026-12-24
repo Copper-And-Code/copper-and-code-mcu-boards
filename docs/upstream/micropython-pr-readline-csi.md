@@ -26,9 +26,9 @@ is dropped and the `~` typed; for Ctrl+Left the `;` is dropped and `5D` typed.
 `patches/micropython/0003-readline-drop-unknown-csi-sequences.patch` (branch `companion`): in
 the state after a parameter digit, more parameter bytes (ECMA-48 0x30-0x3F) are read up to the
 final byte and the sequence is dropped. The patch names its test:
-`tests/test_readline_xterm.py` of copper-and-code-link, on unix builds; that repository is not
-public, so the test must come with the pull request (MicroPython's `tests/` has REPL tests to
-follow).
+`tests/test_readline_xterm.py` of
+[copper-and-code-link](https://github.com/Copper-And-Code/copper-and-code-link), on unix builds; the
+pull request needs the test with it (MicroPython's `tests/` has REPL tests to follow).
 
 ## Versions
 
