@@ -62,7 +62,7 @@ menus and in the apps:
 
 At power-on a key, as a touch, gives the shell instead of the app of power-on. In a text area the
 keyboard types, with the US layout. The keyboard's text goes to the shell only while the shell is
-on the screen: what is typed in a menu or an app does not reach it. An app that reads the gamepad
+on the screen, or while Quick waits for a key over a program's own screen: what is typed in a menu or an app does not reach it. An app that reads the gamepad
 itself, as with the Gamepad block of Copper and Code Studio, has it alone: only F12 and Home are
 still the home's. Tried in the simulator with a stand-in for the companion; not on the board yet.
 Without the companion's module `cclink` (the ESP32-4848S040, the V1.0) `keynav.py` does nothing.
@@ -84,7 +84,10 @@ Studio's apps (`/cac_settings.json` on the flash, written by its Settings app). 
 brightness at every start and, before an app, connects to the best saved network in range. Without
 `cac_settings.py` on the board the home works all the same, without either. The Settings app also
 keeps there the app of power-on, in the section `home`, and the language, in the section `general`:
-the home and the games of `examples/` speak English or Italian with it. An app gets its own copy of
+the home and the games of `examples/` speak English or Italian with it. On a board used with a
+keyboard, `"terminal_tap": false` in the section `home` keeps a tap by mistake on the terminal from
+leaving an editor for the menu: `{"home": {"terminal_tap": false}}`. The menu then opens as in the
+apps, with a pull down from the top edge and a tap on the home button. An app gets its own copy of
 `cac_settings.py`, from its folder: the one `boot.py` imported from the flash may be older.
 
 ## How it starts an app

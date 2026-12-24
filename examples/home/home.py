@@ -353,7 +353,11 @@ def _terminal_shown():
         return False
     import ansiterm
 
-    return ansiterm.term is not None and lv.screen_active() == ansiterm.term.screen
+    term = ansiterm.term
+    if term is None:
+        return False
+    # Quick waits for a key over the screen of the program it ran
+    return getattr(term, "wants_keys", False) or lv.screen_active() == term.screen
 
 
 def _back():
@@ -383,8 +387,19 @@ def _on_terminal(screen):
     screen.add_event_cb(lambda e: menu(), lv.EVENT.CLICKED, None)
 
 
+def _terminal_tap():
+    # "terminal_tap" in the section "home" of cac_settings.json: false for a board used with a
+    # keyboard, where a tap by mistake on the terminal would leave the editor for the menu.
+    shared = _cac_settings()
+    return not shared or shared.section("home").get("terminal_tap", True) is not False
+
+
 def _hook_terminal():
     # Every terminal screen opens the menu on a tap, also one built again after an app deleted it.
+    # With terminal_tap false it does not: the home button does, pulled down as in the apps.
+    if not _terminal_tap():
+        _home_button(menu)
+        return
     import ansiterm
 
     build = ansiterm.Terminal.build
@@ -413,7 +428,7 @@ _was_pressed = False
 _hide_at = 0
 
 
-def _home_button():
+def _home_button(action=None):
     # The home button is hidden while the app runs, so it covers nothing of the app and takes none
     # of its touches. A pull down from the top edge of the screen shows it at the top centre, over
     # every screen, for HOME_SHOW_MS; a tap on it goes home. It is shown too for the first seconds
@@ -421,6 +436,7 @@ def _home_button():
     # while to start (a network to reach) would otherwise cover it before it was seen. A thin bar
     # along the top edge comes with it, to show where a pull begins. A timer reads the touch screen
     # directly instead of an object catching touches: the app gets every touch as before.
+    # Over the shell's terminal (action given) there is no app to wait for: the hint comes at once.
     global _home, _bar, _touch, _point, _hide_at, _first
     bar = lv.obj(lv.layer_top())
     bar.remove_style_all()
@@ -438,12 +454,16 @@ def _home_button():
     b.set_style_bg_opa(170, 0)
     b.set_style_shadow_width(0, 0)
     _label(b, lv.SYMBOL.HOME, 24, 0xFFFFFF).center()
-    b.add_event_cb(lambda e: go_home(), lv.EVENT.CLICKED, None)
+    b.add_event_cb(lambda e: action() if action else go_home(), lv.EVENT.CLICKED, None)
     _home = b
     if keynav is not None:
         keynav.skip.append(b)  # never focused: F12 and the gamepad's Home do what it does
     _point = lv.point_t()
     _touch = getattr(display_driver, "indev", None)  # the GT911, None without a touch screen
+    if action:
+        _hide_at = time.ticks_add(time.ticks_ms(), HOME_SHOW_MS)
+        lv.timer_create(_watch_touch, 30, None)
+        return
     screen = lv.screen_active()
     _first = [screen, screen.get_child_count(), time.ticks_ms(), False]
     # The app loads a screen of its own: an event, as two wrappers of one LVGL object need not be equal.

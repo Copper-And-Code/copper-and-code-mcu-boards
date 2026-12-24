@@ -1,0 +1,7 @@
+# 2026-12-22 13:59:42 port=/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0 file=/qlib/shell.py repeat=30 start=None
+# boot:  | [K[1;32mmpy@esp32[0m:[1;34m/qlib[0m$ 
+long    30 Ctrl-C, prompt back in 0.10 s on average, 0.10 s at most, tracebacks 0
+output  30 Ctrl-C, prompt back in 0.42 s on average, 0.75 s at most, tracebacks 0
+line    30 Ctrl-C, prompt back in 0.05 s on average, 0.05 s at most, tracebacks 0
+edge    30 Ctrl-C, prompt back in 0.13 s on average, 0.15 s at most, tracebacks 0
+RESULT: OK

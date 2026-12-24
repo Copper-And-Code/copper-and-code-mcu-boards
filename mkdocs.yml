@@ -66,6 +66,7 @@ nav:
   - Installing with DFU (STM32): flash-dfu.md
   - The display_driver contract: display-driver.md
   - Examples: examples.md
+  - "Quick: an editor on the board": quick.md
   - Building: target.md
   - "RP2350: performance and memory": rp2350-touch-lcd4.md
   - "Hardware: a box for the RP2350 board": hardware/rp2350-touch-lcd4-box.md

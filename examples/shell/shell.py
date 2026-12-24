@@ -704,17 +704,27 @@ def run_program(path, args):
     else:
         with open(path) as f:
             code = f.read()
+    e = run_code(code, path, args)
+    if e:
+        sys.print_exception(e)
+
+
+def run_code(code, path, args, env=None):
+    """The text of a program (None: the .mpy at path) in this session, its names in env. The
+    exception that ended it, or None; a Ctrl-C goes to the caller."""
+    env = {} if env is None else env
+    env.update({"__name__": "__main__", "__file__": path, "print": checked_print})
     saved = sys.argv[:]
     sys.argv[:] = [path] + args
     try:
         if code is None:
             run_compiled(path, args)
         else:
-            exec(code, {"__name__": "__main__", "__file__": path, "print": checked_print})
+            exec(compile(code, path, "exec"), env)  # the traceback names the file
     except SystemExit:
         pass
     except Exception as e:
-        sys.print_exception(e)
+        return e
     finally:
         sys.argv[:] = saved
         micropython.kbd_intr(3)  # the program may have taken Ctrl-C

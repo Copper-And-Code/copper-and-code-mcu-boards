@@ -1,0 +1,4 @@
+# 2026-12-23 06:56:51 port=/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_80:F1:B2:D8:28:D0-if00 reps=15
+# startup Ctrl-C: a key in the editor 18, stopped the command 12
+# done per case: {'vi-normal': 15, 'vi-insert': 15, 'edit-copy': 15, 'vi-startup': 15, 'edit-startup': 15}
+RESULT: OK
