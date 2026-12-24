@@ -16,7 +16,7 @@
         <link rel="prev" href="../display-driver/">
       
       
-        <link rel="next" href="../target/">
+        <link rel="next" href="../quick/">
       
       
         
@@ -546,6 +546,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../quick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick: an editor on the board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../target/" class="md-nav__link">
         
   
@@ -766,7 +793,7 @@ STM32H7_CORE V1.3 on the bench (CH340 on UART1, DTR/RTS wired to BOOT0/NRST):
 </tr>
 <tr>
 <td><a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/tree/main/examples/shell">shell/</a></td>
-<td>a Linux-like shell on the screen, keyboard from a terminal on the serial port: files, pipes, wildcards, history, Tab; with <code>vi</code> and a friendlier <code>edit</code>, and an ANSI terminal module for your own programs. The font in <code>ansifont.py</code> is under the <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/shell/OFL.txt">SIL OFL</a>. Goes in <code>/</code> (<code>shell.py</code>, <code>ansiterm.py</code>, <code>ansifont.py</code>) and <code>/bin</code> (<code>vi.py</code>, <code>edit.py</code>), then <code>import shell; shell.main()</code>. On the RP2350 (no PSRAM) copy <code>shell</code>, <code>ansiterm</code> and <code>ansifont</code> compiled with <code>mpy-cross</code> (<code>.mpy</code>): compiled on the board they leave too little heap for the terminal's 115 KB framebuffer (MemoryError)</td>
+<td>a Linux-like shell on the screen, keyboard from a terminal on the serial port: files, pipes, wildcards, history, Tab; with <code>vi</code>, a friendlier <code>edit</code> and <a href="../quick/">Quick</a>, an editor in windows that runs the program on the board (<code>quick.py</code> in <code>/bin</code>, <code>tui.py</code> in <code>/lib</code>), and an ANSI terminal module for your own programs. The font in <code>ansifont.py</code> is under the <a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/shell/OFL.txt">SIL OFL</a>. Goes in <code>/</code> (<code>shell.py</code>, <code>ansiterm.py</code>, <code>ansifont.py</code>) and <code>/bin</code> (<code>vi.py</code>, <code>edit.py</code>), then <code>import shell; shell.main()</code>. On the RP2350 (no PSRAM) copy <code>shell</code>, <code>ansiterm</code> and <code>ansifont</code> compiled with <code>mpy-cross</code> (<code>.mpy</code>): compiled on the board they leave too little heap for the terminal's 115 KB framebuffer (MemoryError)</td>
 </tr>
 <tr>
 <td><a href="https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/examples/weather.py">weather.py</a></td>
