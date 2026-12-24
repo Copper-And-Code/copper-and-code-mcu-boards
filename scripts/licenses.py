@@ -4,6 +4,7 @@
 
     scripts/licenses.py <port> <BOARD> <map> <out.zip> --mpy DIR --opl DIR
                         --mpy-ref v1.29.0 --opl-sha <sha> [--idf-ver 5.5.2]
+                        [--link DIR --link-ver v0.7.0]
 
 Called by scripts/build.sh and scripts/build_esp32.sh after a build. The zip holds
 LICENSES.md (licenses/<port>.md with the versions filled in: what the image links and the
@@ -18,6 +19,8 @@ file of each text) and the texts:
   repository's LICENSE; on the rp2 port the Pico SDK's, TinyUSB's and Mbed TLS's; on the esp32
   port HomeDing's (modules/esp_rgb); on the ESP32-P4 the ones of ESP-Hosted, esp_wifi_remote
   and TinyUSB, from the build's managed_components, their versions from MicroPython's lock file;
+- with --link (V13LINK), the LICENSE of the copper-and-code-link repository, whose modules the image
+  freezes, and its row in LICENSES.md, in place of {LINK};
 - libm.txt (rp2, stm32): the notices of the files of MicroPython's lib/libm and lib/libm_dbl
   that the linker's map shows in the image, each notice once, and lib/libm_dbl/README.
 
@@ -141,6 +144,8 @@ def main():
     ap.add_argument("--mpy-ref", required=True)
     ap.add_argument("--opl-sha", required=True)
     ap.add_argument("--idf-ver", default="")
+    ap.add_argument("--link", type=Path)
+    ap.add_argument("--link-ver", default="unknown")
     a = ap.parse_args()
 
     if a.board not in BOARDS[a.port]:
@@ -214,7 +219,16 @@ def main():
             die(f"no file of lib/libm or lib/libm_dbl in {a.map}: is it the map of this build?")
         texts["libm.txt"] = libm
 
+    link_row = ""
+    if a.link:
+        texts["copper-and-code-link.txt"] = text(f"copper-and-code-link {a.link_ver}, LICENSE (MIT)", a.link / "LICENSE")
+        link_row = (f"| Copper and Code Link {a.link_ver}: the companion's modules on the board (`cclink`, `socket`,"
+                    " `network`, `ssl`, `tls`) | MIT | `copper-and-code-link.txt` |\n")
+
     readme = (LICENSES / f"{lst}.md").read_text(encoding="utf-8")
+    if a.link and "{LINK}\n" not in readme:
+        die(f"licenses/{lst}.md has no {{LINK}} line for the Copper and Code Link")
+    readme = readme.replace("{LINK}\n", link_row)
     readme = (readme.replace("{BOARD}", a.board).replace("{IMAGE}", Path(a.out).name.removesuffix("-licenses.zip"))
               .replace("{MPY_REF}", a.mpy_ref).replace("{OPL_SHA}", a.opl_sha[:7]).replace("{LVGL}", lvgl)
               .replace("{IDF_VER}", a.idf_ver))

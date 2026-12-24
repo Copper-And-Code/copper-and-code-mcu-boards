@@ -115,18 +115,18 @@ scripts/build.sh esp32 JC1060P470                   # needs ESP-IDF v5.5.5 (ESP3
 scripts/build.sh stm32 STM32F769_DISCO              # flash with st-flash (ST-LINK on the board)
 ```
 
-The Copper and Code Link, a companion board, lives in the copper-and-code-link repository,
-**not published yet**. Two builds take files from it, from the directory `copper-and-code-link`
-next to this repository, or from `CCLINK_DIR`:
+The [Copper and Code Link](https://github.com/Copper-And-Code/copper-and-code-link) gives the
+STM32H7_CORE V1.3 WiFi and Bluetooth through a Raspberry Pi Pico W. **Experimental**, tried on one
+V1.3 with one Pico W. Two builds take files from its repository, from the directory
+`copper-and-code-link` next to this one, or from `CCLINK_DIR`:
 
 - `scripts/build.sh stm32 STM32H7_CORE V13LINK`, the V1.3 with the Link: without that
   repository the build stops;
 - the BLE input of the ESP32-4848S040 (`blehid`, a Bluetooth mouse, keyboard or gamepad on the
   board): without it the image is built with no BLE input, and the build says so.
 
-While that repository is not public, no image of a release holds code of the Link: the
-ESP32 images of the releases are built with `CCLINK_DIR=none`, and V13LINK is in no
-release ([docs/decisions.md](docs/decisions.md)).
+The releases carry V13LINK, marked experimental. Their ESP32 images are built with
+`CCLINK_DIR=none`, without the BLE input ([docs/decisions.md](docs/decisions.md)).
 
 The ESP32 build also patches ESP-IDF's NimBLE in the ESP-IDF checkout, only with
 `PATCH_ESP_IDF=1` ([docs/esp32-4848s040.md](docs/esp32-4848s040.md)).

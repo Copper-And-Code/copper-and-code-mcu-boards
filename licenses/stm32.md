@@ -10,6 +10,7 @@ links, read from the linker's map of a build of the same sources:
 | Part | License | Text |
 |---|---|---|
 | copper-and-code-mcu-boards: the board and its drivers | MIT | `copper-and-code-mcu-boards.txt` |
+{LINK}
 | MicroPython | MIT, with the third-party parts it lists | `MicroPython.txt` |
 | The HAL and CMSIS-Device of the STM32H7, from STMicroelectronics | BSD-3-Clause | `STM32Cube-HAL.txt`, `CMSIS-Device-STM32H7.txt` |
 | CMSIS-Core, from Arm | Apache-2.0 | `CMSIS-Core.txt`, `Apache-2.0.txt` |

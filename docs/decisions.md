@@ -66,3 +66,20 @@ drop `patches/omnipython-lvgl/0001-lvmp-tlsf-lvgl96-mem-size.patch`, check the l
 (`scripts/licenses.py`), run the hardware tests, and tell Studio and the Linux boards. Until then
 the fork is the source of the binding; after it, the fork stays only as the place for a future fix
 of ours that PyDevices has not taken yet.
+
+## 2026-12-24: V13LINK goes in the releases, as experimental
+
+[copper-and-code-link](https://github.com/Copper-And-Code/copper-and-code-link) is public, under
+the MIT license, so an image can freeze its host modules and say where their source is. This entry
+replaces the one of 2026-12-08 about it. Decided:
+
+- a release carries `STM32H7_CORE-V13LINK-<version>` next to `V10` and `V13`, marked **experimental**:
+  tried on one V1.3 with one Pico W. Who has no companion wants `V13`;
+- the release of the Link is pinned, `CCLINK_REF` in `scripts/build.sh`, and built from its tag. The
+  build prints the version it found and says when it is another one;
+- the image's `licenses.zip` names the Link and holds its license. The companion's own firmware (the
+  Pico W's) is not in our releases: its radio stack is under other terms, and it is a matter of the
+  Link's repository;
+- the STM32H7_CORE V1.0 gets no such image: it has never been tried with a companion;
+- the ESP32 images of the releases stay without BLE input (`CCLINK_DIR=none`): the reason of
+  2026-12-08 is gone, but a release image with it has not been through the tests. To decide apart.
