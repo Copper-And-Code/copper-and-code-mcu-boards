@@ -1,0 +1,12 @@
+# 2026-12-29 15:38:48 port=USB rounds=1 seed=1
+# board: JC1060P470C-I-W-Y with ESP32-P4 | v1.29.0-patched on 2026-12-17
+ 1/7 bare     free 27835968 -> 27955808, 1 refreshes, 8 ms, binding 2e14f26
+      reset to prompt 200 ms
+ 2/7 churn    free 27835936 -> 27923776, 55 refreshes, 2449 ms, binding 2e14f26
+ 3/7 none     free 27835872 -> 27835680, 0 refreshes, 1 ms, binding 2e14f26
+ 4/7 inside   free 27835728 -> 27923792, 55 refreshes, 2446 ms, binding 2e14f26
+ 5/7 deinit   free 27835904 -> 27889024, 40 refreshes, 1712 ms, binding 2e14f26
+ 6/7 running  free 27835936 -> 27863488, 39 refreshes, 1705 ms, binding 2e14f26
+ 7/7 running  free 27835840 -> 27863488, 39 refreshes, 1705 ms, binding 2e14f26
+# free memory at the start of a run: 27835728 to 27835968
+RESULT: OK, 7 runs, 0 failed

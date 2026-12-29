@@ -29,8 +29,8 @@ set -euo pipefail
 MPY_URL=https://github.com/micropython/micropython.git
 MPY_REF=v1.29.0
 MPY_SHA=0fd6c573ea815774668bbb16b8e197c8822368b2
-OPL_URL=https://github.com/Copper-And-Code/omnipython-lvgl.git  # the fork of PyDevices/omnipython-lvgl
-OPL_SHA=2e14f26b860c3f8660f2924a470fd683816837a5  # v9.6.3-cac.1: 9.6.3 (LVGL 9.6) with the fix of a NULL from a constructor
+OPL_URL=https://github.com/PyDevices/omnipython-lvgl.git
+OPL_SHA=4e54885ecf36e2f57c8dfd17ad0c477841842aff  # v9.6.4 (LVGL 9.6)
 IDF_VER=5.5.2  # the default; a board may need another: boards/esp32/<BOARD>/idf_version
 
 log() { printf '\n== %s\n' "$*"; }

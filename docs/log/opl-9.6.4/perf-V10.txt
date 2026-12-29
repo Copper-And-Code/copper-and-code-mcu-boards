@@ -1,0 +1,14 @@
+panel IPS1024x600 board STM32H7_CORE V1.0 freq (480000000, 240000000, 120000000, 120000000)
+driver QoS: INI5_READ_QOS=e INI2_READ_QOS=0 TARG5_FN_MOD_ISS_BM=1 INI5_WRITE_QOS=e INI2_WRITE_QOS=0 INI6_READ_QOS=f INI6_WRITE_QOS=f
+off    loop  220 ms  alloc  306 ms  copy   74 MB/s  gc 111 ms  underruns 0
+qos    loop  220 ms  alloc  313 ms  copy   49 MB/s  gc 134 ms  underruns 0
+noqos  loop  220 ms  alloc  310 ms  copy   49 MB/s  gc 132 ms  underruns 0
+qos    vs off: loop +0%  alloc +2%  copy -34%  gc +20%
+noqos  vs off: loop +0%  alloc +1%  copy -34%  gc +18%
+DIRECT 2 buf  full refr min  49730 avg  50881 us   label min  6968 avg 17227 us   underruns 0
+DIRECT 1 buf  full refr min  49853 avg  50087 us   label min   993 avg  1181 us   underruns 0
+PARTIAL 60    full refr min  86106 avg  86861 us   label min  1021 avg  1215 us   underruns 0
+PARTIAL 200   full refr min  75322 avg  76242 us   label min  1024 avg  1213 us   underruns 0
+end QoS: INI5_READ_QOS=e INI2_READ_QOS=0 TARG5_FN_MOD_ISS_BM=1 INI5_WRITE_QOS=e INI2_WRITE_QOS=0 INI6_READ_QOS=f INI6_WRITE_QOS=f
+mem_free 26469040
+>

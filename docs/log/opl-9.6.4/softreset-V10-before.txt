@@ -1,0 +1,12 @@
+# 2026-12-29 16:00:10 port=USB rounds=1 seed=1
+# board: STM32H7_CORE V1.0 with STM32H743 | v1.29.0-patched on 2026-12-11
+ 1/7 bare     free 28673472 -> 28601424, 1 refreshes, 105 ms, binding 2e14f26-dirty
+      reset to prompt 100 ms
+ 2/7 churn    free 28673440 -> 28569104, 93 refreshes, 3302 ms, binding 2e14f26-dirty
+ 3/7 none     free 28673472 -> 28673264, 0 refreshes, 102 ms, binding 2e14f26-dirty
+ 4/7 inside   free 28673424 -> 28569168, 83 refreshes, 3224 ms, binding 2e14f26-dirty
+ 5/7 deinit   free 28673440 -> 28598384, 39 refreshes, 1811 ms, binding 2e14f26-dirty
+ 6/7 running  free 28673440 -> 28636848, 38 refreshes, 1807 ms, binding 2e14f26-dirty
+ 7/7 running  free 28673440 -> 28636848, 38 refreshes, 1807 ms, binding 2e14f26-dirty
+# free memory at the start of a run: 28673424 to 28673472
+RESULT: OK, 7 runs, 0 failed

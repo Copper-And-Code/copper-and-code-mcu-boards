@@ -1,0 +1,24 @@
+# 2026-12-29 14:45:00 port=/dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_fb05bfd14aef915b-if00 rounds=3 seed=1
+# board: Waveshare RP2350-Touch-LCD-4 with RP2350 | v1.29.0-patched on 2026-12-29 (GNU 15.2.1 MinSizeRel)
+ 1/19 bare     free 8199648 -> 8127600, 1 refreshes, 108 ms, binding 4e54885
+      reset to prompt 100 ms
+ 2/19 churn    free 8199616 -> 8096576, 155 refreshes, 9173 ms, binding 4e54885
+ 3/19 none     free 8199648 -> 8199456, 0 refreshes, 91 ms, binding 4e54885
+ 4/19 inside   free 8198576 -> 8096464, 145 refreshes, 8530 ms, binding 4e54885
+ 5/19 deinit   free 8199616 -> 8125760, 39 refreshes, 1783 ms, binding 4e54885
+ 6/19 running  free 8199616 -> 8164224, 38 refreshes, 1766 ms, binding 4e54885
+ 7/19 deinit   free 8199616 -> 8125760, 39 refreshes, 1782 ms, binding 4e54885
+ 8/19 inside   free 8199600 -> 8096560, 150 refreshes, 8755 ms, binding 4e54885
+ 9/19 churn    free 8199616 -> 8096608, 148 refreshes, 8536 ms, binding 4e54885
+10/19 none     free 8199648 -> 8199456, 0 refreshes, 90 ms, binding 4e54885
+11/19 running  free 8199616 -> 8164224, 38 refreshes, 1765 ms, binding 4e54885
+12/19 bare     free 8199648 -> 8127600, 1 refreshes, 108 ms, binding 4e54885
+13/19 none     free 8199648 -> 8199456, 0 refreshes, 90 ms, binding 4e54885
+14/19 deinit   free 8199616 -> 8125760, 39 refreshes, 1781 ms, binding 4e54885
+15/19 churn    free 8199616 -> 8096624, 161 refreshes, 9457 ms, binding 4e54885
+16/19 running  free 8199616 -> 8164224, 38 refreshes, 1765 ms, binding 4e54885
+17/19 inside   free 8198576 -> 8096448, 151 refreshes, 9023 ms, binding 4e54885
+18/19 bare     free 8199648 -> 8127600, 1 refreshes, 108 ms, binding 4e54885
+19/19 running  free 8199616 -> 8164224, 38 refreshes, 1765 ms, binding 4e54885
+# free memory at the start of a run: 8198576 to 8199648
+RESULT: OK, 19 runs, 0 failed

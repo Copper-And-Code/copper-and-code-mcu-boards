@@ -990,7 +990,8 @@ MP_REGISTER_MODULE(MP_QSTR_st_ltdc, st_ltdc_user_cmodule);
 // The scan-out keeps running on the framebuffers, which are outside the GC
 // heap. The binding keeps LVGL's state in GC memory behind root pointers that
 // a soft reset does not clear: without mp_lv_deinit_gc(), lv.init() after
-// Ctrl-D reuses freed memory and hangs.
+// Ctrl-D reuses freed memory and hangs. (Since omnipython-lvgl 9.6.4 an object left by
+// lv.init() clears it too; twice is harmless.)
 void st_ltdc_board_end_soft_reset(boardctrl_state_t *state) {
     #if ST_LTDC_ENABLED
     dma2d_wait_idle();

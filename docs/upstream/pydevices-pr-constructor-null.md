@@ -8,7 +8,7 @@ out of what is filed.
 -->
 
 > **Sent on 2026-12-11** as [PyDevices/omnipython-lvgl#58](https://github.com/PyDevices/omnipython-lvgl/pull/58),
-> **merged on 2026-12-14** (`a134cf7`), in the pre-release v9.6.4.dev1.
+> **merged on 2026-12-14** (`a134cf7`), in the release v9.6.4 of 2026-12-28.
 
 # A constructor that gets NULL from LVGL raises `RuntimeError` instead of crashing
 

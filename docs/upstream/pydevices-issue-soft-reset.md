@@ -1,7 +1,9 @@
+> **Not needed any more**: since the release v9.6.4 of 2026-12-28 `lv.init()` leaves an object whose
+> finaliser drops LVGL's state at a soft reset
+> ([#59](https://github.com/PyDevices/omnipython-lvgl/pull/59)). Kept as the record of the cause.
+
 <!--
-Written in the time of LVGL 9.5 (omnipython-lvgl 92f8c0a). Try it again on 9.6.3 before
-sending it. mp_lv_init_gc() is unchanged on upstream main (f806ec6a8b, 2026-12-11); the case
-has not been run on 9.6.3.
+Written in the time of LVGL 9.5 (omnipython-lvgl 92f8c0a). Never filed.
 -->
 <!--
 Draft issue for PyDevices/omnipython-lvgl (binding/emit_c_micropython_style.py:

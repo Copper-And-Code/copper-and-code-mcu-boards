@@ -89,15 +89,19 @@ as the contract says, and the code below costs nothing on them.
   calls from inside `lv.timer_handler()`. It keeps a Ctrl-C that lands in it in
   `touch.interrupted`. The driver hands it on after `lv.timer_handler()` in the same way.
 
-### What is not covered
+### A Ctrl-C in a callback of the application
 
-**A Ctrl-C that lands in a Python callback of the application.** This means an
-`lv.timer`, or an event or animation callback, that LVGL calls from inside
-`lv.timer_handler()`. LVGL prints such a Ctrl-C as a traceback and it does not reach the
-program. It is rare: on the ESP32-S3 it was 2 of 60 attempts, with an `lv.timer` running
-a Python loop every 20 ms. It was none of 60 on the RP2350, and it cannot happen on the
-STM32H743, where a Ctrl-C always waits for the program. An application that needs every
-Ctrl-C can catch `KeyboardInterrupt` in its own callbacks.
+An `lv.timer`, or an event or animation callback, is Python that LVGL calls from inside
+`lv.timer_handler()`. **A Ctrl-C that lands there reaches the program too.** It ends the callback
+at that point. The binding makes it pending again instead of printing it, and it is raised once LVGL has
+returned to Python: inside the `try` of the driver, which hands it on as above. An application
+that must finish what its callback was doing can catch `KeyboardInterrupt` in it.
+
+This is so since omnipython-lvgl 9.6.3 (images since v0.1.11). Before, LVGL printed such a Ctrl-C as a
+traceback and the program never saw it: 2 of 60 attempts on the ESP32-S3 on 2026-11-13, with an
+`lv.timer` running a Python loop every 20 ms. The same test on 2026-12-29, with omnipython-lvgl
+9.6.4: 60 of 60 on the STM32H743, the RP2350, the ESP32-S3 and the ESP32-P4
+(`docs/log/opl-9.6.4/ctrlc-cb-*.txt`).
 
 **Measured on the firmware with these drivers frozen in**, 2026-11-13, on all three
 boards: 60 attempts in each of `sleep`, `stdin`, `cb` and `sleep` with a finger moving
@@ -105,7 +109,7 @@ on the screen.
 - STM32H743 (V1.3): every Ctrl-C reached the program once, in all four. 58.3 fps.
 - RP2350: the same. 28.3 fps.
 - ESP32-S3: the same, except 2 of 60 in `cb`, which landed in the application's own
-  `lv.timer` (see above). 42.3 fps.
+  `lv.timer`, with the binding of then (see above). 42.3 fps.
 - The shell in `examples/shell` stopped `sleep 2` and a long `cat` every time, on all
   three boards, and `vi` and `edit` take Ctrl-C as a key.
 - The display terminal of the shell, `examples/shell/ansiterm.py`, needs the same care

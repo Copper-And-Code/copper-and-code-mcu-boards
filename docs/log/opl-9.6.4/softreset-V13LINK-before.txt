@@ -1,0 +1,18 @@
+# 2026-12-29 14:25:53 port=/dev/ttyUSB0 rounds=2 seed=1
+# board: STM32H7_CORE V1.3 with STM32H743 | v1.29.0-patched on 2026-12-24
+ 1/13 bare     free 28652992 -> 28580944, 1 refreshes, 138 ms, binding 2e14f26-dirty
+      reset to prompt 601 ms
+ 2/13 churn    free 28652960 -> 28547072, 97 refreshes, 3809 ms, binding 2e14f26-dirty
+ 3/13 none     free 28652784 -> 28652576, 0 refreshes, 133 ms, binding 2e14f26-dirty
+ 4/13 inside   free 28652752 -> 28547168, 107 refreshes, 3914 ms, binding 2e14f26-dirty
+ 5/13 deinit   free 28652912 -> 28576368, 39 refreshes, 2005 ms, binding 2e14f26-dirty
+ 6/13 running  free 28652912 -> 28614784, 38 refreshes, 1997 ms, binding 2e14f26-dirty
+ 7/13 deinit   free 28652912 -> 28576368, 39 refreshes, 2002 ms, binding 2e14f26-dirty
+ 8/13 inside   free 28652912 -> 28547120, 96 refreshes, 3809 ms, binding 2e14f26-dirty
+ 9/13 churn    free 28652912 -> 28547104, 99 refreshes, 3526 ms, binding 2e14f26-dirty
+10/13 none     free 28652944 -> 28652736, 0 refreshes, 133 ms, binding 2e14f26-dirty
+11/13 running  free 28652912 -> 28614784, 38 refreshes, 1998 ms, binding 2e14f26-dirty
+12/13 bare     free 28652944 -> 28580896, 1 refreshes, 137 ms, binding 2e14f26-dirty
+13/13 running  free 28652912 -> 28614784, 38 refreshes, 1999 ms, binding 2e14f26-dirty
+# free memory at the start of a run: 28652752 to 28652992
+RESULT: OK, 13 runs, 0 failed

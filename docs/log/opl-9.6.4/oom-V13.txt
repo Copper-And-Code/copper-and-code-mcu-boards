@@ -1,0 +1,12 @@
+mem_free 69968 layer needs about 160000
+render 0: ok
+render 1: ok
+render 2: ok
+delete the object, add a label
+render after 0: ok
+render after 1: ok
+render after 2: ok
+render after 3: ok
+render after 4: ok
+OOM_TEST_DONE (the watchdog resets the board in 8 s)
+>

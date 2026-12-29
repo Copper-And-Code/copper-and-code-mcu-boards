@@ -1,0 +1,76 @@
+# SPECIAL ok: KeyboardInterrupt raised in the main program
+# FPS driver 28.7 driver 28.6
+# 2026-12-29 14:50:05 mode=stdin candidate= trials=60 window=0.80s seed=1798552194 port=/dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_fb05bfd14aef915b-if00
+# board: stdin Waveshare RP2350-Touch-LCD-4 with RP2350
+  1 main             service=continued before=[(265, 1)] after=[(282, 1), (288, 1)] frames+6
+  2 main             service=continued before=[(319, 1)] after=[(336, 1), (342, 1)] frames+6
+  3 main             service=continued before=[(368, 1)] after=[(385, 1), (391, 1)] frames+6
+  4 main             service=continued before=[(405, 1)] after=[(422, 1), (428, 1)] frames+6
+  5 main             service=continued before=[(465, 1)] after=[(482, 1), (488, 1)] frames+6
+  6 main             service=continued before=[(525, 1)] after=[(543, 1), (548, 1)] frames+5
+  7 main             service=continued before=[(580, 1)] after=[(597, 1), (603, 1)] frames+6
+  8 main             service=continued before=[(643, 1)] after=[(660, 1), (666, 1)] frames+6
+  9 main             service=continued before=[(683, 1)] after=[(700, 1), (706, 1)] frames+6
+ 10 main             service=continued before=[(743, 1)] after=[(760, 1), (766, 1)] frames+6
+ 11 main             service=continued before=[(803, 1)] after=[(820, 1), (826, 1)] frames+6
+ 12 main             service=continued before=[(852, 1)] after=[(869, 1), (875, 1)] frames+6
+ 13 main             service=continued before=[(915, 1)] after=[(932, 1), (938, 1)] frames+6
+ 14 main             service=continued before=[(972, 1)] after=[(989, 1), (995, 1)] frames+6
+ 15 main             service=continued before=[(1029, 1)] after=[(1046, 1), (1052, 1)] frames+6
+ 16 main             service=continued before=[(1075, 1)] after=[(1092, 1), (1098, 1)] frames+6
+ 17 main             service=continued before=[(1118, 1)] after=[(1135, 1), (1141, 1)] frames+6
+ 18 main             service=continued before=[(1155, 1)] after=[(1172, 1), (1178, 1)] frames+6
+ 19 main             service=continued before=[(1195, 1)] after=[(1213, 1), (1218, 1)] frames+5
+ 20 main             service=continued before=[(1238, 1)] after=[(1256, 1), (1261, 1)] frames+5
+ 21 main             service=continued before=[(1276, 1)] after=[(1293, 1), (1298, 1)] frames+5
+ 22 main             service=continued before=[(1313, 1)] after=[(1330, 1), (1336, 1)] frames+6
+ 23 main             service=continued before=[(1373, 1)] after=[(1390, 1), (1396, 1)] frames+6
+ 24 main             service=continued before=[(1413, 1)] after=[(1430, 1), (1436, 1)] frames+6
+ 25 main             service=continued before=[(1459, 1)] after=[(1476, 1), (1482, 1)] frames+6
+ 26 main             service=continued before=[(1513, 1)] after=[(1530, 1), (1536, 1)] frames+6
+ 27 main             service=continued before=[(1550, 1)] after=[(1568, 1), (1573, 1)] frames+5
+ 28 main             service=continued before=[(1605, 1)] after=[(1622, 1), (1628, 1)] frames+6
+ 29 main             service=continued before=[(1659, 1)] after=[(1676, 1), (1682, 1)] frames+6
+ 30 main             service=continued before=[(1714, 1)] after=[(1731, 1), (1737, 1)] frames+6
+ 31 main             service=continued before=[(1765, 1)] after=[(1782, 1), (1788, 1)] frames+6
+ 32 main             service=continued before=[(1825, 1)] after=[(1843, 1), (1848, 1)] frames+5
+ 33 main             service=continued before=[(1877, 1)] after=[(1894, 1), (1900, 1)] frames+6
+ 34 main             service=continued before=[(1928, 1)] after=[(1946, 1), (1951, 1)] frames+5
+ 35 main             service=continued before=[(1986, 1)] after=[(2003, 1), (2009, 1)] frames+6
+ 36 main             service=continued before=[(2032, 1)] after=[(2049, 1), (2054, 1)] frames+5
+ 37 main             service=continued before=[(2095, 1)] after=[(2112, 1), (2117, 1)] frames+5
+ 38 main             service=continued before=[(2149, 1)] after=[(2166, 1), (2172, 1)] frames+6
+ 39 main             service=continued before=[(2186, 1)] after=[(2203, 1), (2209, 1)] frames+6
+ 40 main             service=continued before=[(2243, 1)] after=[(2261, 1), (2266, 1)] frames+5
+ 41 main             service=continued before=[(2301, 1)] after=[(2318, 1), (2324, 1)] frames+6
+ 42 main             service=continued before=[(2352, 1)] after=[(2369, 1), (2375, 1)] frames+6
+ 43 main             service=continued before=[(2398, 1)] after=[(2415, 1), (2421, 1)] frames+6
+ 44 main             service=continued before=[(2458, 1)] after=[(2475, 1), (2481, 1)] frames+6
+ 45 main             service=continued before=[(2498, 1)] after=[(2515, 1), (2521, 1)] frames+6
+ 46 main             service=continued before=[(2561, 1)] after=[(2578, 1), (2584, 1)] frames+6
+ 47 main             service=continued before=[(2599, 1)] after=[(2616, 1), (2621, 1)] frames+5
+ 48 main             service=continued before=[(2639, 1)] after=[(2656, 1), (2662, 1)] frames+6
+ 49 main             service=continued before=[(2687, 1)] after=[(2704, 1), (2710, 1)] frames+6
+ 50 main             service=continued before=[(2736, 1)] after=[(2753, 1), (2759, 1)] frames+6
+ 51 main             service=continued before=[(2793, 1)] after=[(2810, 1), (2816, 1)] frames+6
+ 52 main             service=continued before=[(2853, 1)] after=[(2871, 1), (2876, 1)] frames+5
+ 53 main             service=continued before=[(2891, 1)] after=[(2908, 1), (2914, 1)] frames+6
+ 54 main             service=continued before=[(2928, 1)] after=[(2945, 1), (2951, 1)] frames+6
+ 55 main             service=continued before=[(2977, 1)] after=[(2994, 1), (2999, 1)] frames+5
+ 56 main             service=continued before=[(3034, 1)] after=[(3051, 1), (3057, 1)] frames+6
+ 57 main             service=continued before=[(3097, 1)] after=[(3114, 1), (3120, 1)] frames+6
+ 58 main             service=continued before=[(3137, 1)] after=[(3154, 1), (3160, 1)] frames+6
+ 59 main             service=continued before=[(3174, 1)] after=[(3191, 1), (3197, 1)] frames+6
+ 60 main             service=continued before=[(3223, 1)] after=[(3240, 1), (3246, 1)] frames+6
+# status reports with a finger on the screen (every 100 ms), during the trials: 0
+# summary mode=stdin trials=60
+#   main       60  100.0%
+#   double      0    0.0%
+#   driver      0    0.0%
+#   scheduler   0    0.0%
+#   lvgl-cb     0    0.0%
+#   app-cb      0    0.0%
+#   lost        0    0.0%
+#   service continued 60, paused and resumed 0, stopped 0, unknown 0
+# end: END 60 | >
+RESULT: OK

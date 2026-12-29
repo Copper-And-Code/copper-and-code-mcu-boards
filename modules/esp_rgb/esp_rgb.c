@@ -26,7 +26,8 @@
 // This port has no board hook at the end of a soft reset, where the other drivers
 // forget LVGL's state (a later lv.init() crashes otherwise): the board's _boot.py calls
 // lvgl_guard(), which leaves an object in the heap whose finaliser does it, run by
-// gc_sweep_all().
+// gc_sweep_all(). Since omnipython-lvgl 9.6.4 lv.init() leaves one of its own, which does the
+// same; doing it twice is harmless.
 
 #include <string.h>
 
