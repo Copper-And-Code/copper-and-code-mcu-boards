@@ -1,0 +1,13 @@
+QUIET False lvgl loaded False underruns in 60 ms at the start 0
+50 good stopped at line 592 underruns 0
+100 good stopped at line 55 underruns 0
+131 BAD stopped at line 513 underruns 38457
+133 good stopped at line 544 underruns 0
+150 good stopped at line 155 underruns 0
+199 BAD stopped at line 241 underruns 52603
+200 good stopped at line 408 underruns 0
+MicroPython shell, `help` lists the commands,
+`exit` or Ctrl-D ends it
+mpy@pyboard:/sd$ 
+[timeout]
+
