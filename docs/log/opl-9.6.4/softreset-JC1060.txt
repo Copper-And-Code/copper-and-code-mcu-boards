@@ -1,0 +1,24 @@
+# 2026-12-29 15:40:16 port=USB rounds=3 seed=1
+# board: JC1060P470C-I-W-Y with ESP32-P4 | v1.29.0-patched on 2026-12-29
+ 1/19 bare     free 27835952 -> 27955776, 1 refreshes, 8 ms, binding 4e54885
+      reset to prompt 200 ms
+ 2/19 churn    free 27835920 -> 27923648, 56 refreshes, 2533 ms, binding 4e54885
+ 3/19 none     free 27835920 -> 27835728, 0 refreshes, 1 ms, binding 4e54885
+ 4/19 inside   free 27835920 -> 27923616, 55 refreshes, 2461 ms, binding 4e54885
+ 5/19 deinit   free 27835872 -> 27888960, 39 refreshes, 1710 ms, binding 4e54885
+ 6/19 running  free 27835920 -> 27863360, 38 refreshes, 1703 ms, binding 4e54885
+ 7/19 deinit   free 27835888 -> 27888960, 39 refreshes, 1709 ms, binding 4e54885
+ 8/19 inside   free 27835920 -> 27923664, 55 refreshes, 2455 ms, binding 4e54885
+ 9/19 churn    free 27835872 -> 27923600, 55 refreshes, 2503 ms, binding 4e54885
+10/19 none     free 27835952 -> 27835760, 0 refreshes, 1 ms, binding 4e54885
+11/19 running  free 27835760 -> 27863360, 38 refreshes, 1704 ms, binding 4e54885
+12/19 bare     free 27835952 -> 27955776, 1 refreshes, 7 ms, binding 4e54885
+13/19 none     free 27835920 -> 27835728, 0 refreshes, 1 ms, binding 4e54885
+14/19 deinit   free 27835920 -> 27888960, 39 refreshes, 1712 ms, binding 4e54885
+15/19 churn    free 27835888 -> 27923632, 56 refreshes, 2532 ms, binding 4e54885
+16/19 running  free 27835920 -> 27863360, 38 refreshes, 1706 ms, binding 4e54885
+17/19 inside   free 27835888 -> 27923632, 56 refreshes, 2532 ms, binding 4e54885
+18/19 bare     free 27835936 -> 27955760, 1 refreshes, 7 ms, binding 4e54885
+19/19 running  free 27835824 -> 27863360, 38 refreshes, 1704 ms, binding 4e54885
+# free memory at the start of a run: 27835760 to 27835952
+RESULT: OK, 19 runs, 0 failed

@@ -83,3 +83,27 @@ replaces the one of 2026-12-08 about it. Decided:
 - the STM32H7_CORE V1.0 gets no such image: it has never been tried with a companion;
 - the ESP32 images of the releases stay without BLE input (`CCLINK_DIR=none`): the reason of
   2026-12-08 is gone, but a release image with it has not been through the tests. To decide apart.
+
+## 2026-12-29: the binding is PyDevices' release 9.6.4, not our fork
+
+PyDevices released [omnipython-lvgl v9.6.4](https://github.com/PyDevices/omnipython-lvgl/releases/tag/v9.6.4)
+(`4e54885`) on 2026-12-28, with #58 and #60. This entry replaces the one of 2026-12-15. Decided:
+
+- `OPL_URL` and `OPL_SHA` of `scripts/build.sh` and `scripts/build_esp32.sh` name that release;
+  `patches/omnipython-lvgl/` is gone. LVGL is the same commit as before (`d8a4e1d`);
+- our own handling of the soft reset stays: the board hooks of the STM32 and RP2350 boards, and
+  `lvgl_guard()` in the `_boot.py` of the ESP32 ones. The guard that 9.6.4 adds to `lv.init()`
+  (#59) does the same work, and doing it twice only clears the same variables again. Taking ours
+  out is a change of its own, after the round on the boards: if something breaks, it is clear
+  which of the two did it;
+- `tests/hil/softreset_host.py` with `tests/hil/t14_lvgl_softreset.py` checks the soft reset on
+  every board, from six states LVGL can be left in. The test asked for on 2026-12-15;
+- nothing of this is merged or released before the soft-reset test and a full round on the
+  boards: V1.3, V1.0, ESP32-4848S040, RP2350, and the JC1060P470, which was not here on 2026-12-15.
+  Done the same day, no fault of the binding found: `docs/log/opl-9.6.4-2026-12-29.md`;
+- Copper and Code Studio (its simulator and the web runtime) and the Linux boards build the binding
+  too, from the fork's `2e14f26`. Studio's README says that the board, the simulator and the browser
+  run the same engine, compiled from the same sources: the three releases come out together, or that
+  README says for a while that the versions differ.
+
+The fork stays only as the place for a future fix of ours that PyDevices has not taken yet.

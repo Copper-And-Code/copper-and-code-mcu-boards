@@ -8,7 +8,7 @@ out of what is filed.
 -->
 
 > **Sent on 2026-12-14** as [PyDevices/omnipython-lvgl#60](https://github.com/PyDevices/omnipython-lvgl/pull/60),
-> **merged the same day** (`55c8e39`), in the pre-release v9.6.4.dev1.
+> **merged the same day** (`55c8e39`), in the release v9.6.4 of 2026-12-28.
 
 # `lvmp_tlsf.c`: LVGL 9.6 defines `LV_MEM_SIZE` with every allocator
 

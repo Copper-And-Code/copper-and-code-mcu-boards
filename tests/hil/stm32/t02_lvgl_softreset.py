@@ -4,7 +4,8 @@
 #            run tests/hil/stm32/t02_lvgl_softreset.py \
 #            run tests/hil/stm32/t02_lvgl_softreset.py
 # Expected: "run: ..." and "OK" every time. Without the board's end-of-soft-reset hook
-# (st_ltdc_board_end_soft_reset -> mp_lv_deinit_gc) the second lv.init() hangs.
+# (st_ltdc_board_end_soft_reset -> mp_lv_deinit_gc) the second lv.init() hangs, or did before
+# omnipython-lvgl 9.6.4. More states, on every board: tests/hil/softreset_host.py.
 # No watchdog here: the STM32 IWDG cannot be stopped and survives a soft reset, so
 # it would hard-reset the board later and hide the very hang this test looks for.
 # A hang means the test failed: press reset.

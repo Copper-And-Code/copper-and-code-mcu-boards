@@ -1,0 +1,17 @@
+t=    0s frames=     26 fps=26.00 underruns=0 mem_free=8165696 min_free=8159600 allocs=40 errors=0
+t=   60s frames=   3485 fps=58.08 underruns=0 mem_free=8131632 min_free=8127648 allocs=6720 errors=0
+t=  120s frames=   6946 fps=57.88 underruns=0 mem_free=8137632 min_free=8127648 allocs=13400 errors=0
+t=  180s frames=  10427 fps=57.93 underruns=0 mem_free=8141632 min_free=8127648 allocs=20120 errors=0
+t=  240s frames=  13887 fps=57.86 underruns=0 mem_free=8127632 min_free=8127648 allocs=26800 errors=0
+t=  300s frames=  17346 fps=57.82 underruns=0 mem_free=8133632 min_free=8127648 allocs=33480 errors=0
+t=  360s frames=  20805 fps=57.79 underruns=0 mem_free=8139632 min_free=8127648 allocs=40160 errors=0
+t=  420s frames=  24264 fps=57.77 underruns=0 mem_free=8145680 min_free=8127648 allocs=46840 errors=0
+t=  480s frames=  27744 fps=57.80 underruns=0 mem_free=8129632 min_free=8127648 allocs=53560 errors=0
+t=  540s frames=  31204 fps=57.79 underruns=0 mem_free=8135632 min_free=8127648 allocs=60240 errors=0
+t=  600s frames=  34663 fps=57.77 underruns=0 mem_free=8141632 min_free=8127648 allocs=66920 errors=0
+t=  660s frames=  38122 fps=57.76 underruns=0 mem_free=8127632 min_free=8127648 allocs=73600 errors=0
+t=  720s frames=  41591 fps=57.77 underruns=0 mem_free=8133632 min_free=8127648 allocs=80280 errors=0
+t=  780s frames=  45052 fps=57.76 underruns=0 mem_free=8139632 min_free=8127648 allocs=86960 errors=0
+t=  840s frames=  48511 fps=57.75 underruns=0 mem_free=8145680 min_free=8127648 allocs=93640 errors=0
+SOAK DONE t=900s frames=51973 fps=57.75 underruns=0 min_free=8127648 allocs=100320 errors=0
+>

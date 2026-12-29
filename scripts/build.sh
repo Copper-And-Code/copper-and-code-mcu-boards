@@ -42,8 +42,8 @@ MPY_URL=https://github.com/micropython/micropython.git
 MPY_REF=v1.29.0
 MPY_SHA=0fd6c573ea815774668bbb16b8e197c8822368b2
 # omnipython-lvgl, the successor of lvgl-micropython, at the commit of build_esp32.sh.
-OPL_URL=https://github.com/Copper-And-Code/omnipython-lvgl.git  # the fork of PyDevices/omnipython-lvgl
-OPL_SHA=2e14f26b860c3f8660f2924a470fd683816837a5  # v9.6.3-cac.1: 9.6.3 (LVGL 9.6) with the fix of a NULL from a constructor
+OPL_URL=https://github.com/PyDevices/omnipython-lvgl.git
+OPL_SHA=4e54885ecf36e2f57c8dfd17ad0c477841842aff  # v9.6.4 (LVGL 9.6)
 # Copper and Code Link, whose host modules V13LINK freezes: the release that ours are built with.
 CCLINK_REF=v0.7.0
 XPACK_VER=15.2.1-1.1

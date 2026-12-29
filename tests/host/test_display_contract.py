@@ -47,10 +47,14 @@ if hasattr(dd, "serve"):  # the unix stand-in: a KeyboardInterrupt reaches the c
     got = False
     try:
         dd.serve()
+        # The binding makes it pending again (omnipython-lvgl 9.6.3): it is raised at the next jump,
+        # which must be in this try, as in the boards' drivers.
+        for _ in range(2):
+            pass
     except KeyboardInterrupt:
         got = True
     t.delete()
-    # The binding may print and drop an exception in a callback: then this documents it.
+    # An older binding prints and drops it: then this documents it.
     print("info: KeyboardInterrupt in an LVGL timer callback reaches serve()'s caller:", got)
 
 print("RESULT:", "FAILED " + ", ".join(failed) if failed else "OK")

@@ -18,7 +18,7 @@
 // LVGL (when the firmware has the binding): lv_display_create() renders in DIRECT mode into
 // the framebuffers, lv_tick_install() gives LVGL the millisecond tick. This port has no board
 // hook at the end of a soft reset, where the other drivers forget LVGL's state: the board's
-// _boot.py calls lvgl_guard(), as with esp_rgb.
+// _boot.py calls lvgl_guard(), as with esp_rgb (and as lv.init() does since omnipython-lvgl 9.6.4).
 
 #include <string.h>
 

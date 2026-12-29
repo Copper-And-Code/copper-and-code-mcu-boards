@@ -1,0 +1,24 @@
+# 2026-12-29 16:11:45 port=USB rounds=3 seed=1
+# board: STM32H7_CORE V1.0 with STM32H743 | v1.29.0-patched on 2026-12-29
+ 1/19 bare     free 28673472 -> 28601408, 1 refreshes, 105 ms, binding 4e54885
+      reset to prompt 100 ms
+ 2/19 churn    free 28673440 -> 28568976, 104 refreshes, 3800 ms, binding 4e54885
+ 3/19 none     free 28673472 -> 28673264, 0 refreshes, 102 ms, binding 4e54885
+ 4/19 inside   free 28673424 -> 28568992, 119 refreshes, 4182 ms, binding 4e54885
+ 5/19 deinit   free 28673440 -> 28598240, 39 refreshes, 1810 ms, binding 4e54885
+ 6/19 running  free 28673440 -> 28636704, 38 refreshes, 1808 ms, binding 4e54885
+ 7/19 deinit   free 28673440 -> 28598240, 39 refreshes, 1811 ms, binding 4e54885
+ 8/19 inside   free 28673424 -> 28569008, 114 refreshes, 3930 ms, binding 4e54885
+ 9/19 churn    free 28672416 -> 28569008, 106 refreshes, 3650 ms, binding 4e54885
+10/19 none     free 28673472 -> 28673264, 0 refreshes, 102 ms, binding 4e54885
+11/19 running  free 28673440 -> 28636704, 38 refreshes, 1807 ms, binding 4e54885
+12/19 bare     free 28673472 -> 28601408, 1 refreshes, 105 ms, binding 4e54885
+13/19 none     free 28673472 -> 28673264, 0 refreshes, 102 ms, binding 4e54885
+14/19 deinit   free 28673440 -> 28598240, 39 refreshes, 1814 ms, binding 4e54885
+15/19 churn    free 28673440 -> 28569024, 108 refreshes, 3737 ms, binding 4e54885
+16/19 running  free 28673440 -> 28636704, 38 refreshes, 1808 ms, binding 4e54885
+17/19 inside   free 28673424 -> 28568944, 90 refreshes, 3261 ms, binding 4e54885
+18/19 bare     free 28673472 -> 28601408, 1 refreshes, 105 ms, binding 4e54885
+19/19 running  free 28673440 -> 28636704, 38 refreshes, 1807 ms, binding 4e54885
+# free memory at the start of a run: 28672416 to 28673472
+RESULT: OK, 19 runs, 0 failed

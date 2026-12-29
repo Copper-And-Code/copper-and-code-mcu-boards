@@ -1,0 +1,6 @@
+full refresh us: min 68634 avg 71509
+label change us: min 3274 avg 20586
+animation: LVGL 55.1 refreshes/s, panel 42.30 fps
+mem_free 4472080
+RESULT: ok
+>

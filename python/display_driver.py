@@ -81,8 +81,8 @@ _resumer = None  # one shot timer that ends the pause after a Ctrl-C
 # The KeyboardInterrupt caught here is scheduled again for the program, and the service
 # pauses HOLD_MS: a service run queued behind it would get it again. A Ctrl-C that lands
 # in the touch read callback is kept by gt911 and handed on here in the same way. One
-# that lands in a Python callback of the application is printed by LVGL and lost
-# (measured: docs/log/ctrlc-probe-*). Where MicroPython has no threads (STM32) a
+# that lands in a Python callback of the application is made pending again by the
+# binding and caught here too (docs/display-driver.md). Where MicroPython has no threads (STM32) a
 # pending Ctrl-C is not raised in scheduled callbacks at all and reaches the program
 # directly; this code costs nothing there.
 def _hand_on(resuming=False):

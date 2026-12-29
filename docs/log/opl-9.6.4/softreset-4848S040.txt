@@ -1,0 +1,24 @@
+# 2026-12-29 15:33:58 port=USB rounds=3 seed=1
+# board: ESP32-4848S040 with ESP32-S3 | v1.29.0-patched on 2026-12-29
+ 1/19 bare     free 5556128 -> 5413808, 1 refreshes, 15 ms, binding 4e54885
+      reset to prompt 401 ms
+ 2/19 churn    free 5556176 -> 4468240, 73 refreshes, 3365 ms, binding 4e54885
+ 3/19 none     free 4638704 -> 4638512, 0 refreshes, 2 ms, binding 4e54885
+ 4/19 inside   free 4638688 -> 4468176, 70 refreshes, 3024 ms, binding 4e54885
+ 5/19 deinit   free 4638672 -> 4495440, 39 refreshes, 1552 ms, binding 4e54885
+ 6/19 running  free 4638672 -> 4600944, 37 refreshes, 1539 ms, binding 4e54885
+ 7/19 deinit   free 4638672 -> 4495440, 38 refreshes, 1552 ms, binding 4e54885
+ 8/19 inside   free 4638688 -> 4468288, 68 refreshes, 2967 ms, binding 4e54885
+ 9/19 churn    free 4638672 -> 4468192, 69 refreshes, 2988 ms, binding 4e54885
+10/19 none     free 4638704 -> 4638512, 0 refreshes, 2 ms, binding 4e54885
+11/19 running  free 4638672 -> 4600944, 37 refreshes, 1539 ms, binding 4e54885
+12/19 bare     free 4638704 -> 4499520, 1 refreshes, 14 ms, binding 4e54885
+13/19 none     free 4638704 -> 4638512, 0 refreshes, 1 ms, binding 4e54885
+14/19 deinit   free 4638672 -> 4495440, 39 refreshes, 1553 ms, binding 4e54885
+15/19 churn    free 4638672 -> 4468192, 72 refreshes, 3007 ms, binding 4e54885
+16/19 running  free 4638672 -> 4600944, 38 refreshes, 1543 ms, binding 4e54885
+17/19 inside   free 4638688 -> 4468240, 72 refreshes, 3054 ms, binding 4e54885
+18/19 bare     free 4638704 -> 4499520, 1 refreshes, 13 ms, binding 4e54885
+19/19 running  free 4638672 -> 4600944, 38 refreshes, 1541 ms, binding 4e54885
+# free memory at the start of a run: 4638672 to 5556176
+RESULT: OK, 19 runs, 0 failed

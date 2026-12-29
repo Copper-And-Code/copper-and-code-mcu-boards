@@ -1,0 +1,18 @@
+# 2026-12-29 14:26:13 port=/dev/serial/by-id/usb-MicroPython_Board_in_FS_mode_fb05bfd14aef915b-if00 rounds=2 seed=1
+# board: Waveshare RP2350-Touch-LCD-4 with RP2350 | v1.29.0-patched on 2026-12-22 (GNU 15.2.1 MinSizeRel)
+ 1/13 bare     free 8199648 -> 8127616, 1 refreshes, 108 ms, binding 2e14f26-dirty
+      reset to prompt 100 ms
+ 2/13 churn    free 8199616 -> 8096672, 163 refreshes, 9357 ms, binding 2e14f26-dirty
+ 3/13 none     free 8199648 -> 8199456, 0 refreshes, 91 ms, binding 2e14f26-dirty
+ 4/13 inside   free 8198576 -> 8096464, 153 refreshes, 8959 ms, binding 2e14f26-dirty
+ 5/13 deinit   free 8199616 -> 8125776, 39 refreshes, 1784 ms, binding 2e14f26-dirty
+ 6/13 running  free 8199616 -> 8164240, 38 refreshes, 1767 ms, binding 2e14f26-dirty
+ 7/13 deinit   free 8199616 -> 8125776, 39 refreshes, 1784 ms, binding 2e14f26-dirty
+ 8/13 inside   free 8199600 -> 8096544, 151 refreshes, 9034 ms, binding 2e14f26-dirty
+ 9/13 churn    free 8199616 -> 8096608, 166 refreshes, 9753 ms, binding 2e14f26-dirty
+10/13 none     free 8199648 -> 8199456, 0 refreshes, 90 ms, binding 2e14f26-dirty
+11/13 running  free 8199616 -> 8164240, 38 refreshes, 1766 ms, binding 2e14f26-dirty
+12/13 bare     free 8199648 -> 8127616, 1 refreshes, 108 ms, binding 2e14f26-dirty
+13/13 running  free 8199616 -> 8164240, 38 refreshes, 1766 ms, binding 2e14f26-dirty
+# free memory at the start of a run: 8198576 to 8199648
+RESULT: OK, 13 runs, 0 failed

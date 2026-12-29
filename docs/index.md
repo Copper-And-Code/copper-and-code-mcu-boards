@@ -24,9 +24,8 @@ everywhere: [the display_driver contract](display-driver.md).
 **On MicroPython and omnipython-lvgl**
 
 Out-of-tree boards and C modules on MicroPython 1.29 and
-[omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) with LVGL 9.6, built from
-[our fork](https://github.com/Copper-And-Code/omnipython-lvgl) with one fix ([Building](target.md)), and
-the patches of `patches/` listed in the
+[omnipython-lvgl](https://github.com/PyDevices/omnipython-lvgl) 9.6.4 with LVGL 9.6
+([Building](target.md)), and the patches of `patches/` listed in the
 [README](https://github.com/Copper-And-Code/copper-and-code-mcu-boards#readme).
 </div>
 </div>

@@ -123,7 +123,7 @@ _percent = 0
 # service run waits HOLD_MS: run sooner, it would be in the same scheduler run and get
 # it again. A Ctrl-C that lands in the touch read callback is kept by gt911 and handed
 # on here in the same way. One that lands in a Python callback of the application is
-# printed by LVGL and lost (measured: docs/log/ctrlc-probe-*).
+# made pending again by the binding and caught here too (docs/display-driver.md).
 # After that `if` there must be no jump: a Ctrl-C raised there is lost, and in the finally
 # the timer is not armed either: the screen stops. The end of a try is a jump, `return` is
 # none; so is an `if`, and the finally picks its function by index instead.

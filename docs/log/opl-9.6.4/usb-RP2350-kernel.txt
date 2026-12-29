@@ -1,0 +1,129 @@
+14:25:28.558270 kernel: usb 3-2.3: new full-speed USB device number 57 using xhci_hcd
+14:25:29.531237 kernel: usb 3-2-port3: Cannot enable. Maybe the USB cable is bad?
+14:25:29.618238 kernel: usb 3-2.3: new full-speed USB device number 58 using xhci_hcd
+14:25:29.942282 kernel: usb 3-2.3: device descriptor read/64, error -32
+14:25:30.153238 kernel: usb 3-2.3: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:25:30.153798 kernel: usb 3-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:25:30.154155 kernel: usb 3-2.3: Product: Board in FS mode
+14:25:30.154548 kernel: usb 3-2.3: Manufacturer: MicroPython
+14:25:30.154887 kernel: usb 3-2.3: SerialNumber: fb05bfd14aef915b
+14:27:29.967234 kernel: usb 3-2.3: USB disconnect, device number 58
+14:27:31.094244 kernel: usb 3-2.3: new full-speed USB device number 59 using xhci_hcd
+14:27:31.191266 kernel: usb 3-2.3: device descriptor read/64, error -32
+14:27:31.622264 kernel: usb 3-2.3: device descriptor read/64, error -32
+14:27:31.810263 kernel: usb 3-2.3: new full-speed USB device number 60 using xhci_hcd
+14:27:31.919230 kernel: usb 3-2.3: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:27:31.919762 kernel: usb 3-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:27:31.920117 kernel: usb 3-2.3: Product: Board in FS mode
+14:27:31.920488 kernel: usb 3-2.3: Manufacturer: MicroPython
+14:27:31.920808 kernel: usb 3-2.3: SerialNumber: fb05bfd14aef915b
+14:27:33.807240 kernel: usb 3-2.3: USB disconnect, device number 60
+14:27:34.089266 kernel: usb 3-2.3: new full-speed USB device number 61 using xhci_hcd
+14:27:34.198209 kernel: usb 3-2.3: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:27:34.198727 kernel: usb 3-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:27:34.199069 kernel: usb 3-2.3: Product: Board in FS mode
+14:27:34.199421 kernel: usb 3-2.3: Manufacturer: MicroPython
+14:27:34.199732 kernel: usb 3-2.3: SerialNumber: fb05bfd14aef915b
+14:28:12.208248 kernel: usb 3-2.3: USB disconnect, device number 61
+14:28:12.418254 kernel: usb 3-2.3: new full-speed USB device number 62 using xhci_hcd
+14:28:12.528252 kernel: usb 3-2.3: New USB device found, idVendor=2e8a, idProduct=000f, bcdDevice= 1.00
+14:28:12.528815 kernel: usb 3-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:28:12.529207 kernel: usb 3-2.3: Product: RP2350 Boot
+14:28:12.529563 kernel: usb 3-2.3: Manufacturer: Raspberry Pi
+14:28:12.529893 kernel: usb 3-2.3: SerialNumber: FB05BFD14AEF915B
+14:28:16.027272 kernel: usb 3-2.3: reset full-speed USB device number 62 using xhci_hcd
+14:28:16.142177 kernel: usb 3-2.3: usbfs: process 280078 (picotool) did not claim interface 1 before use
+14:28:47.024236 kernel: usb 3-2.3: USB disconnect, device number 62
+14:28:47.275250 kernel: usb 3-2.3: new full-speed USB device number 63 using xhci_hcd
+14:28:47.374233 kernel: usb 3-2.3: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:28:47.374758 kernel: usb 3-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:28:47.375111 kernel: usb 3-2.3: Product: Board in FS mode
+14:28:47.375455 kernel: usb 3-2.3: Manufacturer: MicroPython
+14:28:47.375798 kernel: usb 3-2.3: SerialNumber: fb05bfd14aef915b
+14:29:45.393254 kernel: usb 3-2.3: USB disconnect, device number 63
+14:29:45.604219 kernel: usb 3-2.3: new full-speed USB device number 64 using xhci_hcd
+14:29:45.841253 kernel: usb 3-2.3: device descriptor read/all, error -32
+14:29:45.929246 kernel: usb 3-2.3: new full-speed USB device number 65 using xhci_hcd
+14:29:46.017222 kernel: usb 3-2.3: device descriptor read/64, error -32
+14:29:46.332206 kernel: usb 3-2.3: device descriptor read/all, error -32
+14:29:46.332301 kernel: usb 3-2-port3: attempt power cycle
+14:29:46.958263 kernel: usb 3-2.3: new full-speed USB device number 66 using xhci_hcd
+14:29:46.975224 kernel: usb 3-2.3: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:29:46.975745 kernel: usb 3-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:29:46.976092 kernel: usb 3-2.3: Product: Board in FS mode
+14:29:46.976466 kernel: usb 3-2.3: Manufacturer: MicroPython
+14:29:46.976804 kernel: usb 3-2.3: SerialNumber: fb05bfd14aef915b
+14:30:48.370257 kernel: usb 3-2.3: USB disconnect, device number 66
+14:30:48.582267 kernel: usb 3-2.3: new full-speed USB device number 67 using xhci_hcd
+14:30:48.918257 kernel: usb 3-2.3: device descriptor read/64, error -32
+14:30:49.205256 kernel: usb 3-2.3: device descriptor read/all, error -32
+14:30:49.303241 kernel: usb 3-2.3: new full-speed USB device number 68 using xhci_hcd
+14:30:49.400269 kernel: usb 3-2.3: device descriptor read/64, error -32
+14:30:49.702254 kernel: usb 3-2.3: device descriptor read/all, error -32
+14:30:49.702399 kernel: usb 3-2-port3: attempt power cycle
+14:30:50.334249 kernel: usb 3-2.3: new full-speed USB device number 69 using xhci_hcd
+14:30:50.363246 kernel: usb 3-2.3: device descriptor read/8, error -32
+14:30:50.554245 kernel: usb 3-2.3: device descriptor read/all, error -32
+14:30:50.870268 kernel: usb 3-2.3: new full-speed USB device number 70 using xhci_hcd
+14:30:50.890221 kernel: usb 3-2.3: device descriptor read/8, error -32
+14:30:51.405245 kernel: usb 3-2.3: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:30:51.405788 kernel: usb 3-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:30:51.406150 kernel: usb 3-2.3: Product: Board in FS mode
+14:30:51.406520 kernel: usb 3-2.3: Manufacturer: MicroPython
+14:30:51.406843 kernel: usb 3-2.3: SerialNumber: fb05bfd14aef915b
+14:33:06.099238 kernel: usb 3-2.3: USB disconnect, device number 70
+14:33:06.302265 kernel: usb 3-2.3: new full-speed USB device number 71 using xhci_hcd
+14:33:06.411259 kernel: usb 3-2.3: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:33:06.411795 kernel: usb 3-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:33:06.412152 kernel: usb 3-2.3: Product: Board in FS mode
+14:33:06.412537 kernel: usb 3-2.3: Manufacturer: MicroPython
+14:33:06.412848 kernel: usb 3-2.3: SerialNumber: fb05bfd14aef915b
+14:33:08.329236 kernel: usb 3-2.3: USB disconnect, device number 71
+14:33:33.579310 kernel: usb 3-8: new full-speed USB device number 75 using xhci_hcd
+14:33:39.382271 kernel: usb 3-8: device descriptor read/64, error -110
+14:33:39.607214 kernel: usb 3-8: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:33:39.607742 kernel: usb 3-8: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:33:39.608210 kernel: usb 3-8: Product: Board in FS mode
+14:33:39.608558 kernel: usb 3-8: Manufacturer: MicroPython
+14:33:39.608865 kernel: usb 3-8: SerialNumber: fb05bfd14aef915b
+14:34:28.677248 kernel: usb 3-8: USB disconnect, device number 75
+14:34:28.921260 kernel: usb 3-8: new full-speed USB device number 76 using xhci_hcd
+14:34:39.798238 kernel: usb 3-8: device descriptor read/64, error -110
+14:34:45.115247 kernel: usb 3-8: unable to read config index 0 descriptor/all
+14:34:45.115434 kernel: usb 3-8: can't read configurations, error -110
+14:34:45.430206 kernel: usb 3-8: new full-speed USB device number 77 using xhci_hcd
+14:34:45.542234 kernel: usb 3-8: device descriptor read/64, error -71
+14:34:51.259278 kernel: usb 3-8: device descriptor read/all, error -110
+14:34:51.846252 kernel: usb 3-8: new full-speed USB device number 78 using xhci_hcd
+14:34:51.858240 kernel: usb 3-8: New USB device found, idVendor=2e8a, idProduct=0005, bcdDevice= 1.00
+14:34:51.858502 kernel: usb 3-8: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:34:51.858950 kernel: usb 3-8: Product: Board in FS mode
+14:34:51.859337 kernel: usb 3-8: Manufacturer: MicroPython
+14:34:51.859728 kernel: usb 3-8: SerialNumber: fb05bfd14aef915b
+14:35:58.021242 kernel: usb 3-8: USB disconnect, device number 78
+14:35:58.265262 kernel: usb 3-8: new full-speed USB device number 79 using xhci_hcd
+14:35:58.389260 kernel: usb 3-8: New USB device found, idVendor=2e8a, idProduct=000f, bcdDevice= 1.00
+14:35:58.389860 kernel: usb 3-8: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+14:35:58.390244 kernel: usb 3-8: Product: RP2350 Boot
+14:35:58.390611 kernel: usb 3-8: Manufacturer: Raspberry Pi
+14:35:58.390950 kernel: usb 3-8: SerialNumber: FB05BFD14AEF915B
+14:35:59.449240 kernel: usb 3-8: USB disconnect, device number 79
+14:35:59.725265 kernel: usb 3-8: new full-speed USB device number 80 using xhci_hcd
+14:35:59.837275 kernel: usb 3-8: Device not responding to setup address.
+14:36:00.055243 kernel: usb 3-8: device descriptor read/all, error -71
+14:36:00.167238 kernel: usb 3-8: new full-speed USB device number 81 using xhci_hcd
+14:36:00.486258 kernel: usb 3-8: device descriptor read/64, error -71
+14:36:11.447294 kernel: usb 3-8: device descriptor read/64, error -110
+14:36:11.934260 kernel: usb 3-8: new full-speed USB device number 82 using xhci_hcd
+14:36:11.934388 kernel: usb 3-8: Device not responding to setup address.
+14:36:12.139269 kernel: usb 3-8: Device not responding to setup address.
+14:36:12.347261 kernel: usb 3-8: device not accepting address 82, error -71
+14:36:12.347373 kernel: usb 3-8: WARN: invalid context state for evaluate context command.
+14:36:12.459297 kernel: usb 3-8: new full-speed USB device number 83 using xhci_hcd
+14:36:12.459425 kernel: usb 3-8: Device not responding to setup address.
+14:36:12.667268 kernel: usb 3-8: Device not responding to setup address.
+14:36:12.875264 kernel: usb 3-8: device not accepting address 83, error -71
+14:36:12.875426 kernel: usb 3-8: WARN: invalid context state for evaluate context command.
+14:36:13.092219 kernel: usb 3-8: new full-speed USB device number 84 using xhci_hcd
+14:36:13.406271 kernel: usb 3-8: device descriptor read/64, error -71
+14:36:18.811252 kernel: usb 3-8: unable to get BOS descriptor set

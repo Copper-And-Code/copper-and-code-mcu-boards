@@ -16,7 +16,16 @@ scr = lv.obj()
 lv.screen_load(scr)
 lv.timer_handler()
 gc.collect()
-ballast = bytearray(gc.mem_free() - 70_000)  # leave ~70 KB, like a large generated UI
+# Leave ~70 KB, like a large generated UI. One block where the heap is one area; on the ESP32 the
+# heap is several areas, none as large as mem_free(), so the block is halved until it fits.
+ballast = []
+size = gc.mem_free() - 70_000
+while size >= 4096 and gc.mem_free() > 74_096:
+    wdt.feed()  # 27 MB take 16 s on the ESP32-P4, each step under 1 s
+    try:
+        ballast.append(bytearray(min(size, gc.mem_free() - 70_000)))
+    except MemoryError:
+        size //= 2
 gc.collect()
 free = gc.mem_free()
 side = 200  # 200x200 ARGB8888 layer = 160 000 B, more than the free heap

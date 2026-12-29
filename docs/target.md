@@ -1,11 +1,12 @@
 # Build target and pinned inputs
 
 Recorded 2026-10-29 (Phase 0), for the RP2350 board. Since 2026-12-07 (v0.1.11) every board uses
-omnipython-lvgl from Copper-And-Code/omnipython-lvgl, our fork of PyDevices/omnipython-lvgl, at `OPL_SHA`
-in `scripts/build_esp32.sh` and `scripts/build.sh` (`2e14f26b860c3f8660f2924a470fd683816837a5`, tag v9.6.3-cac.1
-on the fork's branch `cac/9.6.3`: release 9.6.3 with one fix, a constructor that gets NULL from LVGL
-raises `RuntimeError` instead of crashing, merged upstream as PyDevices/omnipython-lvgl#58 on 2026-12-14; v0.1.11 had 9.6.3 itself, `a3565a4`), with its `lvgl` submodule (LVGL 9.6.0, `d8a4e1d`), and the patch in
-`patches/omnipython-lvgl/` for the boards with LVGL's TLSF pools (stm32, rp2). From 2026-11-10 to v0.1.10 it was
+omnipython-lvgl; since 2026-12-29 (after v0.1.19) it is PyDevices/omnipython-lvgl at release v9.6.4, `OPL_SHA`
+in `scripts/build_esp32.sh` and `scripts/build.sh` (`4e54885ecf36e2f57c8dfd17ad0c477841842aff`), with its `lvgl`
+submodule (LVGL 9.6.0, `d8a4e1d`) and no patch. From v0.1.12 to v0.1.19 it was our fork of 9.6.3
+(Copper-And-Code/omnipython-lvgl `2e14f26`, tag v9.6.3-cac.1: a constructor that gets NULL from LVGL raises
+`RuntimeError` instead of crashing) with a patch for LVGL's TLSF pools, both in 9.6.4 (#58, #60); v0.1.11 had
+9.6.3 itself, `a3565a4`. From 2026-11-10 to v0.1.10 it was
 PyDevices/omnipython-lvgl `a13f5c7` (tag v9.5.54, LVGL 9.5, `85aa60d`; `665dec5` from 2026-11-11, `c34fbee` before);
 the lvgl-micropython and lvgl-bindings rows below are the RP2350 inputs up to v0.1.5.
 

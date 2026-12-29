@@ -832,7 +832,8 @@ void rgbpanel_board_startup(void) {
 // Board soft-reset hook (MICROPY_BOARD_END_SOFT_RESET). The image is moved to
 // the static framebuffer if the GC one was shown. LVGL keeps its global
 // state in GC memory behind root pointers that a soft reset does not clear:
-// without this, lv.init() after Ctrl-D would reuse freed memory and hang.
+// without this, lv.init() after Ctrl-D would reuse freed memory and hang. (Since
+// omnipython-lvgl 9.6.4 an object left by lv.init() clears it too; twice is harmless.)
 void rgbpanel_board_end_soft_reset(void) {
     // The second framebuffer is GC memory that is about to be discarded.
     drop_buf2(false);
