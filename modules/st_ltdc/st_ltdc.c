@@ -460,10 +460,24 @@ static void dsi_stop(void) {
 }
 #endif
 
+// The LTDC must not be stopped while it reads the SDRAM: cut in the middle of a burst, the bus kept the rest
+// of it, and the next start ran out of step, with FIFO underruns without end, or the whole chip hung
+// (STM32H7_CORE V1.0, 2026-12-29: 3 starts of 200, and a hang in each of the two runs).
+// So the layer goes off first, at the next vertical blanking: from there on nothing is read.
+static void layer_stop(void) {
+    LTDC_Layer1->CR = 0;
+    LTDC->SRCR = LTDC_SRCR_VBR;
+    uint32_t t0 = mp_hal_ticks_us();
+    while ((LTDC->SRCR & LTDC_SRCR_VBR) && mp_hal_ticks_us() - t0 < 1000000) {  // a frame, 17 ms at 58 Hz
+    }
+    mp_hal_delay_us(100);  // a few lines: the last burst is over
+}
+
 static void scanout_stop(void) {
     if (!st.running) {
         return;
     }
+    layer_stop();  // before the DSI: the frames have to go on
     #if defined(MICROPY_HW_LTDC_DSI)
     dsi_stop();
     #endif

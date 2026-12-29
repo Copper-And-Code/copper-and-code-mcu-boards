@@ -1,0 +1,18 @@
+t=    0s lvgl_rps=4.1 panel_fps=82.99 underruns=0 mem_free=26538576 min_free=26534160 allocs=40 errors=0 touch_errors=0
+t=   60s lvgl_rps=34.8 panel_fps=58.31 underruns=0 mem_free=26514176 min_free=26500512 allocs=7720 errors=0 touch_errors=0
+t=  120s lvgl_rps=35.0 panel_fps=58.31 underruns=0 mem_free=26508176 min_free=26500512 allocs=15440 errors=0 touch_errors=0
+t=  180s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26502176 min_free=26500512 allocs=23160 errors=0 touch_errors=0
+t=  240s lvgl_rps=34.8 panel_fps=58.32 underruns=0 mem_free=26518224 min_free=26500512 allocs=30840 errors=0 touch_errors=0
+t=  300s lvgl_rps=35.1 panel_fps=58.30 underruns=0 mem_free=26512176 min_free=26500512 allocs=38560 errors=0 touch_errors=0
+t=  360s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26508176 min_free=26500512 allocs=46240 errors=0 touch_errors=0
+t=  420s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26502176 min_free=26500512 allocs=53960 errors=0 touch_errors=0
+t=  480s lvgl_rps=34.7 panel_fps=58.32 underruns=0 mem_free=26518224 min_free=26500512 allocs=61640 errors=0 touch_errors=0
+t=  540s lvgl_rps=34.8 panel_fps=58.30 underruns=0 mem_free=26512176 min_free=26500512 allocs=69360 errors=0 touch_errors=0
+t=  600s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26508176 min_free=26500512 allocs=77040 errors=0 touch_errors=0
+t=  660s lvgl_rps=35.1 panel_fps=58.31 underruns=0 mem_free=26502176 min_free=26500512 allocs=84760 errors=0 touch_errors=0
+t=  720s lvgl_rps=34.9 panel_fps=58.32 underruns=0 mem_free=26516176 min_free=26500512 allocs=92480 errors=0 touch_errors=0
+t=  780s lvgl_rps=34.9 panel_fps=58.31 underruns=0 mem_free=26512176 min_free=26500512 allocs=100160 errors=0 touch_errors=0
+t=  840s lvgl_rps=35.2 panel_fps=58.30 underruns=0 mem_free=26506176 min_free=26500512 allocs=107880 errors=0 touch_errors=0
+SOAK DONE t=900s lvgl_rps=34.9 panel_fps=58.32 underruns=0 min_free=26500512 allocs=115560 errors=0 touch_errors=0
+RESULT: ok
+>

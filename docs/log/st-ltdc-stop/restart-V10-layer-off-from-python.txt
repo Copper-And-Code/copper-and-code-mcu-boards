@@ -1,0 +1,9 @@
+QUIET True lvgl loaded False underruns in 60 ms at the start 0
+50 good stopped at line 627 underruns 0
+100 good stopped at line 627 underruns 0
+150 good stopped at line 627 underruns 0
+200 good stopped at line 627 underruns 0
+250 good stopped at line 627 underruns 0
+300 good stopped at line 627 underruns 0
+RESULT: restarts 349 bad 0
+>

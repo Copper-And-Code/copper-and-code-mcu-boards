@@ -10,7 +10,7 @@
 #    Underruns are counted for each (the ER interrupt is enabled since be477e3).
 # B. LVGL render modes on the same scene (DIRECT 2 buffers, DIRECT 1 buffer,
 #    PARTIAL 60 and 200 lines): full-screen refresh and a small label change.
-# The driver's QoS is put back at the end.
+# The driver's QoS is put back at the end. Any underrun fails the test.
 import gc
 import time
 
@@ -90,11 +90,16 @@ def b_gc():
     return dt // 1000
 
 
+underruns = 0
+
+
 def bench(name):
+    global underruns
     gc.collect()
     u0 = st_ltdc.info()["underruns"]
     r = (b_loop(), b_alloc(), b_copy(), b_gc())
     u1 = st_ltdc.info()["underruns"]
+    underruns += u1 - u0
     print("%-6s loop %4d ms  alloc %4d ms  copy %4d MB/s  gc %3d ms  underruns %d"
           % ((name,) + r + (u1 - u0,)))
     return r
@@ -170,9 +175,12 @@ for name, bufs, lines in MODES:
         t0 = time.ticks_us()
         lv.refr_now(disp)
         small.append(time.ticks_diff(time.ticks_us(), t0))
+    u1 = st_ltdc.info()["underruns"]
+    underruns += u1 - u0
     print("%-13s full refr min %6d avg %6d us   label min %5d avg %5d us   underruns %d"
           % (name, min(full), sum(full) // len(full), min(small), sum(small) // len(small),
-             st_ltdc.info()["underruns"] - u0))
+             u1 - u0))
 
 print("end QoS:", qos_state())
 print("mem_free", gc.mem_free())
+print("RESULT:", "ok" if underruns == 0 else "FAILED, %d underruns" % underruns)

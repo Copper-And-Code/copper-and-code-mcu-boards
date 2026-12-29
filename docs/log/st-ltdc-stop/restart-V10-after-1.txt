@@ -1,0 +1,7 @@
+board STM32H7_CORE V1.0
+restart 100
+restart 200
+restart 300
+longest deinit() 17218 us
+RESULT: ok 347 restarts, 0 bad
+>
