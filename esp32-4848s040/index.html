@@ -1002,7 +1002,7 @@ successor of the archived lvgl-micropython (the STM32 and RP2350 boards followed
 <h2 id="build-and-bench">Build and bench<a class="headerlink" href="#build-and-bench" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>scripts/build.sh esp32 ESP32_4848S040</code>, which hands over to <code>scripts/build_esp32.sh</code>:
-  pins MicroPython, omnipython-lvgl (the Copper-And-Code fork at <code>v9.6.3-cac.1</code>, see <code>docs/target.md</code>) and ESP-IDF v5.5.2. MicroPython
+  pins MicroPython, omnipython-lvgl (<code>v9.6.4</code>, see <code>docs/target.md</code>) and ESP-IDF v5.5.2. MicroPython
   1.29 supports the 5.x series only, not ESP-IDF 6. <code>IDF_PATH</code> must name the ESP-IDF
   checkout.</li>
 <li>The BLE input (<code>blehid</code> and the pointer of <code>display_driver.mouse</code>) comes from the
@@ -1107,7 +1107,8 @@ does not raise: <code>info()["flush_errors"]</code> counts what failed.</p>
 <p><strong>Soft reset</strong>: this port has no board hook after a soft reset, where the other drivers call
 <code>mp_lv_deinit_gc()</code>, and a later <code>lv.init()</code> panics (LoadProhibited). The board's <code>_boot.py</code>
 calls <code>esp_rgb.lvgl_guard()</code>, which leaves an object whose finaliser does it, run by
-<code>gc_sweep_all()</code>. So no patch to MicroPython. Because a board can freeze only one
+<code>gc_sweep_all()</code>. So no patch to MicroPython. Since omnipython-lvgl 9.6.4 <code>lv.init()</code> leaves such
+an object too. <code>tests/hil/softreset_host.py</code> checks it, on every board. Because a board can freeze only one
 <code>_boot.py</code>, <code>manifest.py</code> lists the port's modules one by one.</p>
 <h2 id="measured">Measured<a class="headerlink" href="#measured" title="Permanent link">&para;</a></h2>
 <table>

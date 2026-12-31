@@ -757,6 +757,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#2026-12-29-the-binding-is-pydevices-release-964-not-our-fork" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-29: the binding is PyDevices' release 9.6.4, not our fork
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -853,6 +864,28 @@ replaces the one of 2026-12-08 about it. Decided:</p>
 <li>the ESP32 images of the releases stay without BLE input (<code>CCLINK_DIR=none</code>): the reason of
   2026-12-08 is gone, but a release image with it has not been through the tests. To decide apart.</li>
 </ul>
+<h2 id="2026-12-29-the-binding-is-pydevices-release-964-not-our-fork">2026-12-29: the binding is PyDevices' release 9.6.4, not our fork<a class="headerlink" href="#2026-12-29-the-binding-is-pydevices-release-964-not-our-fork" title="Permanent link">&para;</a></h2>
+<p>PyDevices released <a href="https://github.com/PyDevices/omnipython-lvgl/releases/tag/v9.6.4">omnipython-lvgl v9.6.4</a>
+(<code>4e54885</code>) on 2026-12-28, with #58 and #60. This entry replaces the one of 2026-12-15. Decided:</p>
+<ul>
+<li><code>OPL_URL</code> and <code>OPL_SHA</code> of <code>scripts/build.sh</code> and <code>scripts/build_esp32.sh</code> name that release;
+  <code>patches/omnipython-lvgl/</code> is gone. LVGL is the same commit as before (<code>d8a4e1d</code>);</li>
+<li>our own handling of the soft reset stays: the board hooks of the STM32 and RP2350 boards, and
+  <code>lvgl_guard()</code> in the <code>_boot.py</code> of the ESP32 ones. The guard that 9.6.4 adds to <code>lv.init()</code>
+  (#59) does the same work, and doing it twice only clears the same variables again. Taking ours
+  out is a change of its own, after the round on the boards: if something breaks, it is clear
+  which of the two did it;</li>
+<li><code>tests/hil/softreset_host.py</code> with <code>tests/hil/t14_lvgl_softreset.py</code> checks the soft reset on
+  every board, from six states LVGL can be left in. The test asked for on 2026-12-15;</li>
+<li>nothing of this is merged or released before the soft-reset test and a full round on the
+  boards: V1.3, V1.0, ESP32-4848S040, RP2350, and the JC1060P470, which was not here on 2026-12-15.
+  Done the same day, no fault of the binding found: <code>docs/log/opl-9.6.4-2026-12-29.md</code>;</li>
+<li>Copper and Code Studio (its simulator and the web runtime) and the Linux boards build the binding
+  too, from the fork's <code>2e14f26</code>. Studio's README says that the board, the simulator and the browser
+  run the same engine, compiled from the same sources: the three releases come out together, or that
+  README says for a while that the versions differ.</li>
+</ul>
+<p>The fork stays only as the place for a future fix of ours that PyDevices has not taken yet.</p>
 
 
 

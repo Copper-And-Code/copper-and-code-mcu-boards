@@ -587,10 +587,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#what-is-not-covered" class="md-nav__link">
+  <a href="#a-ctrl-c-in-a-callback-of-the-application" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is not covered
+        A Ctrl-C in a callback of the application
       
     </span>
   </a>
@@ -893,10 +893,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#what-is-not-covered" class="md-nav__link">
+  <a href="#a-ctrl-c-in-a-callback-of-the-application" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is not covered
+        A Ctrl-C in a callback of the application
       
     </span>
   </a>
@@ -1087,21 +1087,24 @@ as the contract says, and the code below costs nothing on them.</p>
   calls from inside <code>lv.timer_handler()</code>. It keeps a Ctrl-C that lands in it in
   <code>touch.interrupted</code>. The driver hands it on after <code>lv.timer_handler()</code> in the same way.</li>
 </ul>
-<h3 id="what-is-not-covered">What is not covered<a class="headerlink" href="#what-is-not-covered" title="Permanent link">&para;</a></h3>
-<p><strong>A Ctrl-C that lands in a Python callback of the application.</strong> This means an
-<code>lv.timer</code>, or an event or animation callback, that LVGL calls from inside
-<code>lv.timer_handler()</code>. LVGL prints such a Ctrl-C as a traceback and it does not reach the
-program. It is rare: on the ESP32-S3 it was 2 of 60 attempts, with an <code>lv.timer</code> running
-a Python loop every 20 ms. It was none of 60 on the RP2350, and it cannot happen on the
-STM32H743, where a Ctrl-C always waits for the program. An application that needs every
-Ctrl-C can catch <code>KeyboardInterrupt</code> in its own callbacks.</p>
+<h3 id="a-ctrl-c-in-a-callback-of-the-application">A Ctrl-C in a callback of the application<a class="headerlink" href="#a-ctrl-c-in-a-callback-of-the-application" title="Permanent link">&para;</a></h3>
+<p>An <code>lv.timer</code>, or an event or animation callback, is Python that LVGL calls from inside
+<code>lv.timer_handler()</code>. <strong>A Ctrl-C that lands there reaches the program too.</strong> It ends the callback
+at that point. The binding makes it pending again instead of printing it, and it is raised once LVGL has
+returned to Python: inside the <code>try</code> of the driver, which hands it on as above. An application
+that must finish what its callback was doing can catch <code>KeyboardInterrupt</code> in it.</p>
+<p>This is so since omnipython-lvgl 9.6.3 (images since v0.1.11). Before, LVGL printed such a Ctrl-C as a
+traceback and the program never saw it: 2 of 60 attempts on the ESP32-S3 on 2026-11-13, with an
+<code>lv.timer</code> running a Python loop every 20 ms. The same test on 2026-12-29, with omnipython-lvgl
+9.6.4: 60 of 60 on the STM32H743, the RP2350, the ESP32-S3 and the ESP32-P4
+(<code>docs/log/opl-9.6.4/ctrlc-cb-*.txt</code>).</p>
 <p><strong>Measured on the firmware with these drivers frozen in</strong>, 2026-11-13, on all three
 boards: 60 attempts in each of <code>sleep</code>, <code>stdin</code>, <code>cb</code> and <code>sleep</code> with a finger moving
 on the screen.
 - STM32H743 (V1.3): every Ctrl-C reached the program once, in all four. 58.3 fps.
 - RP2350: the same. 28.3 fps.
 - ESP32-S3: the same, except 2 of 60 in <code>cb</code>, which landed in the application's own
-  <code>lv.timer</code> (see above). 42.3 fps.
+  <code>lv.timer</code>, with the binding of then (see above). 42.3 fps.
 - The shell in <code>examples/shell</code> stopped <code>sleep 2</code> and a long <code>cat</code> every time, on all
   three boards, and <code>vi</code> and <code>edit</code> take Ctrl-C as a key.
 - The display terminal of the shell, <code>examples/shell/ansiterm.py</code>, needs the same care

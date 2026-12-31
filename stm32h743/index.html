@@ -1014,6 +1014,12 @@ Panel timings: <code>python/panels.py</code> (<code>st_ltdc.init(**panels.get("I
   above <code>IRQ_PRI_FLASH</code> (6): <code>spibdev.c</code> raises BASEPRI to it for a whole QSPI
   erase/program, and at <code>IRQ_PRI_TIMX</code> (13) the frame counter dropped to 19 fps during
   writes (<code>docs/log/stm32-phase3-flash-stress-V13-before-fix.txt</code>); now 58.3.</li>
+<li><strong>Stopping the scan-out</strong> (<code>deinit()</code>, or <code>init()</code> with other timings): the layer goes off at the next
+  vertical blanking, and only then the LTDC stops: one frame at most. Until 2026-12-29 it was cut at
+  once, sometimes in the middle of a read of the SDRAM: 3 starts of 200 then came up out of sync, with
+  1.4 million underruns a second, and the chip hung within 200 restarts
+  (<code>docs/log/st-ltdc-stop-2026-12-29.md</code>). A program that never stops the panel, as with the display
+  driver, a soft reset included, was not touched by it.</li>
 <li><strong>PARTIAL mode</strong>: render buffers in the zone (write-through, so the DMA2D reads what
   the CPU wrote), each area copied by the DMA2D into the shown buffer, synchronously.</li>
 <li><strong>AXI QoS</strong> as in the old driver (SDRAM target 1 outstanding transaction, LTDC and
@@ -1025,7 +1031,8 @@ Panel timings: <code>python/panels.py</code> (<code>st_ltdc.init(**panels.get("I
 <li><strong>RGB565 only</strong> (LVGL's colour depth in the PyDevices <code>lv_conf.h</code> is 16).</li>
 </ul>
 <p>Tests: <code>tests/hil/stm32/t03_panel.py</code> (patterns A-D, frame rate, underruns, flash
-write), <code>tests/hil/stm32/flash_stress.py</code>, <code>tests/hil/stm32/t03_softreset.py</code>. The
+write), <code>tests/hil/stm32/flash_stress.py</code>, <code>tests/hil/stm32/t03_softreset.py</code>,
+<code>tests/hil/stm32/t03_restart.py</code> (the scan-out stopped and started for 40 s). The
 Python side of the first two was run on the unix port with a stand-in <code>st_ltdc</code>
 (pattern pixels checked: corners, bar colours, 32/64 ramp steps), then on hardware
 (below).</p>

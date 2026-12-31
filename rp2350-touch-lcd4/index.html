@@ -1200,7 +1200,8 @@ image stays correct. Small redraws were not measured in those states.</p>
   <code>display_driver.start()</code> resumes.</li>
 <li><strong>Soft reset</strong>: the board hook moves the image to the static framebuffer if the GC one was
   shown, drops the GC buffer, and clears LVGL's root (binding bug, see
-  <code>upstream/pydevices-issue-soft-reset.md</code>). Scan-out keeps running throughout.</li>
+  <code>upstream/pydevices-issue-soft-reset.md</code>; in 9.6.4 the binding clears it too). Scan-out keeps
+  running throughout. Test: <code>tests/hil/softreset_host.py</code>.</li>
 </ul>
 <h2 id="soak-tests-150-mhz">Soak tests (150 MHz)<a class="headerlink" href="#soak-tests-150-mhz" title="Permanent link">&para;</a></h2>
 <table>
