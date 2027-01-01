@@ -1,7 +1,7 @@
 # Balance check of examples/paddles.py on CPython, LVGL and hardware stubbed out:
 # simulated players of different speed against the MCU paddle.
 #   python3 -I tests/host/paddles_balance.py examples/paddles.py
-import sys, types, random
+import os, sys, types, random
 class D:
     def __init__(self,*a,**k): pass
     def __getattr__(self,n): return D()
@@ -13,9 +13,14 @@ class D:
     def __rfloordiv__(self,o): return 0
     def __mod__(self,o): return 0
 lv = types.ModuleType('lvgl'); lv.__getattr__ = lambda n: D()
+lv.RADIUS_CIRCLE = 0x7fff  # the example compares a radius with it
 dd = types.ModuleType('display_driver'); dd.WIDTH = dd.HEIGHT = 240
 m = types.ModuleType('machine'); m.Pin = D; m.PWM = D
-sys.modules.update(lvgl=lv, display_driver=dd, machine=m)
+bz = types.ModuleType('buzzer'); bz.beep = lambda freq, ms=40: None
+sys.modules.update(lvgl=lv, display_driver=dd, machine=m, buzzer=bz)
+# the real ui.py, frozen in the firmware: the sizes of the paddles and the speeds come from it
+ui = types.ModuleType('ui'); sys.modules['ui'] = ui
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../python/ui.py')).read(), ui.__dict__)
 src = open(sys.argv[1]).read()
 def play(human_speed, react, seed, games=20):
     random.seed(seed)
