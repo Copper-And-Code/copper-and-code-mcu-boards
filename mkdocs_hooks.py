@@ -1,12 +1,16 @@
 # SPDX-License-Identifier: MIT
 # MkDocs hooks for the site (mkdocs.yml): pages kept next to their code, outside docs/, go into the
 # site too, and relative links work on both GitHub and the site. A link to a page of the site stays
-# relative; a link to anything else (a .py file, a folder, a log) points to it on GitHub.
+# relative; a link to anything else (a .py file, a folder, a log) points to it on GitHub. A link to
+# something that is not in the repository is a warning, which mkdocs build --strict turns into an error.
 import os
 import posixpath
 import re
 
+from mkdocs.plugins import get_plugin_logger
 from mkdocs.structure.files import File
+
+log = get_plugin_logger(__name__)
 
 REPO = "https://github.com/Copper-And-Code/copper-and-code-mcu-boards"
 # repository path -> path in the site
@@ -45,6 +49,8 @@ def on_page_markdown(markdown, page, config, files):
             return m.group(0)
         target, hash_, fragment = url.partition("#")
         repo_target = posixpath.normpath(posixpath.join(posixpath.dirname(repo_here), target))
+        if repo_target.startswith("../") or not os.path.exists(os.path.join(_root(config), repo_target)):
+            log.warning("%s links to '%s', which is not in the repository", repo_here, url)
         if repo_target in EXTRA:
             site_target = EXTRA[repo_target]
         elif repo_target.startswith(docs + "/") and on_site(repo_target[len(docs) + 1 :]):

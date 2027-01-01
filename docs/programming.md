@@ -36,7 +36,7 @@ Keep it with the image when you pass it on.
 **RP2350:** hold BOOT and plug the USB cable (or press RESET with BOOT held). The board
 appears as a drive called `RP2350`: copy the `.uf2` onto it. It restarts by itself with the
 new firmware. Your files are kept: the filesystem lives after the firmware in the flash.
-Details in [the board's page](boards/rp2350-touch-lcd-4.md#flash).
+Details in [the board's page](../boards/rp2/WAVESHARE_RP2350_TOUCH_LCD_4/README.md#flash).
 
 **ESP32:** the image is complete and goes at offset 0:
 
@@ -92,7 +92,7 @@ mpremote connect /dev/ttyACM0 run app.py
 
 `run` sends the file and runs it, but does not leave it on the board. The examples of this
 repository are the place to start: `mpremote run examples/button.py`. See
-[Examples](examples.md).
+[Examples](../examples/README.md).
 
 To keep the program on the board and start it at every power-on, copy it as `main.py`:
 
@@ -142,7 +142,7 @@ for LVGL's objects and for the program. Two things fill it quickly:
 
 - Opacity, rotation and scaling on large widgets: LVGL draws them in a separate buffer of 4
   bytes per pixel, allocated in one piece. If that fails the screen stops updating. See
-  [the board's page](boards/rp2350-touch-lcd-4.md#memory-limits-no-psram).
+  [the board's page](../boards/rp2/WAVESHARE_RP2350_TOUCH_LCD_4/README.md#memory-limits-no-psram).
 - Large modules compiled on the board. Compile them on the computer with `mpy-cross` and copy
   the `.mpy`: the shell of the examples needs that.
 
