@@ -70,7 +70,7 @@ tried before the tag: a build of 2026-12-29 with the same bytes but for the buil
 
 | Board | MCU | Display | State |
 |---|---|---|---|
-| [Waveshare RP2350-Touch-LCD-4](boards/rp2350-touch-lcd-4.md) | RP2350B | 4" 480x480 RGB, touch | works. **240x240** as Waveshare ships it; **480x480** with an 8 MB PSRAM soldered on U9. 57.75 fps at 480x480 on v0.1.20 |
+| [Waveshare RP2350-Touch-LCD-4](../boards/rp2/WAVESHARE_RP2350_TOUCH_LCD_4/README.md) | RP2350B | 4" 480x480 RGB, touch | works. **240x240** as Waveshare ships it; **480x480** with an 8 MB PSRAM soldered on U9. 57.75 fps at 480x480 on v0.1.20 |
 | [STM32H7_CORE V1.3 and V1.0](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps (V1.0 on v0.1.20, V1.3 on a build of 2026-12-29); sound from the DAC on PA5 ([Sound](stm32h743.md#sound-the-dac-on-pa5-stm32h7_core-v10-and-v13)); on the V1.3 WiFi and Bluetooth with a Pico W, experimental ([Copper and Code Link](https://github.com/Copper-And-Code/copper-and-code-link)) |
 | [DEV190806042](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.17 to v0.1.20 not tried |
 | [FK743M5-XIH6](stm32h743.md) | STM32H743 | RGB panel on LTDC, 1024x600 tested, touch | works, 58 fps on v0.1.8-dirty (LVGL 9.5); v0.1.17 to v0.1.20 not tried |
@@ -85,7 +85,7 @@ tried before the tag: a build of 2026-12-29 with the same bytes but for the buil
 2. Flash it: the RP2350 takes the `.uf2` on its USB drive; the STM32 boards [with DFU](flash-dfu.md);
    the ESP32-4848S040 [with esptool](esp32-4848s040.md), the JC1060P470C-I-W-Y with esptool too,
    [at another address](jc1060p470.md#build-and-flash).
-3. Run an [example](examples.md):
+3. Run an [example](../examples/README.md):
 
 ```python
 import display_driver
