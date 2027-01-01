@@ -85,7 +85,7 @@ I can open a separate issue.
 
 The "before" figures were measured on `PyDevices/lvgl-micropython` 3e287e7, the code this
 moved from. Tests, logs and the board code:
-[Copper-And-Code/mpy-lvgl-boards](https://github.com/Copper-And-Code/mpy-lvgl-boards),
+[Copper-And-Code/copper-and-code-mcu-boards](https://github.com/Copper-And-Code/copper-and-code-mcu-boards),
 `docs/stm32h743.md`, `tests/hil/stm32/t05_lvgl_gc.py`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
