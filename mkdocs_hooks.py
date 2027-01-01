@@ -49,7 +49,7 @@ def on_page_markdown(markdown, page, config, files):
             return m.group(0)
         target, hash_, fragment = url.partition("#")
         repo_target = posixpath.normpath(posixpath.join(posixpath.dirname(repo_here), target))
-        if repo_target.startswith("../") or not os.path.exists(os.path.join(_root(config), repo_target)):
+        if repo_target.split("/")[0] == ".." or not os.path.exists(os.path.join(_root(config), repo_target)):
             log.warning("%s links to '%s', which is not in the repository", repo_here, url)
         if repo_target in EXTRA:
             site_target = EXTRA[repo_target]
