@@ -95,7 +95,7 @@ void mp_lv_deinit_gc(void);   // exported by the binding
 - **esp32**: there is no such hook. The board's frozen `_boot.py` creates an object whose
   finaliser calls it, run by `gc_sweep_all()` in the soft-reset path; no change to
   MicroPython. See
-  [`modules/esp_rgb/esp_rgb.c`](https://github.com/Copper-And-Code/mpy-lvgl-boards/blob/main/modules/esp_rgb/esp_rgb.c).
+  [`modules/esp_rgb/esp_rgb.c`](https://github.com/Copper-And-Code/copper-and-code-mcu-boards/blob/main/modules/esp_rgb/esp_rgb.c).
 
 Verified: 3 soft resets out of 3 with LVGL left initialised on the ESP32-S3, the same on
 an STM32H743, with `gc.mem_free()` identical each time.
